@@ -1,7 +1,7 @@
 const prisma = require('../lib/prisma');
 const { buildFixtures, toPublicProduct } = require('./fixtures');
 
-const withImages = { images: { orderBy: { position: 'asc' } } };
+const withImages = { images: { orderBy: { position: 'asc' } }, variants: { orderBy: { position: 'asc' } } };
 
 async function listProducts({ category, q } = {}) {
   const rows = await prisma.product.findMany({

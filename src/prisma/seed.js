@@ -1,15 +1,14 @@
-// Заповнює БД категоріями та лампами. Запуск: npm run seed
+// Заповнює БД категоріями та лампами (інші товари не чіпає). Запуск: npm run seed
 const categories = require('../data/categories.json');
 const lamps = require('../data/lamps.json');
 const prisma = require('../lib/prisma');
 
 async function main() {
-  await prisma.productImage.deleteMany();
-  await prisma.product.deleteMany();
-  await prisma.category.deleteMany();
+  // Видаляємо лише лампи (зображення видаляються каскадно), щоб не стерти імпортовані товари
+  await prisma.product.deleteMany({ where: { categorySlug: 'lampy' } });
 
   for (const c of categories) {
-    await prisma.category.create({ data: c });
+    await prisma.category.upsert({ where: { slug: c.slug }, update: {}, create: c });
   }
 
   for (const l of lamps) {

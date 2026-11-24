@@ -35,8 +35,27 @@ model Product {
   category     Category       @relation(fields: [categorySlug], references: [slug])
   categorySlug String
   images       ProductImage[]
+  variants     ProductVariant[]
 
   @@index([categorySlug])
+}
+
+// Варіант товару (наприклад, розмір хреста): свій артикул, ціна й габарити.
+// Якщо у товару є варіанти, купується саме варіант.
+model ProductVariant {
+  id          Int     @id @default(autoincrement())
+  product     Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId   Int
+  sku         String  @unique
+  label       String                       // «300мм», «400мм на підставці»
+  priceUah    Int
+  oldPriceUah Int?
+  heightCm    Float?
+  widthCm     Float?
+  inStock     Boolean @default(true)
+  position    Int     @default(0)
+
+  @@index([productId])
 }
 
 model ProductImage {
@@ -76,6 +95,8 @@ model OrderItem {
   productId    Int?
   slug         String
   title        String
+  sku          String?
+  variantLabel String?
   unitPriceUah Int
   quantity     Int
 

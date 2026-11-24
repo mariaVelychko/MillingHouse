@@ -1,9 +1,26 @@
+// Чиста функція без доступу до БД: перетворює дані каталогу на об'єкт fixtures,
+// який очікує фронтенд. Через це її легко тестувати окремо від бази.
 const content = require('../data/content.json');
 
 const PLACEHOLDER_SIZE = { width: 800, height: 800 };
 
+const money = amount => ({ amount, currency: 'UAH' });
+
+function toPublicVariant(v) {
+  return {
+    sku: v.sku, label: v.label, price: money(v.priceUah),
+    ...(v.oldPriceUah ? { oldPrice: money(v.oldPriceUah) } : {}),
+    sizeInches: v.heightCm ? v.heightCm / 2.54 : null, heightCm: v.heightCm, widthCm: v.widthCm,
+    inStock: v.inStock !== false,
+  };
+}
+
 function toPublicProduct(p) {
   const images = [...(p.images || [])].sort((a, b) => a.position - b.position);
+  const variants = [...(p.variants || [])].sort((a, b) => a.position - b.position).map(toPublicVariant);
+  // Для товару з варіантами «основна» ціна — найнижча з наявних варіантів
+  const sellable = variants.filter(v => v.inStock);
+  const cheapest = (sellable.length ? sellable : variants).reduce((min, v) => (!min || v.price.amount < min.price.amount ? v : min), null);
   return {
     id: String(p.id),
     sku: p.sku,
@@ -16,9 +33,13 @@ function toPublicProduct(p) {
     widthCm: p.widthCm,
     description: p.description,
     images: images.map(i => 'img-' + i.id),
-    ...(p.priceUah ? { price: { amount: p.priceUah, currency: 'UAH' } } : {}),
-    ...(p.oldPriceUah ? { oldPrice: { amount: p.oldPriceUah, currency: 'UAH' } } : {}),
-    inStock: p.inStock,
+    ...(variants.length
+      ? { variants, price: cheapest.price, priceFrom: new Set(variants.map(v => v.price.amount)).size > 1 }
+      : {
+        ...(p.priceUah ? { price: money(p.priceUah) } : {}),
+        ...(p.oldPriceUah ? { oldPrice: money(p.oldPriceUah) } : {}),
+      }),
+    inStock: variants.length ? variants.some(v => v.inStock) : p.inStock,
     colors: p.colors || [],
     specs: p.specs || [],
   };
@@ -39,6 +60,7 @@ function buildFixtures({ categories, products }) {
     for (const img of p.images || []) media['img-' + img.id] = imageMedia(img.url, p.title);
   }
 
+  // Показуємо лише ті категорії, де вже є товари
   const usedCategories = new Set(publicProducts.map(p => p.category));
   const publicCategories = categories.filter(c => usedCategories.has(c.slug)).map(c => {
     const first = products.find(p => p.categorySlug === c.slug && p.images?.length);
