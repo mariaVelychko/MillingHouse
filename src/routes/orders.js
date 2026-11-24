@@ -5,10 +5,10 @@ const toPublic = order => ({
   number: order.number, status: order.status, paymentStatus: order.paymentStatus,
   customerName: order.customerName, deliveryMethod: order.deliveryMethod, city: order.city, warehouse: order.warehouse,
   paymentMethod: order.paymentMethod, totalUah: order.totalUah, createdAt: order.createdAt,
-  items: order.items.map(({ slug, title, unitPriceUah, quantity }) => ({ slug, title, unitPriceUah, quantity })),
+  items: order.items.map(({ slug, title, sku, variantLabel, unitPriceUah, quantity }) => ({ slug, title, sku, variantLabel, unitPriceUah, quantity })),
 });
 
-module.exports = function ordersRoutes(orders) {
+module.exports = function ordersRoutes(orders, payments) {
   const router = express.Router();
   const wrap = handler => (req, res, next) => Promise.resolve(handler(req, res)).catch(next);
 
@@ -19,9 +19,20 @@ module.exports = function ordersRoutes(orders) {
   }));
 
   router.get('/:number', wrap(async (req, res) => {
-    const order = await orders.getOrder(req.params.number);
+    let order = await orders.getOrder(req.params.number);
     if (!order) return res.status(404).json({ error: 'Замовлення не знайдено' });
+    if (payments) order = await payments.sync(order);
     res.json(toPublic(order));
+  }));
+
+  // Форма для переходу на сторінку оплати LiqPay
+  router.post('/:number/pay', wrap(async (req, res) => {
+    if (!payments) return res.status(503).json({ error: 'Оплата карткою недоступна.' });
+    const result = await payments.startPayment(req.params.number);
+    if (result.unavailable) return res.status(503).json({ error: 'Оплата карткою тимчасово недоступна.' });
+    if (result.notFound) return res.status(404).json({ error: 'Замовлення не знайдено' });
+    if (result.error) return res.status(400).json({ error: result.error });
+    res.json(result.form);
   }));
 
   return router;

@@ -6,7 +6,7 @@ const express = require('express');
 const CLIENT_DIST = path.join(__dirname, '..', 'client', 'dist');
 
 // Фабрика застосунку: каталог передається ззовні, тому сервер легко тестувати без БД
-function createApp(catalog, { orders, admin, clientDist = CLIENT_DIST } = {}) {
+function createApp(catalog, { orders, payments, admin, clientDist = CLIENT_DIST } = {}) {
   const app = express();
   app.use(express.json());
 
@@ -15,7 +15,16 @@ function createApp(catalog, { orders, admin, clientDist = CLIENT_DIST } = {}) {
     try { res.json(await catalog.buildSiteFixtures()); } catch (e) { next(e); }
   });
   app.use('/api', require('./routes/api')(catalog));
-  if (orders) app.use('/api/orders', require('./routes/orders')(orders));
+  if (orders) app.use('/api/orders', require('./routes/orders')(orders, payments));
+  if (payments) {
+    // Серверний виклик LiqPay (форма application/x-www-form-urlencoded з data і signature)
+    app.post('/api/payments/liqpay/callback', express.urlencoded({ extended: false }), async (req, res, next) => {
+      try {
+        const result = await payments.handleCallback(req.body?.data, req.body?.signature);
+        res.status(result.invalid ? 400 : 200).json(result);
+      } catch (e) { next(e); }
+    });
+  }
   if (admin) app.use('/api/admin', require('./routes/admin')(admin.auth, admin.service));
   app.use('/api', (req, res) => res.status(404).json({ error: 'Не знайдено' }));
 
@@ -43,8 +52,18 @@ function createApp(catalog, { orders, admin, clientDist = CLIENT_DIST } = {}) {
 module.exports = { createApp };
 
 if (require.main === module) {
+  const orderService = require('./services/orderService');
+  const { createLiqPay } = require('./lib/liqpay');
+  const PORT = process.env.PORT || 3000;
   const app = createApp(require('./services/catalogService'), {
-    orders: require('./services/orderService'),
+    orders: orderService,
+    payments: require('./services/paymentService').createPaymentService({
+      liqpay: createLiqPay({
+        publicKey: process.env.LIQPAY_PUBLIC_KEY, privateKey: process.env.LIQPAY_PRIVATE_KEY,
+        baseUrl: process.env.PUBLIC_URL || `http://localhost:${PORT}`,
+      }),
+      orders: orderService,
+    }),
     admin: {
       auth: require('./lib/adminAuth').createAdminAuth({
         login: process.env.ADMIN_LOGIN, password: process.env.ADMIN_PASSWORD,
@@ -53,6 +72,5 @@ if (require.main === module) {
       service: require('./services/adminService'),
     },
   });
-  const PORT = process.env.PORT || 3000;
   app.listen(PORT, () => console.log(`MillingHouse: http://localhost:${PORT}`));
 }

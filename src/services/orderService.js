@@ -7,7 +7,9 @@ async function createOrder(body) {
   const { errors, value } = validateOrderInput(body);
   if (Object.keys(errors).length) return { errors };
 
-  const products = await prisma.product.findMany({ where: { slug: { in: value.items.map(item => item.slug) } } });
+  const products = await prisma.product.findMany({
+    where: { slug: { in: value.items.map(item => item.slug) } }, include: { variants: true },
+  });
   const priced = priceOrder(value.items, products);
   if (priced.error) return { errors: { items: priced.error } };
 
@@ -33,4 +35,8 @@ async function getOrder(number) {
   return prisma.order.findUnique({ where: { number }, include: { items: true } });
 }
 
-module.exports = { createOrder, getOrder };
+async function setPaymentStatus(number, paymentStatus) {
+  return prisma.order.update({ where: { number }, data: { paymentStatus }, include: { items: true } });
+}
+
+module.exports = { createOrder, getOrder, setPaymentStatus };
