@@ -18,3 +18,10 @@
 .admin-table th { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
 .admin-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 .admin-details td { background: var(--wash, #f5f0e8); }
+
+/* Редактор розмірів товару */
+.variant-editor { border: 1px solid var(--line, #d9ccb6); border-radius: 8px; padding: 12px 16px 16px; margin: 0; display: grid; gap: 10px; }
+.variant-editor legend { font-weight: 600; padding: 0 6px; }
+.variant-row { display: grid; grid-template-columns: 1.1fr 1.2fr .8fr .8fr .8fr auto auto; gap: 8px; align-items: center; }
+.variant-row input[type="text"], .variant-row input:not([type]), .variant-row input[inputmode] { min-width: 0; width: 100%; }
+@media (max-width: 800px) { .variant-row { grid-template-columns: 1fr 1fr; } }

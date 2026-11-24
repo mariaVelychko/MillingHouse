@@ -27,9 +27,17 @@ export function sizeCM(record) {
   return Number.isFinite(record.sizeInches) ? Math.round(record.sizeInches * 25.4) / 10 : null;
 }
 
+// Усі розміри запису в см: для товару з варіантами — розміри варіантів
+export function sizesCM(record) {
+  const list = record.variants?.length ? record.variants : [record];
+  return list.map(sizeCM).filter(size => size !== null);
+}
+
 export function sizeText(record) {
-  const size = sizeCM(record);
-  return size === null ? '' : centimetres.format(size) + ' см';
+  const sizes = sizesCM(record);
+  if (!sizes.length) return '';
+  const min = Math.min(...sizes), max = Math.max(...sizes);
+  return min === max ? centimetres.format(min) + ' см' : centimetres.format(min) + '–' + centimetres.format(max) + ' см';
 }
 
 export function formatPrice(price) {

@@ -1,19 +1,22 @@
 const prisma = require('../lib/prisma');
 const { validateProductInput, validateStatus } = require('./adminLogic');
 
-const productInclude = { images: { orderBy: { position: 'asc' } } };
+const productInclude = { images: { orderBy: { position: 'asc' } }, variants: { orderBy: { position: 'asc' } } };
 
 // Помилки Prisma -> зрозумілі помилки полів
 function mapPrismaError(error) {
   if (error.code === 'P2002') {
     const target = String(error.meta?.target ?? '');
+    if (error.meta?.modelName === 'ProductVariant') return { errors: { variants: 'Такий артикул розміру вже є в іншому товарі.' } };
     return { errors: { [target.includes('sku') ? 'sku' : 'slug']: 'Таке значення вже існує.' } };
   }
   if (error.code === 'P2003') return { errors: { categorySlug: 'Такої категорії немає.' } };
   throw error;
 }
 
-const toData = ({ imageUrls, ...rest }) => ({ ...rest, images: { create: imageUrls.map((url, position) => ({ url, position })) } });
+const toData = ({ imageUrls, variants, ...rest }) => ({
+  ...rest, images: { create: imageUrls.map((url, position) => ({ url, position })) }, variants: { create: variants },
+});
 
 module.exports = {
   listOrders: () => prisma.order.findMany({ orderBy: { id: 'desc' }, include: { items: true } }),
@@ -38,11 +41,12 @@ module.exports = {
   async updateProduct(id, body) {
     const { errors, value } = validateProductInput(body);
     if (Object.keys(errors).length) return { errors };
-    const { images, ...data } = toData(value);
+    const { images, variants, ...data } = toData(value);
     try {
       const product = await prisma.$transaction(async tx => {
         await tx.productImage.deleteMany({ where: { productId: id } });
-        return tx.product.update({ where: { id }, data: { ...data, images }, include: productInclude });
+        await tx.productVariant.deleteMany({ where: { productId: id } });
+        return tx.product.update({ where: { id }, data: { ...data, images, variants }, include: productInclude });
       });
       return { product };
     } catch (error) {

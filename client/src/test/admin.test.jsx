@@ -31,7 +31,39 @@ describe('форма товару: перетворення', () => {
   });
 });
 
+describe('форма товару: розміри', () => {
+  it('варіанти туди й назад', () => {
+    const form = productToForm({ title: 'Хрест', variants: [{ sku: 'K1', label: '300мм', priceUah: 600, heightCm: 30, inStock: true }] });
+    expect(form.variants).toEqual([{ sku: 'K1', label: '300мм', priceUah: 600, oldPriceUah: '', heightCm: 30, widthCm: '', inStock: true }]);
+    expect(formToProduct(form).variants).toHaveLength(1);
+  });
+});
+
 describe('адмінка', () => {
+  it('редактор розмірів: додає розмір і відправляє його, поле ціни товару ховається', async () => {
+    const user = userEvent.setup();
+    const fetchMock = mockApi([
+      ['GET', '/api/admin/me', () => res(200, { admin: true, configured: true })],
+      ['GET', '/api/admin/categories', () => res(200, [{ slug: 'tserkovni-vyroby', title: 'Церковні вироби' }])],
+      ['POST', '/api/admin/products', () => res(201, { id: 6 })],
+      ['GET', '/api/admin/products', () => res(200, [])],
+    ]);
+    renderApp('/admin/products/new');
+    await user.type(await screen.findByLabelText('Назва *'), 'Хрест');
+    await user.selectOptions(screen.getByLabelText('Категорія *'), 'tserkovni-vyroby');
+    expect(screen.getByLabelText('Ціна, грн')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '+ Додати розмір' }));
+    expect(screen.queryByLabelText('Ціна, грн')).toBeNull();
+    await user.type(screen.getByLabelText('Артикул, розмір 1'), 'K300');
+    await user.type(screen.getByLabelText('Назва, розмір 1'), '300мм');
+    await user.type(screen.getByLabelText('Ціна, розмір 1'), '600');
+    await user.click(screen.getByRole('button', { name: 'Зберегти' }));
+    await screen.findByRole('heading', { name: /Товари/ });
+    const post = fetchMock.mock.calls.find(([, o]) => o?.method === 'POST');
+    expect(JSON.parse(post[1].body).variants).toEqual([{ sku: 'K300', label: '300мм', priceUah: '600', oldPriceUah: '', heightCm: '', widthCm: '', inStock: true }]);
+    vi.unstubAllGlobals();
+  });
+
   it('без входу показує форму входу, помилка при невірному паролі, потім вхід', async () => {
     const user = userEvent.setup();
     let loggedIn = false;

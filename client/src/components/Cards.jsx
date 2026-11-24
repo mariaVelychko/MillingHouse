@@ -27,13 +27,13 @@ export function ProductCard({ record, taxonomy, images }) {
           <h3 className="card__title">{record.title}</h3>
           {!image && <p className="card__description">{record.description}</p>}
           <div className="card__footer">
-            <Price price={record.price} oldPrice={record.oldPrice} />
+            <Price price={record.price} oldPrice={record.oldPrice} from={record.priceFrom} />
             <span className="sr-only">Переглянути товар</span>
             <span className="card__action"><Icon name="arrow" /></span>
           </div>
         </div>
       </Link>
-      {record.price && record.inStock !== false && (
+      {record.price && record.inStock !== false && !record.variants?.length && (
         <div className="card__cart"><AddToCart slug={record.slug} title={record.title} className="button button--outline" /></div>
       )}
     </article>

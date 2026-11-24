@@ -3,29 +3,32 @@ import { createContext, useContext, useEffect, useMemo, useReducer } from 'react
 const STORAGE_KEY = 'millinghouse-cart';
 const MAX_QTY = 99;
 
+const same = (item, action) => item.slug === action.slug && (item.variant ?? null) === (action.variant ?? null);
+const make = (slug, variant, qty) => ({ slug, ...(variant ? { variant } : {}), qty: Math.min(qty, MAX_QTY) });
+
 function load() {
   try {
     const items = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (Array.isArray(items)) {
       return items.filter(item => typeof item?.slug === 'string' && Number.isInteger(item.qty) && item.qty > 0)
-        .map(item => ({ slug: item.slug, qty: Math.min(item.qty, MAX_QTY) }));
+        .map(item => make(item.slug, typeof item.variant === 'string' ? item.variant : null, item.qty));
     }
   } catch { /* порожній або пошкоджений кошик */ }
   return [];
 }
 
+// Позиція кошика = товар + розмір (variant — артикул варіанта). Один товар у різних розмірах — різні позиції.
 export function cartReducer(items, action) {
   switch (action.type) {
     case 'add': {
       const qty = action.qty ?? 1;
-      const existing = items.find(item => item.slug === action.slug);
-      if (!existing) return [...items, { slug: action.slug, qty: Math.min(qty, MAX_QTY) }];
-      return items.map(item => item.slug === action.slug ? { ...item, qty: Math.min(item.qty + qty, MAX_QTY) } : item);
+      if (!items.some(item => same(item, action))) return [...items, make(action.slug, action.variant, qty)];
+      return items.map(item => same(item, action) ? { ...item, qty: Math.min(item.qty + qty, MAX_QTY) } : item);
     }
     case 'setQty':
-      if (action.qty <= 0) return items.filter(item => item.slug !== action.slug);
-      return items.map(item => item.slug === action.slug ? { ...item, qty: Math.min(action.qty, MAX_QTY) } : item);
-    case 'remove': return items.filter(item => item.slug !== action.slug);
+      if (action.qty <= 0) return items.filter(item => !same(item, action));
+      return items.map(item => same(item, action) ? { ...item, qty: Math.min(action.qty, MAX_QTY) } : item);
+    case 'remove': return items.filter(item => !same(item, action));
     case 'clear': return [];
     default: return items;
   }
@@ -43,9 +46,9 @@ export function CartProvider({ children }) {
   const value = useMemo(() => ({
     items,
     count: items.reduce((sum, item) => sum + item.qty, 0),
-    add: (slug, qty = 1) => dispatch({ type: 'add', slug, qty }),
-    setQty: (slug, qty) => dispatch({ type: 'setQty', slug, qty }),
-    remove: slug => dispatch({ type: 'remove', slug }),
+    add: (slug, qty = 1, variant = null) => dispatch({ type: 'add', slug, qty, variant }),
+    setQty: (slug, qty, variant = null) => dispatch({ type: 'setQty', slug, qty, variant }),
+    remove: (slug, variant = null) => dispatch({ type: 'remove', slug, variant }),
     clear: () => dispatch({ type: 'clear' }),
   }), [items]);
 

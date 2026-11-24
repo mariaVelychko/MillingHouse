@@ -59,6 +59,49 @@ describe('оформлення', () => {
     vi.unstubAllGlobals();
   });
 
+  it('оплата карткою: після замовлення форма LiqPay відправляється з data і signature', async () => {
+    const user = userEvent.setup();
+    const order = { number: 'MH-1', totalUah: 800, deliveryMethod: 'pickup', paymentMethod: 'card', paymentStatus: 'pending', items: [] };
+    const form = { action: 'https://www.liqpay.ua/api/3/checkout', data: 'DATA', signature: 'SIG' };
+    const fetchMock = vi.fn(url => (url === '/api/orders' ? json(201, order) : json(200, form)));
+    vi.stubGlobal('fetch', fetchMock);
+    const submit = vi.spyOn(HTMLFormElement.prototype, 'submit').mockImplementation(function () { submitted = this; });
+    let submitted;
+    localStorage.setItem('millinghouse-cart', JSON.stringify([{ slug: 'zirka', qty: 1 }]));
+    renderApp('/checkout');
+    await user.type(await screen.findByLabelText('Ім’я *'), 'Марія');
+    await user.type(screen.getByLabelText('Телефон *'), '0671234567');
+    await user.click(screen.getByRole('radio', { name: 'Самовивіз' }));
+    await user.click(screen.getByRole('radio', { name: /Оплата карткою/ }));
+    await user.click(screen.getByRole('button', { name: 'Підтвердити замовлення' }));
+    await waitFor(() => expect(submit).toHaveBeenCalled());
+    expect(submitted.action).toBe('https://www.liqpay.ua/api/3/checkout');
+    expect(submitted.method.toLowerCase()).toBe('post');
+    expect(Object.fromEntries(new FormData(submitted))).toEqual({ data: 'DATA', signature: 'SIG' });
+    expect(fetchMock.mock.calls[1][0]).toBe('/api/orders/MH-1/pay');
+    submit.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
+  it('якщо оплата недоступна, замовлення все одно відкривається з кнопкою «Сплатити карткою»', async () => {
+    const user = userEvent.setup();
+    const order = { number: 'MH-2', totalUah: 800, deliveryMethod: 'pickup', paymentMethod: 'card', paymentStatus: 'pending', city: null, warehouse: null, items: [] };
+    vi.stubGlobal('fetch', vi.fn(url => (url === '/api/orders' ? json(201, order) : url.endsWith('/pay') ? json(503, { error: 'x' }) : json(200, order))));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    localStorage.setItem('millinghouse-cart', JSON.stringify([{ slug: 'zirka', qty: 1 }]));
+    renderApp('/checkout');
+    await user.type(await screen.findByLabelText('Ім’я *'), 'Марія');
+    await user.type(screen.getByLabelText('Телефон *'), '0671234567');
+    await user.click(screen.getByRole('radio', { name: 'Самовивіз' }));
+    await user.click(screen.getByRole('radio', { name: /Оплата карткою/ }));
+    await user.click(screen.getByRole('button', { name: 'Підтвердити замовлення' }));
+    expect(await screen.findByRole('heading', { name: 'Дякуємо за замовлення!' })).toBeInTheDocument();
+    expect(screen.getByText('Очікує оплати')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Сплатити карткою' })).toBeInTheDocument();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
   it('помилка сервера залишає кошик і показує повідомлення', async () => {
     const user = userEvent.setup();
     vi.stubGlobal('fetch', vi.fn(() => json(400, { errors: { items: 'Товару немає в наявності: Лампа Зірка' } })));

@@ -33,12 +33,12 @@ export function LinkArrow({ to, children, className = 'text-link' }) {
   return <Link className={className} to={to}>{children} <Icon name="arrow" /></Link>;
 }
 
-export function Price({ price, oldPrice, className = 'card__price' }) {
+export function Price({ price, oldPrice, from = false, className = 'card__price' }) {
   if (!price) return <span className={className + ' meta'}>Ціну уточнюйте</span>;
   return (
     <span className={className}>
       {oldPrice && <s className="price-old">{formatInline(oldPrice)}</s>}
-      <span className="price-current">{formatInline(price)}</span>
+      <span className="price-current">{from && <span className="price-from">від </span>}{formatInline(price)}</span>
     </span>
   );
 }

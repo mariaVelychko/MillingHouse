@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { categoryInfo, findInOrder, recordImages } from '../lib/data.js';
-import { sizeText } from '../lib/format.js';
+import { sizeCM, sizeText } from '../lib/format.js';
 import { useSiteData } from '../context/SiteData.jsx';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { Icon } from '../components/Icon.jsx';
@@ -9,11 +10,12 @@ import { Gallery } from '../components/Gallery.jsx';
 import { ProductCard, WorkResults, productPath, workPath } from '../components/Cards.jsx';
 import AddToCart from '../components/AddToCart.jsx';
 
-function Specs({ record, taxonomy }) {
+function Specs({ record, taxonomy, variant }) {
   const rows = [
+    ['Артикул', variant?.sku ?? record.sku],
     ['Матеріал', taxonomy.materials?.[record.material]],
     ['Форма', taxonomy.forms?.[record.form]],
-    ['Розмір', sizeText(record)],
+    ['Розмір', variant ? (sizeCM(variant) ? sizeText(variant) : '') : sizeText(record)],
     ['Оздоблення', record.finish],
     ...(record.specs ?? []),
     ['Кольори основи', (record.colors ?? []).join(', ')],
@@ -44,6 +46,7 @@ export function relatedRecords(record, records, images, mainImage) {
 export default function Detail({ kind }) {
   const { slug } = useParams();
   const { status, data } = useSiteData();
+  const [chosen, setChosen] = useState(null); // артикул вибраного розміру
   const isWork = kind === 'work';
   const archiveTitle = isWork ? 'Портфоліо' : 'Каталог';
   const archivePath = isWork ? '/portfolio' : '/catalog';
@@ -72,7 +75,12 @@ export default function Detail({ kind }) {
   const linked = isWork ? findInOrder(data.products, record.relatedProductSlugs ?? []) : findInOrder(data.works, record.relatedWorkSlugs ?? []);
   const related = relatedRecords(record, records, images, photos[0]);
   const inquiry = `/contacts?type=${isWork ? 'custom' : 'product'}&${kind}=${encodeURIComponent(record.slug)}#inquiry`;
-  const canBuy = !isWork && record.price && record.inStock !== false;
+  const variants = !isWork ? record.variants ?? [] : [];
+  const variant = variants.find(v => v.sku === chosen) ?? variants.find(v => v.inStock) ?? variants[0] ?? null;
+  const price = variant?.price ?? record.price;
+  const oldPrice = variant ? variant.oldPrice : record.oldPrice;
+  const inStock = variant ? variant.inStock : record.inStock !== false;
+  const canBuy = !isWork && price && inStock;
 
   return (
     <main id="main" className="container detail-page" tabIndex={-1}>
@@ -82,12 +90,26 @@ export default function Detail({ kind }) {
         <article className="detail-body">
           {category && <Link className="text-link eyebrow detail-category" to={`${archivePath}?category=${encodeURIComponent(category.id)}`}>{category.title}</Link>}
           <h1>{record.title}</h1>
-          {!isWork && <Price price={record.price} oldPrice={record.oldPrice} className="detail-price" />}
-          {!isWork && record.price && record.inStock === false && <p className="meta">Немає в наявності</p>}
+          {!isWork && variants.length > 0 && (
+            <fieldset className="size-picker">
+              <legend>Розмір</legend>
+              <div className="size-picker__options">
+                {variants.map(v => (
+                  <label key={v.sku} className={'size-pill' + (v.sku === variant.sku ? ' is-active' : '') + (v.inStock ? '' : ' is-disabled')}>
+                    <input type="radio" name="size" value={v.sku} checked={v.sku === variant.sku} disabled={!v.inStock}
+                      onChange={() => setChosen(v.sku)} />
+                    <span>{v.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {!isWork && <Price price={price} oldPrice={oldPrice} className="detail-price" />}
+          {!isWork && price && !inStock && <p className="meta">Немає в наявності</p>}
           <p className="lead">{record.description}</p>
-          <Specs record={record} taxonomy={taxonomy} />
+          <Specs record={record} taxonomy={taxonomy} variant={variant} />
           <div className="detail-actions">
-            {canBuy && <AddToCart slug={record.slug} title={record.title} />}
+            {canBuy && <AddToCart slug={record.slug} title={record.title + (variant ? ', ' + variant.label : '')} variant={variant?.sku ?? null} />}
             <Link className={'button ' + (canBuy ? 'button--outline' : 'button--primary')} to={inquiry}>
               {isWork ? 'Обговорити подібний виріб' : 'Запитати про виріб'} <Icon name="arrow" />
             </Link>

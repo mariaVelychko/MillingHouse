@@ -43,6 +43,25 @@ function validateProductInput(body = {}) {
   const imageUrls = rawUrls.map(url => text(url, 1000)).filter(Boolean);
   if (imageUrls.length > 10 || imageUrls.some(url => !/^https?:\/\/\S+$/i.test(url))) errors.imageUrls = 'До 10 посилань, що починаються з http:// або https://.';
 
+  // Варіанти (розміри): кожен зі своїм артикулом, назвою й ціною
+  const variants = [];
+  const rawVariants = Array.isArray(body.variants) ? body.variants : [];
+  if (rawVariants.length > 20) errors.variants = 'Не більше 20 розмірів.';
+  const seen = new Set();
+  rawVariants.forEach((raw, position) => {
+    const sku = text(raw?.sku, 60), label = text(raw?.label, 60);
+    const price = optNumber(raw?.priceUah), old = optNumber(raw?.oldPriceUah);
+    const height = optNumber(raw?.heightCm), width = optNumber(raw?.widthCm);
+    const row = `Розмір ${position + 1}: `;
+    if (!sku || !label) errors.variants = row + 'вкажіть артикул і назву.';
+    else if (seen.has(sku)) errors.variants = row + 'артикул повторюється.';
+    else if (price === null || !Number.isInteger(price) || price <= 0) errors.variants = row + 'ціна — ціле число більше 0.';
+    else if (old !== null && (!Number.isInteger(old) || old < 0)) errors.variants = row + 'стара ціна — ціле число.';
+    else if ([height, width].some(v => v !== null && (!Number.isFinite(v) || v <= 0 || v > 1000))) errors.variants = row + 'розміри в см, більше 0.';
+    seen.add(sku);
+    variants.push({ sku, label, priceUah: price, oldPriceUah: old, heightCm: height, widthCm: width, inStock: raw?.inStock !== false, position });
+  });
+
   const colors = (Array.isArray(body.colors) ? body.colors : []).map(color => text(color, 40)).filter(Boolean).slice(0, 12);
 
   return {
@@ -50,7 +69,9 @@ function validateProductInput(body = {}) {
     value: {
       title, slug, sku: text(body.sku, 60) || null, categorySlug,
       description: text(body.description, 5000) || null, material: text(body.material, 40) || null,
-      priceUah, oldPriceUah, ...dims, inStock: body.inStock !== false, colors, imageUrls,
+      // У товару з варіантами ціна моделі — найнижча з варіантів
+      priceUah: variants.length ? Math.min(...variants.map(v => v.priceUah)) : priceUah,
+      oldPriceUah: variants.length ? null : oldPriceUah, ...dims, inStock: body.inStock !== false, colors, imageUrls, variants,
     },
   };
 }

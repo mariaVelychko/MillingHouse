@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { adminFetch, emptyProduct, formToProduct, productToForm } from '../../lib/adminApi.js';
+import { adminFetch, emptyProduct, emptyVariant, formToProduct, productToForm } from '../../lib/adminApi.js';
 
 const labels = {
   title: 'Назва *', slug: 'Адреса (slug)', sku: 'Артикул', priceUah: 'Ціна, грн', oldPriceUah: 'Стара ціна, грн',
@@ -44,6 +44,11 @@ export default function AdminProductForm() {
     else setFailure('Не вдалося зберегти товар.');
   };
 
+  const changeVariant = (index, patch) => setValues(v => ({ ...v, variants: v.variants.map((row, i) => (i === index ? { ...row, ...patch } : row)) }));
+  const addVariant = () => setValues(v => ({ ...v, variants: [...v.variants, { ...emptyVariant }] }));
+  const removeVariant = index => setValues(v => ({ ...v, variants: v.variants.filter((_, i) => i !== index) }));
+  const hasVariants = values.variants.length > 0;
+
   const input = (name, props = {}) => (
     <div className="form-field">
       <label htmlFor={'p-' + name}>{labels[name]}</label>
@@ -68,8 +73,25 @@ export default function AdminProductForm() {
           </select>
           {errors.categorySlug && <p className="field-error">{errors.categorySlug}</p>}
         </div>
-        <div className="form-columns">{input('priceUah', { inputMode: 'numeric' })}{input('oldPriceUah', { inputMode: 'numeric' })}</div>
-        <div className="form-columns">{input('heightCm', { inputMode: 'decimal' })}{input('widthCm', { inputMode: 'decimal' })}</div>
+        {!hasVariants && <div className="form-columns">{input('priceUah', { inputMode: 'numeric' })}{input('oldPriceUah', { inputMode: 'numeric' })}</div>}
+        {!hasVariants && <div className="form-columns">{input('heightCm', { inputMode: 'decimal' })}{input('widthCm', { inputMode: 'decimal' })}</div>}
+        <fieldset className="variant-editor">
+          <legend>Розміри (варіанти)</legend>
+          <p className="meta">{hasVariants ? 'Ціна товару береться з розмірів: на сайті буде «від» найнижчої.' : 'Якщо в товару є кілька розмірів, додайте їх тут — тоді ціна й габарити задаються для кожного розміру.'}</p>
+          {values.variants.map((row, index) => (
+            <div className="variant-row" key={index} role="group" aria-label={'Розмір ' + (index + 1)}>
+              <input aria-label={'Артикул, розмір ' + (index + 1)} placeholder="Артикул" value={row.sku} onChange={e => changeVariant(index, { sku: e.target.value })} />
+              <input aria-label={'Назва, розмір ' + (index + 1)} placeholder="300мм" value={row.label} onChange={e => changeVariant(index, { label: e.target.value })} />
+              <input aria-label={'Ціна, розмір ' + (index + 1)} placeholder="Ціна" inputMode="numeric" value={row.priceUah} onChange={e => changeVariant(index, { priceUah: e.target.value })} />
+              <input aria-label={'Висота см, розмір ' + (index + 1)} placeholder="Висота, см" inputMode="decimal" value={row.heightCm} onChange={e => changeVariant(index, { heightCm: e.target.value })} />
+              <input aria-label={'Ширина см, розмір ' + (index + 1)} placeholder="Ширина, см" inputMode="decimal" value={row.widthCm} onChange={e => changeVariant(index, { widthCm: e.target.value })} />
+              <label className="choice"><input type="checkbox" checked={row.inStock} onChange={e => changeVariant(index, { inStock: e.target.checked })} /><span>є</span></label>
+              <button type="button" className="text-link" onClick={() => removeVariant(index)} aria-label={'Видалити розмір ' + (index + 1)}>✕</button>
+            </div>
+          ))}
+          {errors.variants && <p className="field-error" role="alert">{errors.variants}</p>}
+          <button type="button" className="button button--outline" onClick={addVariant}>+ Додати розмір</button>
+        </fieldset>
         {input('material', { maxLength: 40 })}
         <label className="choice"><input type="checkbox" name="inStock" checked={values.inStock} onChange={change} /><span>В наявності</span></label>
         <div className="form-field">

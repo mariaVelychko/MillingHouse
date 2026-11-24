@@ -150,3 +150,27 @@ test('без налаштованих логіна й пароля вхід ви
   assert.equal(res.status, 503);
   app.close();
 });
+
+test('варіанти товару: валідні розміри дають ціну «від», помилки — зрозумілі', () => {
+  const base = { title: 'Хрест', categorySlug: 'tserkovni-vyroby', priceUah: '999' };
+  const ok = validateProductInput({ ...base, variants: [
+    { sku: 'K4', label: '400мм', priceUah: '1140', heightCm: '40' }, { sku: 'K3', label: '300мм', priceUah: 600, inStock: false },
+  ] });
+  assert.deepEqual(ok.errors, {});
+  assert.equal(ok.value.priceUah, 600, 'ціна моделі = найнижча з розмірів');
+  assert.deepEqual(ok.value.variants.map(v => [v.sku, v.position, v.inStock]), [['K4', 0, true], ['K3', 1, false]]);
+  assert.equal(ok.value.variants[0].heightCm, 40);
+
+  const none = validateProductInput(base);
+  assert.deepEqual(none.value.variants, []);
+  assert.equal(none.value.priceUah, 999);
+
+  const bad = [
+    [{ sku: '', label: '300мм', priceUah: 1 }, /артикул і назву/],
+    [{ sku: 'A', label: 'x', priceUah: 0 }, /ціна/],
+    [{ sku: 'A', label: 'x', priceUah: 1.5 }, /ціна/],
+    [{ sku: 'A', label: 'x', priceUah: 5, heightCm: -1 }, /розміри/],
+  ];
+  for (const [variant, pattern] of bad) assert.match(validateProductInput({ ...base, variants: [variant] }).errors.variants, pattern);
+  assert.match(validateProductInput({ ...base, variants: [{ sku: 'A', label: 'x', priceUah: 5 }, { sku: 'A', label: 'y', priceUah: 6 }] }).errors.variants, /повторюється/);
+});

@@ -16,6 +16,30 @@ export async function fetchOrder(number) {
   return response.json();
 }
 
+// Форма оплати від сервера (action, data, signature)
+export async function startPayment(number) {
+  const response = await fetch('/api/orders/' + encodeURIComponent(number) + '/pay', { method: 'POST' });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || 'API ' + response.status);
+  return body;
+}
+
+// Браузер переходить на сторінку оплати LiqPay звичайною POST-формою
+export function goToPayment(form, doc = document) {
+  const element = doc.createElement('form');
+  element.method = 'POST';
+  element.action = form.action;
+  for (const name of ['data', 'signature']) {
+    const input = doc.createElement('input');
+    input.type = 'hidden'; input.name = name; input.value = form[name];
+    element.appendChild(input);
+  }
+  doc.body.appendChild(element);
+  element.submit();
+}
+
+export const paymentStatusLabels = { pending: 'Очікує оплати', paid: 'Оплачено', failed: 'Оплата не пройшла' };
+
 export const deliveryLabels = { nova_poshta: 'Нова Пошта', pickup: 'Самовивіз' };
 export const paymentLabels = { cod: 'Оплата при отриманні', card: 'Оплата карткою' };
 

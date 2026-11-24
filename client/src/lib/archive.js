@@ -1,8 +1,7 @@
-import { compareNames, relevance, sizeCM } from './format.js';
+import { compareNames, relevance, sizesCM } from './format.js';
 
 export function withinSize(record, range) {
-  const cm = sizeCM(record);
-  return cm !== null && cm >= (range.min ?? 0) && cm <= (range.max ?? Infinity);
+  return sizesCM(record).some(cm => cm >= (range.min ?? 0) && cm <= (range.max ?? Infinity));
 }
 
 export function archiveOptions(records, taxonomy, kind) {

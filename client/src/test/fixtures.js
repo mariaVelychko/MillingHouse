@@ -16,3 +16,15 @@ export const data = {
     { id: '3', slug: 'sonce', title: 'Лампа Сонце', category: 'lampy', material: 'wood', sizeInches: 35 / 2.54, description: 'Нічник', images: [], price: { amount: 1200, currency: 'UAH' }, inStock: true, colors: [], specs: [] },
   ],
 };
+
+// Окремий набір для тестів варіантів (щоб не змінювати лічильники в інших тестах)
+export const khrest =
+{
+      id: '4', slug: 'khrest', title: 'Хрест "Восьмигранний"', category: 'lampy', material: 'wood', description: 'Хрест', images: ['img-1'],
+      price: { amount: 600, currency: 'UAH' }, priceFrom: true, inStock: true, colors: [], specs: [],
+      variants: [
+        { sku: 'K300', label: '300мм', price: { amount: 600, currency: 'UAH' }, sizeInches: 30 / 2.54, heightCm: 30, inStock: true },
+        { sku: 'K400', label: '400мм', price: { amount: 1140, currency: 'UAH' }, sizeInches: 40 / 2.54, heightCm: 40, inStock: true },
+        { sku: 'K500', label: '500мм', price: { amount: 1400, currency: 'UAH' }, sizeInches: 50 / 2.54, heightCm: 50, inStock: false },
+      ],
+    };

@@ -36,12 +36,14 @@ function validateOrderInput(body = {}) {
   }
 
   const rawItems = Array.isArray(body.items) ? body.items : [];
-  const merged = new Map();
+  const merged = new Map(); // "slug|variant" -> кількість
   for (const item of rawItems) {
     const slug = text(item?.slug, 200);
+    const variant = text(item?.variant, 60);
     const qty = Number(item?.qty);
     if (!slug || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) { errors.items = 'Некоректний склад кошика.'; continue; }
-    merged.set(slug, Math.min((merged.get(slug) ?? 0) + qty, MAX_QTY));
+    const key = slug + '|' + variant;
+    merged.set(key, Math.min((merged.get(key) ?? 0) + qty, MAX_QTY));
   }
   if (!merged.size && !errors.items) errors.items = 'Кошик порожній.';
 
@@ -52,21 +54,34 @@ function validateOrderInput(body = {}) {
       deliveryMethod, paymentMethod,
       city: deliveryMethod === 'nova_poshta' ? city : null,
       warehouse: deliveryMethod === 'nova_poshta' ? warehouse : null,
-      items: [...merged].map(([slug, qty]) => ({ slug, qty })),
+      items: [...merged].map(([key, qty]) => { const [slug, variant] = key.split('|'); return { slug, ...(variant ? { variant } : {}), qty }; }),
     },
   };
 }
 
 // Складає позиції й суму із цін у БД (ціни з браузера ігноруємо).
+// Якщо у товару є варіанти, обов'язково вказується артикул варіанта (розмір).
 // Повертає { error } або { lines, total }.
 function priceOrder(items, products) {
   const bySlug = new Map(products.map(product => [product.slug, product]));
   const lines = [];
-  for (const { slug, qty } of items) {
+  for (const { slug, variant, qty } of items) {
     const product = bySlug.get(slug);
     if (!product) return { error: 'Товар недоступний: ' + slug };
+    const variants = product.variants ?? [];
+    if (variants.length) {
+      const chosen = variants.find(v => v.sku === variant);
+      if (!chosen) return { error: 'Оберіть розмір товару: ' + product.title };
+      if (chosen.inStock === false) return { error: `Немає в наявності: ${product.title} — ${chosen.label}` };
+      lines.push({
+        productId: product.id, slug, sku: chosen.sku, variantLabel: chosen.label,
+        title: `${product.title} — ${chosen.label}`, unitPriceUah: chosen.priceUah, quantity: qty,
+      });
+      continue;
+    }
+    if (variant) return { error: 'Невідомий розмір товару: ' + product.title };
     if (!product.priceUah || product.inStock === false) return { error: 'Товару немає в наявності: ' + product.title };
-    lines.push({ productId: product.id, slug, title: product.title, unitPriceUah: product.priceUah, quantity: qty });
+    lines.push({ productId: product.id, slug, sku: product.sku ?? null, variantLabel: null, title: product.title, unitPriceUah: product.priceUah, quantity: qty });
   }
   return { lines, total: lines.reduce((sum, line) => sum + line.unitPriceUah * line.quantity, 0) };
 }

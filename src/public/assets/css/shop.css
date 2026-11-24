@@ -46,3 +46,26 @@ button.text-link:hover { color: var(--mh-burgundy); }
 .checkout-lines { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .checkout-lines li { display: flex; justify-content: space-between; gap: 12px; }
 .field-error { color: var(--mh-burgundy); margin: 4px 0 0; }
+
+/* Опис товару зберігає абзаци й списки з імпорту */
+.detail-body .lead { white-space: pre-line; }
+
+/* Вибір розміру на сторінці товару */
+.size-picker { border: 0; padding: 0; margin: 0 0 16px; }
+.size-picker legend { font-weight: 600; margin-bottom: 8px; }
+.size-picker__options { display: flex; flex-wrap: wrap; gap: 8px; }
+.size-pill { position: relative; }
+.size-pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.size-pill span { display: inline-block; padding: 8px 14px; border: 1px solid var(--line, #cdbfa8); border-radius: 999px; background: #fff; font-size: .95rem; }
+.size-pill.is-active span { background: var(--accent, #7a4b22); border-color: var(--accent, #7a4b22); color: #fff; }
+.size-pill input:focus-visible + span { outline: 2px solid var(--accent, #7a4b22); outline-offset: 2px; }
+.size-pill.is-disabled { opacity: .45; }
+.size-pill.is-disabled input { cursor: not-allowed; }
+.price-from { font-size: .85em; font-weight: 400; opacity: .8; }
+.cart-item__variant { margin: 2px 0 8px; }
+
+/* Статус оплати на сторінці замовлення */
+.payment-status { display: grid; gap: 10px; margin: 12px 0; padding: 12px 14px; border-left: 4px solid var(--accent, #7a4b22); background: rgba(255,255,255,.5); }
+.payment-status[data-status="paid"] { border-color: #2e7d32; }
+.payment-status[data-status="failed"] { border-color: #b3261e; }
+.payment-status p { margin: 0; }

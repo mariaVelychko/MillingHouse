@@ -52,6 +52,29 @@ test('сума рахується за цінами з БД', () => {
   assert.ok(priceOrder([{ slug: 'zirka', qty: 1 }], [{ ...products[0], priceUah: null }]).error);
 });
 
+test('товар із варіантами: ціна береться з вибраного розміру', () => {
+  const products = [{ id: 7, slug: 'khrest', title: 'Хрест', priceUah: 600, inStock: true, variants: [
+    { sku: 'A3', label: '300мм', priceUah: 600, inStock: true }, { sku: 'A4', label: '400мм', priceUah: 1140, inStock: true },
+    { sku: 'A5', label: '500мм', priceUah: 1400, inStock: false },
+  ] }];
+  const ok = priceOrder([{ slug: 'khrest', variant: 'A4', qty: 2 }], products);
+  assert.equal(ok.total, 2280);
+  assert.equal(ok.lines[0].title, 'Хрест — 400мм');
+  assert.equal(ok.lines[0].sku, 'A4');
+  assert.equal(ok.lines[0].variantLabel, '400мм');
+  assert.ok(priceOrder([{ slug: 'khrest', qty: 1 }], products).error, 'без розміру не можна');
+  assert.ok(priceOrder([{ slug: 'khrest', variant: 'XX', qty: 1 }], products).error, 'невідомий розмір');
+  assert.ok(priceOrder([{ slug: 'khrest', variant: 'A5', qty: 1 }], products).error, 'розміру немає в наявності');
+  assert.ok(priceOrder([{ slug: 'zirka', variant: 'A4', qty: 1 }], [{ id: 1, slug: 'zirka', title: 'Л', priceUah: 5, inStock: true }]).error, 'розмір у товару без варіантів');
+});
+
+test('той самий товар з різними розмірами не зливається в одну позицію', () => {
+  const { value } = validateOrderInput({ ...valid, items: [
+    { slug: 'khrest', variant: 'A3', qty: 1 }, { slug: 'khrest', variant: 'A4', qty: 1 }, { slug: 'khrest', variant: 'A3', qty: 2 },
+  ] });
+  assert.deepEqual(value.items, [{ slug: 'khrest', variant: 'A3', qty: 3 }, { slug: 'khrest', variant: 'A4', qty: 1 }]);
+});
+
 test('номер замовлення', () => {
   assert.equal(orderNumber(7, new Date(2026, 10, 23)), 'MH-261123-0007');
 });

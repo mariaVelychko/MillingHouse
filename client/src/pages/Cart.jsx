@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/Cart.jsx';
 import { useSiteData } from '../context/SiteData.jsx';
-import { recordImages } from '../lib/data.js';
+import { recordImages, resolveCartLine } from '../lib/data.js';
 import { formatMoney, pluralCount, itemForms } from '../lib/format.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { Icon } from '../components/Icon.jsx';
@@ -19,8 +19,8 @@ export default function Cart() {
   else if (status === 'loading') body = <p className="meta" role="status">Завантаження…</p>;
   else {
     // Товари, яких уже немає в каталозі, ігноруємо
-    const lines = items.map(item => ({ ...item, record: data.products.find(p => p.slug === item.slug) })).filter(line => line.record?.price);
-    const total = lines.reduce((sum, line) => sum + line.record.price.amount * line.qty, 0);
+    const lines = items.map(item => resolveCartLine(item, data.products)).filter(Boolean);
+    const total = lines.reduce((sum, line) => sum + line.unitPrice * line.qty, 0);
     const units = lines.reduce((sum, line) => sum + line.qty, 0);
     body = !lines.length
       ? <EmptyState title="Кошик порожній" message="Додайте вироби з каталогу, щоб оформити замовлення.">
@@ -29,21 +29,22 @@ export default function Cart() {
       : (
         <div className="cart-layout">
           <ul className="cart-list" aria-label="Товари в кошику">
-            {lines.map(({ record, qty }) => {
+            {lines.map(({ record, qty, variant, label, unitPrice, key }) => {
               const image = recordImages(record, data.media)[0];
               return (
-                <li className="cart-item" key={record.slug}>
+                <li className="cart-item" key={key}>
                   <Link className="cart-item__image" to={productPath(record.slug)} aria-hidden="true" tabIndex={-1}><Media image={image} sizes="88px" /></Link>
                   <div className="cart-item__body">
                     <h2 className="cart-item__title"><Link to={productPath(record.slug)}>{record.title}</Link></h2>
+                    {label && <p className="meta cart-item__variant">Розмір: {label}</p>}
                     <div className="cart-item__row">
-                      <div className="qty" role="group" aria-label={'Кількість: ' + record.title}>
-                        <button type="button" aria-label="Зменшити кількість" onClick={() => setQty(record.slug, qty - 1)}>−</button>
+                      <div className="qty" role="group" aria-label={'Кількість: ' + record.title + (label ? ', ' + label : '')}>
+                        <button type="button" aria-label="Зменшити кількість" onClick={() => setQty(record.slug, qty - 1, variant?.sku)}>−</button>
                         <output aria-live="polite">{qty}</output>
-                        <button type="button" aria-label="Збільшити кількість" onClick={() => setQty(record.slug, qty + 1)}>+</button>
+                        <button type="button" aria-label="Збільшити кількість" onClick={() => setQty(record.slug, qty + 1, variant?.sku)}>+</button>
                       </div>
-                      <strong>{formatMoney(record.price.amount * qty)}</strong>
-                      <button type="button" className="text-link" onClick={() => remove(record.slug)}>Видалити</button>
+                      <strong>{formatMoney(unitPrice * qty)}</strong>
+                      <button type="button" className="text-link" onClick={() => remove(record.slug, variant?.sku)}>Видалити</button>
                     </div>
                   </div>
                 </li>

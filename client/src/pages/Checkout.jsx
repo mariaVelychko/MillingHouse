@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/Cart.jsx';
 import { useSiteData } from '../context/SiteData.jsx';
+import { resolveCartLine } from '../lib/data.js';
 import { formatMoney } from '../lib/format.js';
-import { deliveryLabels, paymentLabels, submitOrder, validateCheckout } from '../lib/orders.js';
+import { deliveryLabels, goToPayment, paymentLabels, startPayment, submitOrder, validateCheckout } from '../lib/orders.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { Icon } from '../components/Icon.jsx';
 import { Breadcrumbs, EmptyState, LoadError } from '../components/Ui.jsx';
@@ -21,8 +22,8 @@ export default function Checkout() {
   const [failure, setFailure] = useState('');
 
   const lines = status === 'ready'
-    ? items.map(item => ({ ...item, record: data.products.find(p => p.slug === item.slug) })).filter(l => l.record?.price) : [];
-  const total = lines.reduce((sum, l) => sum + l.record.price.amount * l.qty, 0);
+    ? items.map(item => resolveCartLine(item, data.products)).filter(Boolean) : [];
+  const total = lines.reduce((sum, l) => sum + l.unitPrice * l.qty, 0);
   const shipping = values.deliveryMethod === 'nova_poshta';
 
   const change = event => {
@@ -41,9 +42,13 @@ export default function Checkout() {
     if (first) { document.getElementById('checkout-' + first)?.focus(); return; }
     setSending(true);
     try {
-      const result = await submitOrder({ ...values, items: lines.map(({ slug, qty }) => ({ slug, qty })) });
+      const result = await submitOrder({ ...values, items: lines.map(({ slug, variant, qty }) => ({ slug, ...(variant ? { variant: variant.sku } : {}), qty })) });
       if (result.errors) { setErrors(result.errors); if (result.errors.items) setFailure(result.errors.items); return; }
       clear();
+      if (values.paymentMethod === 'card') {
+        try { goToPayment(await startPayment(result.order.number)); return; }
+        catch (paymentError) { console.error(paymentError); /* замовлення збережене: оплатити можна зі сторінки замовлення */ }
+      }
       navigate('/order/' + encodeURIComponent(result.order.number));
     } catch (error) {
       console.error(error);
@@ -113,9 +118,9 @@ export default function Checkout() {
                 <input type="radio" name="paymentMethod" value="cod" checked={values.paymentMethod === 'cod'} onChange={change} />
                 <span>{paymentLabels.cod}</span>
               </label>
-              <label className="choice choice--disabled">
-                <input type="radio" name="paymentMethod" value="card" disabled />
-                <span>{paymentLabels.card} <small className="meta">(скоро)</small></span>
+              <label className="choice">
+                <input type="radio" name="paymentMethod" value="card" checked={values.paymentMethod === 'card'} onChange={change} />
+                <span>{paymentLabels.card} <small className="meta">(Visa / Mastercard, LiqPay)</small></span>
               </label>
             </div>
           </fieldset>
@@ -126,8 +131,8 @@ export default function Checkout() {
         <aside className="cart-summary" aria-label="Ваше замовлення">
           <h2 className="cart-item__title">Ваше замовлення</h2>
           <ul className="checkout-lines">
-            {lines.map(({ record, qty }) => (
-              <li key={record.slug}><span>{record.title} × {qty}</span><strong>{formatMoney(record.price.amount * qty)}</strong></li>
+            {lines.map(({ record, qty, label, unitPrice, key }) => (
+              <li key={key}><span>{record.title}{label ? ' — ' + label : ''} × {qty}</span><strong>{formatMoney(unitPrice * qty)}</strong></li>
             ))}
           </ul>
           <p className="cart-summary__total"><span>Разом</span><span data-testid="checkout-total">{formatMoney(total)}</span></p>

@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import { adminFetch, statusLabels } from '../../lib/adminApi.js';
 import { formatMoney } from '../../lib/format.js';
-import { deliveryLabels, paymentLabels } from '../../lib/orders.js';
+import { deliveryLabels, paymentLabels, paymentStatusLabels } from '../../lib/orders.js';
 
 export default function AdminOrders() {
   const [orders, setOrders] = useState(null);
@@ -45,7 +45,7 @@ export default function AdminOrders() {
                 </tr>
                 {open === order.number && (
                   <tr className="admin-details"><td colSpan={6}>
-                    <p>{deliveryLabels[order.deliveryMethod]}{order.city ? `: ${order.city}, ${order.warehouse}` : ''} · {paymentLabels[order.paymentMethod]}</p>
+                    <p>{deliveryLabels[order.deliveryMethod]}{order.city ? `: ${order.city}, ${order.warehouse}` : ''} · {paymentLabels[order.paymentMethod]}{order.paymentMethod === 'card' ? ` (${(paymentStatusLabels[order.paymentStatus] ?? order.paymentStatus).toLowerCase()})` : ''}</p>
                     {order.email && <p>E-mail: {order.email}</p>}
                     {order.comment && <p>Коментар: {order.comment}</p>}
                     <ul>{order.items.map(i => <li key={i.id}>{i.title} × {i.quantity} — {formatMoney(i.unitPriceUah * i.quantity)}</li>)}</ul>

@@ -5,6 +5,7 @@ const productView = row => ({
   id: row.id, slug: row.slug, sku: row.sku, title: row.title, description: row.description, material: row.material,
   heightCm: row.heightCm, widthCm: row.widthCm, priceUah: row.priceUah, oldPriceUah: row.oldPriceUah,
   inStock: row.inStock, colors: row.colors, categorySlug: row.categorySlug, imageUrls: imageList(row),
+  variants: (row.variants ?? []).map(({ sku, label, priceUah, oldPriceUah, heightCm, widthCm, inStock }) => ({ sku, label, priceUah, oldPriceUah, heightCm, widthCm, inStock })),
 });
 
 module.exports = function adminRoutes(auth, service) {
