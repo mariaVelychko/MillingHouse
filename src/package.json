@@ -10,7 +10,8 @@
     "seed": "node prisma/seed.js",
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
-    "build": "npm --prefix ../client run build"
+    "build": "npm --prefix ../client run build",
+    "import:woo": "node scripts/import-woocommerce.js"
   },
   "keywords": [],
   "author": "",
