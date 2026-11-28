@@ -8,7 +8,9 @@ const toPublic = order => ({
   items: order.items.map(({ slug, title, sku, variantLabel, unitPriceUah, quantity }) => ({ slug, title, sku, variantLabel, unitPriceUah, quantity })),
 });
 
-module.exports = function ordersRoutes(orders, payments) {
+const { buildInvoice, sellerFromEnv } = require('../lib/invoice');
+
+module.exports = function ordersRoutes(orders, payments, { seller = sellerFromEnv() } = {}) {
   const router = express.Router();
   const wrap = handler => (req, res, next) => Promise.resolve(handler(req, res)).catch(next);
 
@@ -23,6 +25,18 @@ module.exports = function ordersRoutes(orders, payments) {
     if (!order) return res.status(404).json({ error: 'Замовлення не знайдено' });
     if (payments) order = await payments.sync(order);
     res.json(toPublic(order));
+  }));
+
+  // Рахунок у PDF (без телефону й пошти покупця)
+  router.get('/:number/invoice', wrap(async (req, res) => {
+    const order = await orders.getOrder(req.params.number);
+    if (!order) return res.status(404).json({ error: 'Замовлення не знайдено' });
+    const pdf = await buildInvoice(order, seller);
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="invoice-${order.number}.pdf"`,
+      'Cache-Control': 'no-store',
+    }).send(pdf);
   }));
 
   // Форма для переходу на сторінку оплати LiqPay

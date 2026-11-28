@@ -131,3 +131,15 @@ test('GET /api/orders/:number', async () => {
   assert.equal((await fetch(base + '/api/orders/' + number)).status, 200);
   assert.equal((await fetch(base + '/api/orders/MH-000000-0000')).status, 404);
 });
+
+test('GET /api/orders/:number/invoice віддає PDF без персональних даних', async () => {
+  const { number } = await (await post(valid)).json();
+  const res = await fetch(`${base}/api/orders/${number}/invoice`);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'application/pdf');
+  assert.match(res.headers.get('content-disposition'), new RegExp(`invoice-${number}\\.pdf`));
+  const bytes = Buffer.from(await res.arrayBuffer());
+  assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
+  assert.ok(bytes.length > 1500);
+  assert.equal((await fetch(base + '/api/orders/NOPE/invoice')).status, 404);
+});

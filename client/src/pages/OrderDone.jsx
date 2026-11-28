@@ -66,6 +66,7 @@ export default function OrderDone() {
                 {payError && <p className="field-error" role="alert">{payError}</p>}
               </div>
             )}
+            <a className="button button--outline" href={`/api/orders/${encodeURIComponent(order.number)}/invoice`} download>Завантажити рахунок (PDF)</a>
             <Link className="button button--primary" to="/catalog">Продовжити покупки <Icon name="arrow" /></Link>
           </section>
         </>
