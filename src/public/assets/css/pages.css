@@ -529,3 +529,237 @@
     grid-column: 1 / -1;
   }
 }
+
+/* ---------- Про нас: напрями та доставка ---------- */
+.about-service .section-heading h2 {
+  font-size: clamp(1.7rem, 3vw, 2.95rem);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+  margin-block-start: clamp(18px, 2.4vw, 32px);
+}
+
+.service-grid article {
+  padding: clamp(20px, 2.4vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--mh-ivory);
+}
+
+.service-grid__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: var(--mh-sand);
+  color: var(--mh-walnut);
+}
+
+.service-grid__icon .line-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.service-grid h3 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+}
+
+.service-grid__lead {
+  margin: 0 0 14px;
+  line-height: 1.5;
+  color: var(--mh-chocolate);
+}
+
+.service-grid ul {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 14px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.service-grid li {
+  position: relative;
+  padding-inline-start: 20px;
+  font-size: .93rem;
+  line-height: 1.45;
+  color: var(--mh-walnut);
+}
+
+.service-grid li::before {
+  position: absolute;
+  inset: .55em auto auto 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mh-wood);
+  content: "";
+}
+
+@media (max-width: 700px) {
+  .service-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Контакти ---------- */
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow .25s, border-color .25s;
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+  border-color: var(--mh-wood);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--mh-chocolate), transparent 86%);
+}
+
+.contact-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--mh-sand);
+  color: var(--mh-walnut);
+}
+
+.contact-card__icon .line-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.contact-card__text {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.contact-card__text small {
+  color: var(--mh-walnut);
+}
+
+.contact-card__text strong {
+  overflow-wrap: anywhere;
+  font-size: 1.05rem;
+  color: var(--mh-chocolate);
+}
+
+.contact-card > .icon {
+  margin-inline-start: auto;
+}
+
+.contact-how {
+  margin-block-start: 10px;
+}
+
+.contact-how h3 {
+  margin: 0 0 12px;
+}
+
+.contact-how ol {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-how li {
+  display: flex;
+  gap: 14px;
+}
+
+.contact-how li > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--mh-chocolate);
+  color: var(--mh-ivory);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.contact-how strong {
+  display: block;
+  color: var(--mh-chocolate);
+}
+
+.contact-how p {
+  margin: 2px 0 0;
+  font-size: .93rem;
+  line-height: 1.45;
+  color: var(--mh-walnut);
+}
+
+.inquiry-panel {
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--mh-chocolate), transparent 92%);
+}
+
+.inquiry-panel input,
+.inquiry-panel select,
+.inquiry-panel textarea {
+  border-radius: 6px;
+  background: var(--mh-ivory);
+}
+
+.inquiry-panel :is(input, select, textarea):focus {
+  outline: 2px solid var(--mh-wood);
+  outline-offset: 1px;
+}
+
+/* ---------- Запити з форми ---------- */
+.inquiry-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.inquiry-success {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding-block: clamp(10px, 2vw, 24px);
+}
+
+.inquiry-success__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--mh-chocolate);
+  color: var(--mh-ivory);
+  font-size: 1.6rem;
+}
+
+.inquiry-success h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.inquiry-success p {
+  margin: 0;
+  color: var(--mh-walnut);
+}

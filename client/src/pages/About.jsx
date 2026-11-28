@@ -14,6 +14,12 @@ const steps = [
   ['layers', 'Оздоблення й огляд', 'Обробляють поверхню й перевіряють деталі готового виробу.'],
 ];
 
+const service = [
+  ['mail', 'Доставка', 'Надсилаємо Новою поштою по всій Україні.', ['Місто й відділення обираєте під час оформлення', 'Номер замовлення можна перевірити на сайті']],
+  ['cart', 'Оплата', 'Обирайте зручний спосіб під час оформлення.', ['Карткою онлайн через LiqPay', 'Готівкою при отриманні на відділенні']],
+  ['model', 'Індивідуальні замовлення', 'Виріб за вашим задумом, розміром і сюжетом.', ['Терміни й вартість обговорюємо індивідуально', 'Розробляємо модель і виготовляємо на ЧПК']],
+];
+
 export default function About() {
   usePageTitle('Про нас');
   const { status, data } = useSiteData();
@@ -25,9 +31,9 @@ export default function About() {
       <div className="container">
         <Breadcrumbs trail={[['Про нас']]} />
         <section className="about-hero" aria-labelledby="about-title">
-          <h1 id="about-title">Власне виробництво</h1>
+          <h1 id="about-title">Про MillingHouse</h1>
           <div className="about-hero__body">
-            <p className="lead">Виготовляємо вироби з натурального дерева. Частину моделей розробляємо самостійно й втілюємо на власних верстатах із ЧПК.</p>
+            <p className="lead">Виготовляємо вироби з натурального дерева: лампи, різьблені панно, іграшки та церковні вироби. Частину моделей розробляємо самостійно й втілюємо на власних верстатах із ЧПК.</p>
             <a className="text-link" href="#process">Як виготовляємо вироби <Icon name="down" /></a>
           </div>
           <figure className="about-hero__figure"><FigureImage image={hero} eager sizes="91vw" /></figure>
@@ -53,6 +59,25 @@ export default function About() {
               {steps.map(([icon, title, text]) => <li key={title}><LineIcon name={icon} /><div><h3>{title}</h3><p>{text}</p></div></li>)}
             </ol>
             <div><div className="about-images"><PhotoGrid images={details} title="Етапи роботи з деревом" /></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--sand about-service" aria-labelledby="service-title" id="service">
+        <div className="container">
+          <div className="section-heading">
+            <div><h2 id="service-title">Доставка й оплата</h2><p>Усе, що потрібно знати перед замовленням.</p></div>
+            <Link className="text-link" to="/contacts">Є запитання? Напишіть нам <Icon name="arrow" /></Link>
+          </div>
+          <div className="service-grid">
+            {service.map(([icon, title, lead, points]) => (
+              <article key={title}>
+                <span className="service-grid__icon"><LineIcon name={icon} /></span>
+                <h3>{title}</h3>
+                <p className="service-grid__lead">{lead}</p>
+                <ul>{points.map(point => <li key={point}>{point}</li>)}</ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>

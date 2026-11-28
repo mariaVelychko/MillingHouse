@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { findInOrder, resolveImage } from '../lib/data.js';
 import { useSiteData } from '../context/SiteData.jsx';
@@ -6,12 +7,23 @@ import { Icon, LineIcon } from '../components/Icon.jsx';
 import Media from '../components/Media.jsx';
 import { CategoryCard, MosaicCard, ProductCard } from '../components/Cards.jsx';
 import { LoadError } from '../components/Ui.jsx';
+import HeroSlider from '../components/HeroSlider.jsx';
 
-const paths = [
-  ['/catalog', 'Каталог', 'Моделі, форми та розміри'],
-  ['/portfolio', 'Портфоліо', 'Композиції та деталі різьблення'],
-  ['/contacts?type=custom#inquiry', 'На замовлення', 'Виріб за вашим задумом'],
+const benefits = [
+  ['wood', 'Натуральне дерево', 'Вироби з масиву, оздоблені вручну'],
+  ['cnc', 'Власне виробництво', 'Верстати з ЧПК і власні моделі'],
+  ['cart', 'Зручна оплата', 'Карткою онлайн або при отриманні'],
+  ['mail', 'Доставка Новою поштою', 'По всій Україні'],
 ];
+
+const steps = [
+  ['Оберіть виріб', 'Перегляньте каталог, виберіть розмір і додайте до кошика.'],
+  ['Оформіть замовлення', 'Вкажіть контакти та відділення Нової пошти. Реєстрація не потрібна.'],
+  ['Оплатіть', 'Карткою онлайн або готівкою при отриманні.'],
+  ['Отримайте', 'Надсилаємо Новою поштою. Номер замовлення можна перевірити на сайті.'],
+];
+
+const SHOWN = 8;
 
 export default function Home() {
   usePageTitle('');
@@ -19,32 +31,27 @@ export default function Home() {
   const ready = status === 'ready';
   const { taxonomy, media: images, site } = data ?? {};
   const works = ready ? findInOrder(data.works, site.featuredWorkSlugs) : [];
-  const selection = ready ? findInOrder(data.products, site.selectedProductSlugs) : [];
+  const [tab, setTab] = useState('all');
+  const sellable = useMemo(() => {
+    if (!ready) return [];
+    const picked = findInOrder(data.products, site.selectedProductSlugs);
+    const rest = data.products.filter(p => !picked.includes(p) && p.price && p.inStock !== false);
+    return [...picked, ...rest];
+  }, [ready, data, site]);
+  const tabs = ready ? taxonomy.categories.filter(c => sellable.some(p => p.category === c.id)) : [];
+  const selection = sellable.filter(p => tab === 'all' || p.category === tab).slice(0, SHOWN);
 
   return (
     <main id="main" tabIndex={-1}>
-      <section className="home-hero" aria-labelledby="hero-title">
-        <div className="container home-hero__layout">
-          <div className="home-hero__content">
-            <p className="eyebrow">Вироби з натурального дерева</p>
-            <h1 id="hero-title">Дерев’яні вироби <span>з характером</span></h1>
-            <p className="lead">Лампи, різьблені панно, іграшки та церковні вироби. Розробляємо власні моделі й працюємо на верстатах із ЧПК.</p>
-            <div className="button-row">
-              <Link className="button button--primary" to="/catalog">Перейти в каталог <Icon name="arrow" /></Link>
-              <Link className="button button--outline" to="/about">Про виробництво</Link>
-            </div>
-          </div>
-        </div>
-        <div className="home-hero__figure">{ready && <Media image={resolveImage(images, site.heroImage)} eager sizes="(max-width: 700px) 100vw, 72vw" />}</div>
+      <section className="home-hero" aria-label="Головна пропозиція">
+        <HeroSlider />
       </section>
 
-      <nav className="home-paths" aria-label="Почати перегляд">
-        <div className="container home-paths__grid">
-          {paths.map(([to, title, text]) => (
-            <Link key={to} className="path-link" to={to}><span><strong>{title}</strong><small>{text}</small></span><Icon name="arrow" /></Link>
-          ))}
-        </div>
-      </nav>
+      <ul className="home-benefits container" aria-label="Переваги">
+        {benefits.map(([icon, title, text]) => (
+          <li key={title}><LineIcon name={icon} /><span><strong>{title}</strong><small>{text}</small></span></li>
+        ))}
+      </ul>
 
       <section className="section container home-categories" aria-labelledby="categories-title">
         <div className="home-categories__intro">
@@ -56,6 +63,25 @@ export default function Home() {
             : status === 'error' && <LoadError />}
         </div>
       </section>
+
+      {sellable.length > 0 && (
+        <section className="section container home-selection" aria-labelledby="selection-title">
+          <div className="section-heading">
+            <h2 id="selection-title">Вибрані вироби</h2>
+            <Link className="text-link" to="/catalog">Весь каталог <Icon name="arrow" /></Link>
+          </div>
+          {tabs.length > 1 && (
+            <div className="home-tabs" role="group" aria-label="Категорії виробів">
+              {[{ id: 'all', title: 'Усі' }, ...tabs].map(t => (
+                <button key={t.id} type="button" className={'home-tab' + (tab === t.id ? ' is-active' : '')} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.title}</button>
+              ))}
+            </div>
+          )}
+          <div className="card-grid home-product-grid">
+            {selection.map(product => <ProductCard key={product.slug} record={product} taxonomy={taxonomy} images={images} />)}
+          </div>
+        </section>
+      )}
 
       {works.length > 0 && (
         <section className="section home-featured" aria-labelledby="featured-title">
@@ -88,17 +114,14 @@ export default function Home() {
         </div>
       </section>
 
-      {selection.length > 0 && (
-        <section className="section container home-selection" aria-labelledby="selection-title">
-          <div className="section-heading">
-            <h2 id="selection-title">Вибрані вироби</h2>
-            <Link className="text-link" to="/catalog">Весь каталог <Icon name="arrow" /></Link>
-          </div>
-          <div className="card-grid home-product-grid">
-            {selection.map(product => <ProductCard key={product.slug} record={product} taxonomy={taxonomy} images={images} />)}
-          </div>
-        </section>
-      )}
+      <section className="section container home-steps" aria-labelledby="steps-title">
+        <div className="section-heading"><h2 id="steps-title">Як замовити</h2></div>
+        <ol className="steps-grid">
+          {steps.map(([title, text], i) => (
+            <li key={title}><span className="steps-grid__num">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>
+          ))}
+        </ol>
+      </section>
 
       <section className="custom-band custom-band--editorial" aria-labelledby="custom-title">
         <div className="container custom-band__inner">
