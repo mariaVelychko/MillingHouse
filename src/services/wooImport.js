@@ -14,7 +14,7 @@ const CATEGORY_MAP = {
 const MATERIAL_MAP = { 'Дерево': 'wood', 'Пластик': 'plastic', 'Метал': 'metal', 'Залізо': 'metal' };
 
 // CSV за RFC 4180: лапки, коми й переноси рядків усередині полів, BOM
-function parseCsv(text) {
+function parseCsv(text, delimiter = ',') {
   const rows = [];
   let row = [], field = '', quoted = false;
   const src = text.replace(/^﻿/, '');
@@ -23,7 +23,7 @@ function parseCsv(text) {
     if (quoted) {
       if (ch === '"') { if (src[i + 1] === '"') { field += '"'; i++; } else quoted = false; } else field += ch;
     } else if (ch === '"') quoted = true;
-    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === delimiter) { row.push(field); field = ''; }
     else if (ch === '\n' || ch === '\r') {
       if (ch === '\r' && src[i + 1] === '\n') i++;
       row.push(field); field = '';
