@@ -32,7 +32,7 @@ describe('оформлення', () => {
     await user.click(await screen.findByRole('button', { name: 'Підтвердити замовлення' }));
     expect(await screen.findByText('Вкажіть ім’я.')).toBeInTheDocument();
     expect(screen.getByText('Вкажіть місто.')).toBeInTheDocument();
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock.mock.calls.some(([url]) => url === '/api/orders')).toBe(false);
     vi.unstubAllGlobals();
   });
 
@@ -51,7 +51,7 @@ describe('оформлення', () => {
 
     expect(await screen.findByRole('heading', { name: 'Дякуємо за замовлення!' })).toBeInTheDocument();
     expect(screen.getByText('MH-261123-0001')).toBeInTheDocument();
-    const [, options] = fetchMock.mock.calls[0];
+    const [, options] = fetchMock.mock.calls.find(([url]) => url === '/api/orders');
     const sent = JSON.parse(options.body);
     expect(sent.items).toEqual([{ slug: 'zirka', qty: 2 }]);
     expect(sent.deliveryMethod).toBe('pickup');
@@ -78,7 +78,7 @@ describe('оформлення', () => {
     expect(submitted.action).toBe('https://www.liqpay.ua/api/3/checkout');
     expect(submitted.method.toLowerCase()).toBe('post');
     expect(Object.fromEntries(new FormData(submitted))).toEqual({ data: 'DATA', signature: 'SIG' });
-    expect(fetchMock.mock.calls[1][0]).toBe('/api/orders/MH-1/pay');
+    expect(fetchMock.mock.calls.some(([url]) => url === '/api/orders/MH-1/pay')).toBe(true);
     submit.mockRestore();
     vi.unstubAllGlobals();
   });
@@ -113,6 +113,60 @@ describe('оформлення', () => {
     await user.click(screen.getByRole('button', { name: 'Підтвердити замовлення' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('немає в наявності');
     expect(JSON.parse(localStorage.getItem('millinghouse-cart'))).toHaveLength(1);
+    vi.unstubAllGlobals();
+  });
+
+  it('Нова пошта: місто й відділення обираються зі списку', async () => {
+    const user = userEvent.setup();
+    const ref = '8d5a980d-391c-11dd-90d9-001a92567626';
+    const order = { number: 'MH-3', totalUah: 800, deliveryMethod: 'nova_poshta', paymentMethod: 'cod', city: 'м. Київ', warehouse: 'Відділення №1', items: [] };
+    const fetchMock = vi.fn((url, options) => {
+      if (url === '/api/delivery/status') return json(200, { enabled: true });
+      if (url.startsWith('/api/delivery/cities')) return json(200, [{ ref, name: 'м. Київ, Київська обл.' }]);
+      if (url.startsWith('/api/delivery/warehouses')) return json(200, [{ ref: 'w1', name: 'Відділення №1: вул. Тестова, 1' }]);
+      return options?.method === 'POST' ? json(201, order) : json(200, order);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    localStorage.setItem('millinghouse-cart', JSON.stringify([{ slug: 'zirka', qty: 1 }]));
+    renderApp('/checkout');
+    await user.type(await screen.findByLabelText('Ім’я *'), 'Марія');
+    await user.type(screen.getByLabelText('Телефон *'), '0671234567');
+    const city = await screen.findByRole('combobox', { name: /Місто/ });
+    expect(screen.getByRole('combobox', { name: /Відділення/ })).toBeDisabled();
+    await user.type(city, 'Київ');
+    await user.click(await screen.findByRole('option', { name: 'м. Київ, Київська обл.' }));
+    const warehouse = screen.getByRole('combobox', { name: /Відділення/ });
+    await waitFor(() => expect(warehouse).toBeEnabled());
+    await user.click(warehouse);
+    await user.click(await screen.findByRole('option', { name: /Відділення №1/ }));
+    await user.click(screen.getByRole('button', { name: 'Підтвердити замовлення' }));
+    await screen.findByRole('heading', { name: 'Дякуємо за замовлення!' });
+    const post = fetchMock.mock.calls.find(([url, o]) => url === '/api/orders' && o?.method === 'POST');
+    expect(JSON.parse(post[1].body)).toMatchObject({ city: 'м. Київ, Київська обл.', warehouse: 'Відділення №1: вул. Тестова, 1', deliveryMethod: 'nova_poshta' });
+    vi.unstubAllGlobals();
+  });
+
+  it('Нова пошта: без вибору міста зі списку замовлення не відправляється', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn(url => (url === '/api/delivery/status' ? json(200, { enabled: true }) : json(200, [])));
+    vi.stubGlobal('fetch', fetchMock);
+    localStorage.setItem('millinghouse-cart', JSON.stringify([{ slug: 'zirka', qty: 1 }]));
+    renderApp('/checkout');
+    await user.type(await screen.findByLabelText('Ім’я *'), 'Марія');
+    await user.type(screen.getByLabelText('Телефон *'), '0671234567');
+    await user.type(await screen.findByRole('combobox', { name: /Місто/ }), 'Київ');
+    await user.click(screen.getByRole('button', { name: 'Підтвердити замовлення' }));
+    expect(await screen.findByText('Оберіть місто зі списку.')).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url]) => url === '/api/orders')).toBe(false);
+    vi.unstubAllGlobals();
+  });
+
+  it('сторінка замовлення має посилання на PDF-рахунок', async () => {
+    const order = { number: 'MH-9', totalUah: 800, deliveryMethod: 'pickup', paymentMethod: 'cod', city: null, warehouse: null, items: [] };
+    vi.stubGlobal('fetch', vi.fn(() => json(200, order)));
+    renderApp('/order/MH-9');
+    const link = await screen.findByRole('link', { name: /Завантажити рахунок/ });
+    expect(link).toHaveAttribute('href', '/api/orders/MH-9/invoice');
     vi.unstubAllGlobals();
   });
 });

@@ -63,7 +63,7 @@ describe('варіанти (розміри)', () => {
     await user.click(screen.getByLabelText(/Самовивіз/));
     await user.click(screen.getByRole('button', { name: 'Підтвердити замовлення' }));
     await vi.waitFor(() => expect(fetchMock).toHaveBeenCalled());
-    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    const body = JSON.parse(fetchMock.mock.calls.find(([url]) => url === '/api/orders')[1].body);
     expect(body.items).toEqual([{ slug: 'khrest', variant: 'K400', qty: 2 }, { slug: 'khrest', variant: 'K300', qty: 1 }]);
     vi.unstubAllGlobals();
   });

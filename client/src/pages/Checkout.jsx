@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/Cart.jsx';
 import { useSiteData } from '../context/SiteData.jsx';
@@ -7,6 +7,8 @@ import { formatMoney } from '../lib/format.js';
 import { deliveryLabels, goToPayment, paymentLabels, startPayment, submitOrder, validateCheckout } from '../lib/orders.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { Icon } from '../components/Icon.jsx';
+import Autocomplete from '../components/Autocomplete.jsx';
+import { deliveryEnabled, searchCities, searchWarehouses } from '../lib/delivery.js';
 import { Breadcrumbs, EmptyState, LoadError } from '../components/Ui.jsx';
 
 const initial = { customerName: '', phone: '', email: '', comment: '', deliveryMethod: 'nova_poshta', city: '', warehouse: '', paymentMethod: 'cod' };
@@ -20,6 +22,9 @@ export default function Checkout() {
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState('');
+  const [npEnabled, setNpEnabled] = useState(false);
+  const [cityRef, setCityRef] = useState(null);
+  useEffect(() => { deliveryEnabled().then(setNpEnabled); }, []);
 
   const lines = status === 'ready'
     ? items.map(item => resolveCartLine(item, data.products)).filter(Boolean) : [];
@@ -37,6 +42,7 @@ export default function Checkout() {
     event.preventDefault();
     setFailure('');
     const found = validateCheckout(values);
+    if (shipping && npEnabled && !cityRef && !found.city) found.city = 'Оберіть місто зі списку.';
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) { document.getElementById('checkout-' + first)?.focus(); return; }
@@ -104,8 +110,24 @@ export default function Checkout() {
             </div>
             {shipping && (
               <div className="form-columns">
-                {field('city', 'Місто *', { autoComplete: 'address-level2' })}
-                {field('warehouse', 'Відділення або поштомат *', { maxLength: 200, placeholder: 'Наприклад, Відділення №12' })}
+                {npEnabled ? (
+                  <>
+                    <Autocomplete id="checkout-city" label="Місто *" value={values.city} placeholder="Почніть вводити назву"
+                      error={errors.city} fetcher={searchCities}
+                      onType={text => { setCityRef(null); setValues(v => ({ ...v, city: text, warehouse: '' })); }}
+                      onSelect={item => { setCityRef(item.ref); setValues(v => ({ ...v, city: item.name, warehouse: '' })); setErrors(e => ({ ...e, city: undefined })); }} />
+                    <Autocomplete id="checkout-warehouse" label="Відділення або поштомат *" value={values.warehouse}
+                      placeholder={cityRef ? 'Номер або вулиця' : 'Спочатку оберіть місто'} disabled={!cityRef} openOnFocus minChars={0}
+                      error={errors.warehouse} fetcher={query => searchWarehouses(cityRef, query)}
+                      onType={text => setValues(v => ({ ...v, warehouse: text }))}
+                      onSelect={item => { setValues(v => ({ ...v, warehouse: item.name })); setErrors(e => ({ ...e, warehouse: undefined })); }} />
+                  </>
+                ) : (
+                  <>
+                    {field('city', 'Місто *', { autoComplete: 'address-level2' })}
+                    {field('warehouse', 'Відділення або поштомат *', { maxLength: 200, placeholder: 'Наприклад, Відділення №12' })}
+                  </>
+                )}
               </div>
             )}
             {!shipping && <p className="meta">Адресу самовивозу уточнимо після оформлення.</p>}

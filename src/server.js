@@ -6,7 +6,7 @@ const express = require('express');
 const CLIENT_DIST = path.join(__dirname, '..', 'client', 'dist');
 
 // Фабрика застосунку: каталог передається ззовні, тому сервер легко тестувати без БД
-function createApp(catalog, { orders, payments, admin, clientDist = CLIENT_DIST } = {}) {
+function createApp(catalog, { orders, payments, inquiries, delivery, admin, clientDist = CLIENT_DIST } = {}) {
   const app = express();
   app.use(express.json());
 
@@ -16,6 +16,8 @@ function createApp(catalog, { orders, payments, admin, clientDist = CLIENT_DIST 
   });
   app.use('/api', require('./routes/api')(catalog));
   if (orders) app.use('/api/orders', require('./routes/orders')(orders, payments));
+  if (delivery) app.use('/api/delivery', require('./routes/delivery')(delivery));
+  if (inquiries) app.use('/api/inquiries', require('./routes/inquiries')(inquiries));
   if (payments) {
     // Серверний виклик LiqPay (форма application/x-www-form-urlencoded з data і signature)
     app.post('/api/payments/liqpay/callback', express.urlencoded({ extended: false }), async (req, res, next) => {
@@ -57,6 +59,8 @@ if (require.main === module) {
   const PORT = process.env.PORT || 3000;
   const app = createApp(require('./services/catalogService'), {
     orders: orderService,
+    inquiries: require('./services/inquiryService'),
+    delivery: require('./lib/novaposhta').createNovaPoshta({ apiKey: process.env.NOVAPOSHTA_API_KEY }),
     payments: require('./services/paymentService').createPaymentService({
       liqpay: createLiqPay({
         publicKey: process.env.LIQPAY_PUBLIC_KEY, privateKey: process.env.LIQPAY_PRIVATE_KEY,

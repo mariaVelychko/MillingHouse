@@ -69,3 +69,55 @@ button.text-link:hover { color: var(--mh-burgundy); }
 .payment-status[data-status="paid"] { border-color: #2e7d32; }
 .payment-status[data-status="failed"] { border-color: #b3261e; }
 .payment-status p { margin: 0; }
+
+/* Підказки міст і відділень Нової пошти */
+.autocomplete {
+  position: relative;
+}
+
+.autocomplete__busy {
+  position: absolute;
+  inset: 2px 12px auto auto;
+}
+
+.autocomplete__list {
+  position: absolute;
+  z-index: 20;
+  inset: 100% 0 auto;
+  max-height: 260px;
+  margin: 4px 0 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--mh-wood);
+  border-radius: 6px;
+  background: var(--mh-ivory);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--mh-chocolate), transparent 80%);
+}
+
+.autocomplete__list li {
+  padding: 9px 12px;
+  border-radius: 4px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.autocomplete__list li:hover,
+.autocomplete__list li.is-active {
+  background: var(--mh-sand);
+}
+
+.autocomplete__empty {
+  cursor: default;
+}
+
+/* Радіокнопки вибору доставки й оплати: компактні, текст поруч */
+.choice input[type="radio"] {
+  flex: none;
+  width: 22px;
+  min-width: 0;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--mh-chocolate);
+}
