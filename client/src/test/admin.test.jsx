@@ -153,4 +153,19 @@ describe('адмінка', () => {
     await waitFor(() => expect(screen.queryByText('Лампа Сонце')).not.toBeInTheDocument());
     confirm.mockRestore(); vi.unstubAllGlobals();
   });
+
+  it('запити: список і зміна статусу', async () => {
+    const user = userEvent.setup();
+    const inquiry = { id: 7, createdAt: '2026-11-28T10:00:00Z', type: 'custom', name: 'Олена', email: 'o@a.ua', phone: null, message: 'Потрібна панель 40×60', ref: null, status: 'new' };
+    const fetchMock = mockApi([
+      ['GET', '/api/admin/me', () => res(200, { admin: true, configured: true })],
+      ['PATCH', '/api/admin/inquiries/7', () => res(200, { ...inquiry, status: 'done' })],
+      ['GET', '/api/admin/inquiries', () => res(200, [inquiry])],
+    ]);
+    renderApp('/admin/inquiries');
+    expect(await screen.findByText('Потрібна панель 40×60')).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText('Статус запиту від Олена'), 'done');
+    await waitFor(() => expect(screen.getByLabelText('Статус запиту від Олена')).toHaveValue('done'));
+    expect(fetchMock.mock.calls.some(([url, o]) => url === '/api/admin/inquiries/7' && o.method === 'PATCH')).toBe(true);
+  });
 });

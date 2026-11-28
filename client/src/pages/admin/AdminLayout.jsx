@@ -49,6 +49,7 @@ export default function AdminLayout() {
         <strong>MILLINGHOUSE · Адмінка</strong>
         <nav aria-label="Розділи адмінки">
           <NavLink to="/admin/orders">Замовлення</NavLink>
+          <NavLink to="/admin/inquiries">Запити</NavLink>
           <NavLink to="/admin/products">Товари</NavLink>
           <a href="/">На сайт</a>
         </nav>

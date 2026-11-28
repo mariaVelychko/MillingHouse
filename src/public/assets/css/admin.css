@@ -25,3 +25,9 @@
 .variant-row { display: grid; grid-template-columns: 1.1fr 1.2fr .8fr .8fr .8fr auto auto; gap: 8px; align-items: center; }
 .variant-row input[type="text"], .variant-row input:not([type]), .variant-row input[inputmode] { min-width: 0; width: 100%; }
 @media (max-width: 800px) { .variant-row { grid-template-columns: 1fr 1fr; } }
+
+.inquiry-cell p {
+  max-width: 60ch;
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}

@@ -19,6 +19,7 @@ const toData = ({ imageUrls, variants, ...rest }) => ({
 });
 
 module.exports = {
+  ...require('./inquiryService'),
   listOrders: () => prisma.order.findMany({ orderBy: { id: 'desc' }, include: { items: true } }),
 
   async setOrderStatus(number, status) {

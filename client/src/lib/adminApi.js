@@ -7,6 +7,8 @@ export async function adminFetch(path, { method = 'GET', body } = {}) {
   return { status: response.status, ok: response.ok, data };
 }
 
+export const inquiryStatusLabels = { new: 'Новий', done: 'Оброблений' };
+
 export const statusLabels = { new: 'Нове', confirmed: 'Підтверджене', shipped: 'Відправлене', done: 'Виконане', cancelled: 'Скасоване' };
 
 // Форма товару <-> тіло запиту

@@ -27,6 +27,15 @@ module.exports = function adminRoutes(auth, service) {
     res.json(result.order);
   }));
 
+  router.get('/inquiries', wrap(async (req, res) => res.json(await service.listInquiries())));
+  router.patch('/inquiries/:id', wrap(async (req, res) => {
+    const id = idOf(req);
+    const result = id === null ? { notFound: true } : await service.setInquiryStatus(id, req.body?.status);
+    if (result.notFound) return res.status(404).json({ error: 'Запит не знайдено' });
+    if (result.errors) return res.status(400).json({ errors: result.errors });
+    res.json(result.inquiry);
+  }));
+
   router.get('/categories', wrap(async (req, res) => res.json(await service.listCategories())));
   router.get('/products', wrap(async (req, res) => res.json((await service.listProducts()).map(productView))));
   router.get('/products/:id', wrap(async (req, res) => {

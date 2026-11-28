@@ -61,17 +61,36 @@ describe('сторінки', () => {
     expect(await screen.findByText(/«сонце» · 1 збіг/)).toBeInTheDocument();
   });
 
-  it('контакти: валідація та створення чернетки листа', async () => {
+  it('контакти: валідація та відправка запиту на сервер', async () => {
     const user = userEvent.setup();
+    const fetchMock = vi.fn(() => Promise.resolve({ ok: true, status: 201, json: () => Promise.resolve({ ok: true }) }));
+    vi.stubGlobal('fetch', fetchMock);
     renderApp('/contacts?product=zirka');
-    await user.click(await screen.findByRole('button', { name: /Підготувати лист/ }));
+    await user.click(await screen.findByRole('button', { name: /Надіслати запит/ }));
     expect(await screen.findByText('Вкажіть ім’я.')).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
     await user.type(screen.getByLabelText('Ім’я *'), 'Марія');
     await user.type(screen.getByLabelText('Електронна пошта *'), 'm@a.ua');
     await user.type(screen.getByLabelText('Повідомлення *'), 'Хочу таку лампу в подарунок');
-    await user.click(screen.getByRole('button', { name: /Підготувати лист/ }));
+    await user.click(screen.getByRole('button', { name: /Надіслати запит/ }));
+    expect(await screen.findByText('Дякуємо, запит прийнято')).toBeInTheDocument();
+    const [url, options] = fetchMock.mock.calls[0];
+    expect(url).toBe('/api/inquiries');
+    expect(JSON.parse(options.body)).toMatchObject({ name: 'Марія', email: 'm@a.ua', type: 'product', ref: 'Лампа Зірка' });
+    vi.unstubAllGlobals();
+  });
+
+  it('контакти: помилка сервера пропонує чернетку листа', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve(null) })));
+    renderApp('/contacts?product=zirka');
+    await user.type(await screen.findByLabelText('Ім’я *'), 'Марія');
+    await user.type(screen.getByLabelText('Електронна пошта *'), 'm@a.ua');
+    await user.type(screen.getByLabelText('Повідомлення *'), 'Хочу таку лампу в подарунок');
+    await user.click(screen.getByRole('button', { name: /Надіслати запит/ }));
     const link = await screen.findByRole('link', { name: /Відкрити чернетку/ });
     expect(decodeURIComponent(link.getAttribute('href'))).toContain('Лампа Зірка');
+    vi.unstubAllGlobals();
   });
 
   it('помилка API показує повідомлення', async () => {

@@ -18,7 +18,9 @@ export default function Contacts() {
   const [values, setValues] = useState(blank);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [mailto, setMailto] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const kind = params.has('product') ? 'product' : params.has('work') ? 'work' : null;
   const record = kind && status === 'ready'
@@ -31,11 +33,11 @@ export default function Contacts() {
     const { name, value } = event.target;
     const next = { ...values, [name]: value };
     setValues(next);
-    setMailto('');
+    setFailed(false);
     if (touched[name]) setErrors(validateInquiry(next));
   };
 
-  const submit = event => {
+  const submit = async event => {
     event.preventDefault();
     const found = validateInquiry(values);
     setErrors(found);
@@ -44,7 +46,17 @@ export default function Contacts() {
       document.getElementById('inquiry-' + Object.keys(found).find(key => found[key]))?.focus();
       return;
     }
-    setMailto(buildMailto({ ...values, type, title: record?.title }));
+    setSending(true); setFailed(false);
+    try {
+      const response = await fetch('/api/inquiries', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...values, type, ref: record?.title, website: event.target.elements.website?.value }),
+      });
+      if (response.ok) { setSent(true); setValues(blank); setTouched({}); setErrors({}); }
+      else if (response.status === 400) setErrors((await response.json().catch(() => null))?.errors ?? {});
+      else setFailed(true);
+    } catch { setFailed(true); }
+    setSending(false);
   };
 
   const field = (name, label, props = {}) => (
@@ -71,29 +83,52 @@ export default function Contacts() {
       <div className="contacts-layout">
         <section className="contact-channels" aria-labelledby="contact-channels-title">
           <h2 id="contact-channels-title">Зв’язок із виробником</h2>
-          <div className="contact-channel">
-            <p className="meta">Електронна пошта</p>
-            <a className="text-link contact-email" href="mailto:mlhouse.shop@gmail.com"><LineIcon name="mail" /> mlhouse.shop@gmail.com <Icon name="arrow" /></a>
+          <a className="contact-card" href="mailto:mlhouse.shop@gmail.com">
+            <span className="contact-card__icon"><LineIcon name="mail" /></span>
+            <span className="contact-card__text">
+              <small>Електронна пошта</small>
+              <strong>mlhouse.shop@gmail.com</strong>
+            </span>
+            <Icon name="arrow" />
+          </a>
+
+          <div className="contact-how">
+            <h3>Як це відбувається</h3>
+            <ol>
+              <li><span>1</span><div><strong>Надішліть запит</strong><p>Оберіть тему й коротко опишіть, що вас цікавить.</p></div></li>
+              <li><span>2</span><div><strong>Уточнюємо деталі</strong><p>Узгоджуємо розміри, форму, сюжет і вартість.</p></div></li>
+              <li><span>3</span><div><strong>Виготовляємо й надсилаємо</strong><p>Доставляємо Новою поштою по всій Україні.</p></div></li>
+            </ol>
           </div>
+
           <div className="inquiry-tip">
             <h3>Що додати до запиту</h3>
             <p>Вкажіть модель або опишіть задум, бажані розміри та форму. Так буде легше зрозуміти, який виріб ви шукаєте.</p>
           </div>
+          <Link className="text-link" to="/about#service-title">Доставка й оплата <Icon name="arrow" /></Link>
         </section>
 
         <section id="inquiry" className="inquiry-panel" aria-labelledby="inquiry-title">
-          <h2 id="inquiry-title">Підготуйте запит</h2>
+          <h2 id="inquiry-title">Надішліть запит</h2>
           {record && (
             <div className="inquiry-context">
               <p className="meta">{kind === 'product' ? 'Виріб із каталогу' : 'Робота з портфоліо'}</p>
               <Link to={kind === 'product' ? productPath(record.slug) : workPath(record.slug)}>{record.title}</Link>
             </div>
           )}
+          {sent ? (
+            <div className="inquiry-success" role="status">
+              <span className="inquiry-success__icon" aria-hidden="true">✓</span>
+              <h3>Дякуємо, запит прийнято</h3>
+              <p>Ми отримали ваше повідомлення й відповімо на вказану електронну пошту.</p>
+              <button type="button" className="button button--outline" onClick={() => setSent(false)}>Надіслати ще один запит</button>
+            </div>
+          ) : (
           <form id="inquiry-form" noValidate onSubmit={submit}>
             <p className="meta required-note">Поля, позначені *, обов’язкові.</p>
             <div className="form-field">
               <label htmlFor="inquiry-type">Тема запиту</label>
-              <select id="inquiry-type" name="type" value={type} onChange={event => { setType(event.target.value); setMailto(''); }}>
+              <select id="inquiry-type" name="type" value={type} onChange={event => { setType(event.target.value); setFailed(false); }}>
                 {Object.entries(inquirySubjects).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </div>
@@ -106,16 +141,20 @@ export default function Contacts() {
               <input id="inquiry-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} value={values.phone} onChange={change} />
             </div>
             {field('message', 'Повідомлення *', { as: 'textarea' })}
+            <div className="inquiry-trap" aria-hidden="true">
+              <label>Не заповнюйте це поле<input name="website" tabIndex={-1} autoComplete="off" /></label>
+            </div>
             <div className="inquiry-actions">
-              <button className="button button--primary" type="submit">Підготувати лист <Icon name="arrow" /></button>
-              {mailto && (
+              <button className="button button--primary" type="submit" disabled={sending}>{sending ? 'Надсилаємо…' : 'Надіслати запит'} <Icon name="arrow" /></button>
+              {failed && (
                 <div className="inquiry-draft">
-                  <p id="form-status" className="meta" role="status">Чернетка готова. Відкрийте її в поштовій програмі, щоб надіслати лист.</p>
-                  <a className="text-link" href={mailto} aria-describedby="form-status">Відкрити чернетку <Icon name="external" /></a>
+                  <p className="field-error" role="alert">Не вдалося надіслати запит. Спробуйте ще раз або напишіть нам листом.</p>
+                  <a className="text-link" href={buildMailto({ ...values, type, title: record?.title })}>Відкрити чернетку листа <Icon name="external" /></a>
                 </div>
               )}
             </div>
           </form>
+          )}
         </section>
       </div>
     </main>

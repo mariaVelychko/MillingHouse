@@ -73,7 +73,7 @@ model ProductImage {
 model Order {
   id             Int         @id @default(autoincrement())
   number         String      @unique
-  status         String      @default("new")      // new | paid | shipped | done | cancelled
+  status         String      @default("new")      // new | confirmed | shipped | done | cancelled
   customerName   String
   phone          String
   email          String?
@@ -101,4 +101,17 @@ model OrderItem {
   quantity     Int
 
   @@index([orderId])
+}
+
+// Запити з форми «Контакти»
+model Inquiry {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  type      String                          // product | custom | other
+  name      String
+  email     String
+  phone     String?
+  message   String
+  ref       String?                         // назва виробу чи роботи, з якої надіслано запит
+  status    String   @default("new")        // new | done
 }
