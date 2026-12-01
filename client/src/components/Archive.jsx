@@ -225,7 +225,7 @@ export default function Archive({ kind, records, taxonomy, images, pageSize, has
 
   return (
     <>
-      <CategoryNav records={records} state={current} options={options} kind={kind} go={go} />
+      {kind === 'work' && <CategoryNav records={records} state={current} options={options} kind={kind} go={go} />}
       {portfolio && (
         <div className="container portfolio-search">{searchForm}{filterButton}</div>
       )}

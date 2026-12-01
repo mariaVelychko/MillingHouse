@@ -9,18 +9,11 @@ import { CategoryCard, MosaicCard, ProductCard } from '../components/Cards.jsx';
 import { LoadError } from '../components/Ui.jsx';
 import HeroSlider from '../components/HeroSlider.jsx';
 
-const benefits = [
-  ['wood', 'Натуральне дерево', 'Вироби з масиву, оздоблені вручну'],
-  ['cnc', 'Власне виробництво', 'Верстати з ЧПК і власні моделі'],
-  ['cart', 'Зручна оплата', 'Карткою онлайн або при отриманні'],
-  ['mail', 'Доставка Новою поштою', 'По всій Україні'],
-];
-
 const steps = [
-  ['Оберіть виріб', 'Перегляньте каталог, виберіть розмір і додайте до кошика.'],
-  ['Оформіть замовлення', 'Вкажіть контакти та відділення Нової пошти. Реєстрація не потрібна.'],
-  ['Оплатіть', 'Карткою онлайн або готівкою при отриманні.'],
-  ['Отримайте', 'Надсилаємо Новою поштою. Номер замовлення можна перевірити на сайті.'],
+  ['Оберіть виріб', 'Додайте до кошика потрібний розмір.'],
+  ['Оформіть замовлення', 'Контакти й відділення Нової пошти. Реєстрація не потрібна.'],
+  ['Оплатіть', 'Карткою на сайті або при отриманні.'],
+  ['Отримайте', 'Надішлемо Новою поштою. Статус видно за номером замовлення.'],
 ];
 
 const SHOWN = 8;
@@ -47,16 +40,9 @@ export default function Home() {
         <HeroSlider />
       </section>
 
-      <ul className="home-benefits container" aria-label="Переваги">
-        {benefits.map(([icon, title, text]) => (
-          <li key={title}><LineIcon name={icon} /><span><strong>{title}</strong><small>{text}</small></span></li>
-        ))}
-      </ul>
-
       <section className="section container home-categories" aria-labelledby="categories-title">
         <div className="home-categories__intro">
-          <p className="eyebrow">Наші категорії</p>
-          <h2 id="categories-title"><span>Вироби</span> <span>для дому</span> <span>і приватних</span> <span>інтер’єрів</span></h2>
+          <h2 id="categories-title"><span>Категорії</span> <span>виробів</span></h2>
         </div>
         <div className="category-grid" aria-live="polite">
           {ready ? taxonomy.categories.map(category => <CategoryCard key={category.id} category={category} images={images} />)
@@ -101,9 +87,9 @@ export default function Home() {
         <div className="production-panel__figure">{ready && <Media image={resolveImage(images, site.productionImage)} sizes="(max-width: 700px) 100vw, 70vw" />}</div>
         <div className="container production-panel">
           <div className="production-panel__body">
-            <p className="eyebrow">Від ідеї до готового виробу</p>
+            <p className="eyebrow">Виробництво</p>
             <h2 id="production-title"><Link to="/about">Власне виробництво</Link></h2>
-            <p>Розробляємо цифрові моделі, переносимо форму в дерево на верстатах із ЧПК і доводимо деталі під час оздоблення.</p>
+            <p>Спершу робимо модель на комп’ютері, потім верстат із ЧПК вирізає її з дерева. Оздоблюємо й перевіряємо виріб уже вручну.</p>
             <ul className="production-steps" aria-label="Етапи роботи">
               <li><LineIcon name="model" />3D-моделювання</li>
               <li><LineIcon name="cnc" />Різьблення на ЧПК</li>
@@ -126,8 +112,8 @@ export default function Home() {
       <section className="custom-band custom-band--editorial" aria-labelledby="custom-title">
         <div className="container custom-band__inner">
           <div className="custom-band__body">
-            <h2 id="custom-title">Маєте задум для свого виробу?</h2>
-            <p>Розкажіть про бажані розміри, форму або сюжет різьблення. Обговоримо модель і виготовлення.</p>
+            <h2 id="custom-title">Потрібен виріб за вашим задумом?</h2>
+            <p>Напишіть, який розмір і сюжет потрібні. Відповімо, чи зможемо виготовити, і скажемо орієнтовний термін.</p>
             <Link className="button button--primary" to="/contacts?type=custom#inquiry">Обговорити задум <Icon name="arrow" /></Link>
           </div>
         </div>

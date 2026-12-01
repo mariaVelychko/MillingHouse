@@ -12,7 +12,8 @@
     "db:studio": "prisma studio",
     "build": "npm --prefix ../client run build",
     "import:woo": "node scripts/import-woocommerce.js",
-    "import:toys": "node scripts/import-toys.js"
+    "import:toys": "node scripts/import-toys.js",
+    "import:panno": "node scripts/import-panno.js"
   },
   "keywords": [],
   "author": "",

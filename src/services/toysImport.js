@@ -70,4 +70,4 @@ function buildToys(records, { photos = new Map() } = {}) {
   return { products, warnings, skipped };
 }
 
-module.exports = { readTable, buildToys, detectDelimiter };
+module.exports = { readTable, buildToys, detectDelimiter, toNumber };

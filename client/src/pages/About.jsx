@@ -8,10 +8,10 @@ import { PhotoGrid } from '../components/Gallery.jsx';
 import { Breadcrumbs } from '../components/Ui.jsx';
 
 const steps = [
-  ['model', 'Моделювання', 'Визначають форму, пропорції та глибину рельєфу.'],
-  ['wood', 'Підготовка деревини', 'Добирають заготовку з урахуванням її розміру й напряму волокон.'],
-  ['cnc', 'Різьблення на ЧПК', 'Переносять контури та об’єм цифрової моделі в дерево.'],
-  ['layers', 'Оздоблення й огляд', 'Обробляють поверхню й перевіряють деталі готового виробу.'],
+  ['model', 'Модель', 'Малюємо форму, пропорції та глибину рельєфу.'],
+  ['wood', 'Заготовка', 'Підбираємо дерево за розміром і напрямом волокон.'],
+  ['cnc', 'Різьблення на ЧПК', 'Верстат переносить модель у дерево.'],
+  ['layers', 'Оздоблення', 'Обробляємо поверхню й перевіряємо кожну деталь.'],
 ];
 
 const service = [
@@ -43,15 +43,15 @@ export default function About() {
       <section className="container about-capabilities" aria-labelledby="capabilities-title">
         <h2 id="capabilities-title">Можливості виробництва</h2>
         <div className="editorial-columns">
-          <article><h3>Розробка моделей</h3><p>Під час моделювання працюємо із силуетом, пропорціями й глибиною рельєфу. Ці рішення визначають, як читається композиція в дереві.</p></article>
-          <article><h3>Деревообробка на ЧПК</h3><p>Власне обладнання з числовим програмним керуванням дає змогу працювати з різними формами, від простих контурів до багатофігурних панно.</p></article>
+          <article><h3>Розробка моделей</h3><p>Форму, пропорції й глибину рельєфу визначаємо ще на моделі, бо від цього залежить, як виріб виглядатиме в дереві.</p></article>
+          <article><h3>Верстати з ЧПК</h3><p>Власні верстати дозволяють робити як прості контури, так і панно з багатьма фігурами.</p></article>
         </div>
       </section>
 
       <section id="process" className="section section--sand about-process" aria-labelledby="process-title">
         <div className="container">
           <div className="section-heading">
-            <div><h2 id="process-title">Від ескізу до готового виробу</h2><p>Типова послідовність виготовлення різьбленого виробу.</p></div>
+            <div><h2 id="process-title">Як ми виготовляємо</h2><p>Так робиться типовий різьблений виріб.</p></div>
             <Link className="text-link" to="/portfolio">Переглянути роботи <Icon name="arrow" /></Link>
           </div>
           <div className="about-process__layout">
@@ -66,7 +66,7 @@ export default function About() {
       <section className="section section--sand about-service" aria-labelledby="service-title" id="service">
         <div className="container">
           <div className="section-heading">
-            <div><h2 id="service-title">Доставка й оплата</h2><p>Усе, що потрібно знати перед замовленням.</p></div>
+            <div><h2 id="service-title">Доставка й оплата</h2><p>Коротко про те, як отримати й оплатити замовлення.</p></div>
             <Link className="text-link" to="/contacts">Є запитання? Напишіть нам <Icon name="arrow" /></Link>
           </div>
           <div className="service-grid">
@@ -85,8 +85,8 @@ export default function About() {
       <section className="custom-band custom-band--editorial" aria-labelledby="about-custom-title">
         <div className="container custom-band__inner">
           <div className="custom-band__body">
-            <h2 id="about-custom-title">Маєте задум для свого виробу?</h2>
-            <p>Розкажіть про бажані розміри, форму або сюжет різьблення.</p>
+            <h2 id="about-custom-title">Потрібен виріб за вашим задумом?</h2>
+            <p>Напишіть, який розмір і сюжет потрібні.</p>
             <Link className="button button--primary" to="/contacts?type=custom#inquiry">Обговорити задум <Icon name="arrow" /></Link>
           </div>
         </div>

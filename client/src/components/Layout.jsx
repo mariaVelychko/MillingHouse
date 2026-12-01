@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Icon, LineIcon } from './Icon.jsx';
 import Sprite from './Sprite.jsx';
-import { useCart } from '../context/Cart.jsx';
+import HeaderCart from './HeaderCart.jsx';
 
 const nav = [
   ['/', 'Головна', 'home'],
@@ -27,7 +27,6 @@ function NavLinks({ section, pathname }) {
 
 function Header() {
   const { pathname } = useLocation();
-  const { count } = useCart();
   const menu = useRef(null);
   const section = currentSection(pathname);
 
@@ -50,11 +49,7 @@ function Header() {
           <Link className="button header-search" to="/search" aria-current={section === 'search' ? 'page' : undefined}>
             <Icon name="search" /><span className="header-search__label">Пошук</span>
           </Link>
-          <Link className="button header-cart" to="/cart" aria-current={section === 'cart' ? 'page' : undefined}
-            aria-label={count ? `Кошик, товарів: ${count}` : 'Кошик'}>
-            <LineIcon name="cart" /><span className="header-search__label">Кошик</span>
-            {count > 0 && <span className="header-cart__count">{count}</span>}
-          </Link>
+          <HeaderCart section={section} />
           <button className="icon-button menu-toggle" type="button" aria-label="Відкрити меню" aria-haspopup="dialog"
             aria-controls="menu-dialog" onClick={() => menu.current?.showModal?.()}><Icon name="menu" /></button>
         </div>
