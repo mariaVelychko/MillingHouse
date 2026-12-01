@@ -1,7 +1,30 @@
 .site-header {
-  z-index: 2;
+  position: sticky;
+  top: 0;
+  z-index: 50;
   border-bottom: 1px solid var(--line);
   background: var(--mh-ivory);
+}
+
+html {
+  scroll-padding-top: 84px;
+}
+
+/* Тінь під шапкою з’являється, коли сторінку прокручено (де браузер це підтримує) */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-shadow linear both;
+    animation-timeline: scroll();
+    animation-range: 0 90px;
+  }
+  @keyframes header-shadow {
+    from { box-shadow: 0 0 0 transparent; }
+    to { box-shadow: 0 6px 18px rgba(44, 29, 21, .12); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header { animation: none; }
 }
 
 .site-header__inner {

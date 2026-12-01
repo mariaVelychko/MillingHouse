@@ -46,7 +46,7 @@ export default function AdminLayout() {
   return (
     <div className="admin-shell">
       <header className="admin-bar">
-        <strong>MILLINGHOUSE · Адмінка</strong>
+        <strong className="admin-brand">MILLINGHOUSE <span>Адмінка</span></strong>
         <nav aria-label="Розділи адмінки">
           <NavLink to="/admin/orders">Замовлення</NavLink>
           <NavLink to="/admin/inquiries">Запити</NavLink>

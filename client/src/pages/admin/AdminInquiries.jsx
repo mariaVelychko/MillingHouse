@@ -48,7 +48,7 @@ export default function AdminInquiries() {
                   <p>{item.message}</p>
                 </td>
                 <td>
-                  <select aria-label={'Статус запиту від ' + item.name} value={item.status} onChange={e => setStatus(item.id, e.target.value)}>
+                  <select className={'status-select status-select--' + (item.status === 'done' ? 'done' : 'new')} aria-label={'Статус запиту від ' + item.name} value={item.status} onChange={e => setStatus(item.id, e.target.value)}>
                     {Object.entries(inquiryStatusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                   </select>
                 </td>

@@ -93,12 +93,46 @@ describe('адмінка', () => {
     ]);
     renderApp('/admin/orders');
     expect(await screen.findByText('MH-261124-0001')).toBeInTheDocument();
+    expect(screen.getByText('При отриманні')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Деталі' }));
     expect(screen.getByText(/Подарунок/)).toBeInTheDocument();
     await user.selectOptions(screen.getByLabelText('Статус MH-261124-0001'), 'shipped');
     await waitFor(() => expect(screen.getByLabelText('Статус MH-261124-0001')).toHaveValue('shipped'));
     const patch = fetchMock.mock.calls.find(([, o]) => o?.method === 'PATCH');
     expect(JSON.parse(patch[1].body)).toEqual({ status: 'shipped' });
+    vi.unstubAllGlobals();
+  });
+
+  it('список замовлень: значок оплати карткою залежить від стану', async () => {
+    const paid = { ...order, number: 'MH-2', paymentMethod: 'card', paymentStatus: 'paid' };
+    const waiting = { ...order, number: 'MH-3', paymentMethod: 'card', paymentStatus: 'pending' };
+    mockApi([
+      ['GET', '/api/admin/me', () => res(200, { admin: true, configured: true })],
+      ['GET', '/api/admin/orders', () => res(200, [paid, waiting])],
+    ]);
+    renderApp('/admin/orders');
+    expect(await screen.findByText('Оплачено')).toHaveClass('pay-badge--paid');
+    expect(screen.getByText('Очікує оплати')).toHaveClass('pay-badge--pending');
+    vi.unstubAllGlobals();
+  });
+
+  it('список замовлень: підсумки, фільтр за статусом і пошук', async () => {
+    const user = userEvent.setup();
+    const shipped = { ...order, number: 'MH-9', customerName: 'Олена', phone: '+380991112233', status: 'shipped' };
+    mockApi([
+      ['GET', '/api/admin/me', () => res(200, { admin: true, configured: true })],
+      ['GET', '/api/admin/orders', () => res(200, [order, shipped])],
+    ]);
+    renderApp('/admin/orders');
+    expect(await screen.findByText('MH-261124-0001')).toBeInTheDocument();
+    expect(screen.getByText('Усього замовлень').nextSibling).toHaveTextContent('2');
+    await user.click(screen.getByRole('button', { name: /Відправлене/ }));
+    expect(screen.queryByText('MH-261124-0001')).toBeNull();
+    expect(screen.getByText('MH-9')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^Усі/ }));
+    await user.type(screen.getByLabelText('Пошук замовлень'), 'олен');
+    expect(screen.queryByText('MH-261124-0001')).toBeNull();
+    expect(screen.getByText('MH-9')).toBeInTheDocument();
     vi.unstubAllGlobals();
   });
 
