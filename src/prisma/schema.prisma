@@ -40,14 +40,12 @@ model Product {
   @@index([categorySlug])
 }
 
-// Варіант товару (наприклад, розмір хреста): свій артикул, ціна й габарити.
-// Якщо у товару є варіанти, купується саме варіант.
 model ProductVariant {
   id          Int     @id @default(autoincrement())
   product     Product @relation(fields: [productId], references: [id], onDelete: Cascade)
   productId   Int
   sku         String  @unique
-  label       String                       // «300мм», «400мм на підставці»
+  label       String                       
   priceUah    Int
   oldPriceUah Int?
   heightCm    Float?
@@ -68,8 +66,6 @@ model ProductImage {
   @@index([productId])
 }
 
-// Замовлення. Ціни зберігаємо знімком на момент покупки (unitPriceUah),
-// щоб зміна ціни товару не змінювала старі замовлення.
 model Order {
   id             Int         @id @default(autoincrement())
   number         String      @unique
@@ -82,7 +78,7 @@ model Order {
   city           String?
   warehouse      String?                           // відділення / поштомат Нової Пошти
   paymentMethod  String                            // cod (при отриманні) | card (LiqPay)
-  paymentStatus  String      @default("pending")  // pending | paid | failed
+  paymentStatus  String      @default("pending")   // pending | paid | failed
   totalUah       Int
   createdAt      DateTime    @default(now())
   items          OrderItem[]
@@ -103,7 +99,6 @@ model OrderItem {
   @@index([orderId])
 }
 
-// Запити з форми «Контакти»
 model Inquiry {
   id        Int      @id @default(autoincrement())
   createdAt DateTime @default(now())

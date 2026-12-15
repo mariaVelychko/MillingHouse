@@ -58,7 +58,6 @@ function WorkCard({ record, taxonomy, image, heading: Heading = 'h3' }) {
   );
 }
 
-// Роботи з фото йдуть галереєю, текстові — списком «Більше робіт»
 export function WorkResults({ records, taxonomy, images }) {
   const shown = new Set();
   const entries = records.map(record => {

@@ -1,4 +1,3 @@
-/* Стилі кошика й кнопок «Додати в кошик»; доповнюють основний дизайн */
 .header-cart { position: relative; display: inline-flex; align-items: center; gap: 8px; }
 .header-cart__count {
   min-width: 20px; height: 20px; padding-inline: 5px; border-radius: 999px;
@@ -36,7 +35,6 @@ button.text-link:hover { color: var(--mh-burgundy); }
 .cart-summary__total { display: flex; justify-content: space-between; font-family: var(--font-title); font-size: 1.3rem; }
 .card > .card__link { min-height: 0; }
 
-/* Оформлення замовлення */
 .checkout-fields { display: grid; gap: 24px; }
 .checkout-group { display: grid; gap: 14px; margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .checkout-group legend { padding-inline: 8px; font-family: var(--font-title); font-size: 1.15rem; }
@@ -47,10 +45,8 @@ button.text-link:hover { color: var(--mh-burgundy); }
 .checkout-lines li { display: flex; justify-content: space-between; gap: 12px; }
 .field-error { color: var(--mh-burgundy); margin: 4px 0 0; }
 
-/* Опис товару зберігає абзаци й списки з імпорту */
 .detail-body .lead { white-space: pre-line; }
 
-/* Вибір розміру на сторінці товару */
 .size-picker { border: 0; padding: 0; margin: 0 0 16px; }
 .size-picker legend { font-weight: 600; margin-bottom: 8px; }
 .size-picker__options { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -64,13 +60,11 @@ button.text-link:hover { color: var(--mh-burgundy); }
 .price-from { font-size: .85em; font-weight: 400; opacity: .8; }
 .cart-item__variant { margin: 2px 0 8px; }
 
-/* Статус оплати на сторінці замовлення */
 .payment-status { display: grid; gap: 10px; margin: 12px 0; padding: 12px 14px; border-left: 4px solid var(--accent, #7a4b22); background: rgba(255,255,255,.5); }
 .payment-status[data-status="paid"] { border-color: #2e7d32; }
 .payment-status[data-status="failed"] { border-color: #b3261e; }
 .payment-status p { margin: 0; }
 
-/* Підказки міст і відділень Нової пошти */
 .autocomplete {
   position: relative;
 }
@@ -111,7 +105,6 @@ button.text-link:hover { color: var(--mh-burgundy); }
   cursor: default;
 }
 
-/* Радіокнопки вибору доставки й оплати: компактні, текст поруч */
 .choice input[type="radio"] {
   flex: none;
   width: 22px;
@@ -122,7 +115,6 @@ button.text-link:hover { color: var(--mh-burgundy); }
   accent-color: var(--mh-chocolate);
 }
 
-/* Інтерактивність: кошик у шапці, картки, поява секцій */
 .header-cart:hover, .header-cart:focus-visible {
   background: var(--wash);
   border-color: var(--mh-walnut);
@@ -163,7 +155,6 @@ button.text-link:hover { color: var(--mh-burgundy); }
 .mini-cart__empty p { margin: 0; }
 @media (max-width: 900px) { .mini-cart { display: none; } }
 
-/* Картки: плавне наближення фото й підняття */
 .card__link, .work-card__link, .mosaic-card, .showcase-tile { transition: border-color var(--ease), transform 220ms ease, box-shadow 220ms ease; }
 .card__link:hover, .work-card__link:hover {
   transform: translateY(-3px);
@@ -178,7 +169,6 @@ button.text-link:hover { color: var(--mh-burgundy); }
 .button--primary:not(:disabled):hover { transform: translateY(-1px); }
 .button { transition: background var(--ease), border-color var(--ease), color var(--ease), transform 140ms ease; }
 
-/* Секції плавно з'являються під час прокручування (де браузер це підтримує) */
 @supports (animation-timeline: view()) {
   .home-categories, .home-selection, .home-featured .container, .production-panel, .home-steps, .about-capabilities, .about-process .container, .about-service .container {
     animation: section-rise linear both;

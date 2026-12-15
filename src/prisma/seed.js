@@ -1,10 +1,8 @@
-// Заповнює БД категоріями та лампами (інші товари не чіпає). Запуск: npm run seed
 const categories = require('../data/categories.json');
 const lamps = require('../data/lamps.json');
 const prisma = require('../lib/prisma');
 
 async function main() {
-  // Видаляємо лише лампи (зображення видаляються каскадно), щоб не стерти імпортовані товари
   await prisma.product.deleteMany({ where: { categorySlug: 'lampy' } });
 
   for (const c of categories) {

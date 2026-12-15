@@ -853,7 +853,6 @@
   }
 }
 
-/* ---------- Hero slider ---------- */
 .hero-slides {
   display: grid;
 }
@@ -1034,13 +1033,11 @@
   z-index: 1;
 }
 
-/* Слайдер: вужче фото, ширша текстова частина */
 @media (min-width: 701px) {
   .home-hero__figure {
     width: 56%;
   }
 
-  /* Текст не заходить на фото: фото починається на 44% ширини екрана */
   .home-hero__content {
     width: min(680px, calc(44vw - max(var(--gutter), (100vw - var(--content)) / 2) - 48px));
   }
@@ -1056,7 +1053,6 @@
   }
 }
 
-/* Стрілки збоку по центру */
 .hero-slider {
   position: relative;
 }
@@ -1097,7 +1093,6 @@
   }
 }
 
-/* ---------- Головна: переваги, вкладки товарів, кроки замовлення ---------- */
 .home-benefits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1242,7 +1237,6 @@
   }
 }
 
-/* Категорії на головній: заголовок зверху, картки в один ряд, без декоративного креслення */
 .home-categories {
   grid-template-columns: minmax(0, 1fr);
 }

@@ -1,8 +1,3 @@
-// Імпорт каталогу з експорту WooCommerce.
-// Запуск:  npm run import:woo -- ..\materials\catalog\woocommerce-export-all.csv
-// Прапорці: --dry  (лише показати, що буде зроблено, без запису в БД і завантажень)
-//           --no-download  (не копіювати фото, залишити посилання на старий сайт)
-// Скрипт можна запускати повторно: товари оновлюються за артикулом.
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
@@ -17,7 +12,6 @@ const UPLOADS = path.join(__dirname, '..', 'public', 'uploads', 'products');
 
 if (!file) { console.error('Вкажіть шлях до CSV: npm run import:woo -- шлях\\до\\файлу.csv'); process.exit(1); }
 
-// Фото завантажуємо в public/uploads/products; одне посилання — одне завантаження
 const cache = new Map();
 async function localImage(url) {
   if (noDownload || dry) return url;
@@ -55,7 +49,6 @@ async function main() {
 
   const prisma = require('../lib/prisma');
   try {
-    // Категорії створюємо, якщо їх ще немає (існуючі не чіпаємо)
     for (const category of require('../data/categories.json')) {
       await prisma.category.upsert({ where: { slug: category.slug }, update: {}, create: category });
     }
@@ -65,7 +58,6 @@ async function main() {
       for (const url of imageUrls) urls.push(await localImage(url));
       const images = { create: urls.map((url, position) => ({ url, position })) };
       await prisma.$transaction(async tx => {
-        // Модель із варіантами: прибираємо «плоскі» товари, які раніше імпортувались як окремі розміри
         if (variants.length) {
           await tx.product.deleteMany({ where: { sku: { in: variants.map(v => v.sku) }, NOT: { slug: data.slug } } });
         }

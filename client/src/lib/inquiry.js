@@ -1,7 +1,6 @@
 const RECIPIENT = 'mlhouse.shop@gmail.com';
 export const inquirySubjects = { product: 'Питання про виріб', custom: 'Індивідуальне замовлення', other: 'Інше питання' };
 
-// Перевірка полів форми; повертає тексти помилок (порожній рядок — поле коректне)
 export function validateInquiry({ name, email, message }) {
   return {
     name: name.trim() ? '' : 'Вкажіть ім’я.',

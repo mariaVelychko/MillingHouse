@@ -61,7 +61,6 @@ export function readState(params, options) {
   };
 }
 
-// Стан -> параметри адреси (порожні значення не потрапляють в URL)
 export function toSearchParams(state) {
   const params = new URLSearchParams();
   const add = (key, value) => { if (value !== null && value !== undefined && value !== '') params.append(key, value); };

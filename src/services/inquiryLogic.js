@@ -1,11 +1,9 @@
-// Чиста логіка запитів з форми «Контакти»: без доступу до БД, тому легко тестується.
 const TYPES = ['product', 'custom', 'other'];
 const STATUSES = ['new', 'done'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const str = value => (typeof value === 'string' ? value.trim() : '');
 
-// Повертає { errors, value }; errors порожній, якщо все гаразд
 function validateInquiryInput(body) {
   const input = body && typeof body === 'object' ? body : {};
   const errors = {};
@@ -26,7 +24,6 @@ function validateInquiryInput(body) {
 
 const validateInquiryStatus = status => STATUSES.includes(status);
 
-// Простий обмежувач: не більше `limit` запитів з однієї адреси за `windowMs`
 function createLimiter({ limit = 5, windowMs = 10 * 60 * 1000, now = Date.now } = {}) {
   const hits = new Map();
   return key => {

@@ -1,5 +1,3 @@
-// Клієнт API Нової пошти (довідник міст і відділень). Ключ живе лише на сервері.
-// fetch передається ззовні, тому модуль тестується без мережі.
 const URL = 'https://api.novaposhta.ua/v2.0/json/';
 const TTL = 10 * 60 * 1000;
 
@@ -25,7 +23,6 @@ function createNovaPoshta({ apiKey, fetchImpl = fetch, now = Date.now } = {}) {
   return {
     enabled: Boolean(apiKey),
 
-    // Пошук населеного пункту за початком назви
     async searchCities(query) {
       const data = await call('Address', 'searchSettlements', { CityName: query, Limit: '10', Page: '1' });
       return (data?.[0]?.Addresses ?? [])
@@ -33,7 +30,6 @@ function createNovaPoshta({ apiKey, fetchImpl = fetch, now = Date.now } = {}) {
         .map(item => ({ ref: item.DeliveryCity, name: item.Present }));
     },
 
-    // Відділення й поштомати міста; query фільтрує за номером чи вулицею
     async getWarehouses(cityRef, query = '') {
       const data = await call('Address', 'getWarehouses', { CityRef: cityRef, FindByString: query, Limit: '50', Page: '1', Language: 'UA' });
       return (data ?? []).map(item => ({ ref: item.Ref, name: item.Description }));

@@ -3,7 +3,6 @@ const { validateProductInput, validateStatus } = require('./adminLogic');
 
 const productInclude = { images: { orderBy: { position: 'asc' } }, variants: { orderBy: { position: 'asc' } } };
 
-// Помилки Prisma -> зрозумілі помилки полів
 function mapPrismaError(error) {
   if (error.code === 'P2002') {
     const target = String(error.meta?.target ?? '');

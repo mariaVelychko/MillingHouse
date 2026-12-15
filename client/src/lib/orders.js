@@ -1,4 +1,3 @@
-// Запити до API замовлень. Помилки валідації повертаємо як { errors }.
 export async function submitOrder(payload) {
   const response = await fetch('/api/orders', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
@@ -16,7 +15,6 @@ export async function fetchOrder(number) {
   return response.json();
 }
 
-// Форма оплати від сервера (action, data, signature)
 export async function startPayment(number) {
   const response = await fetch('/api/orders/' + encodeURIComponent(number) + '/pay', { method: 'POST' });
   const body = await response.json().catch(() => ({}));
@@ -24,7 +22,6 @@ export async function startPayment(number) {
   return body;
 }
 
-// Браузер переходить на сторінку оплати LiqPay звичайною POST-формою
 export function goToPayment(form, doc = document) {
   const element = doc.createElement('form');
   element.method = 'POST';
@@ -43,7 +40,6 @@ export const paymentStatusLabels = { pending: 'Очікує оплати', paid:
 export const deliveryLabels = { nova_poshta: 'Нова Пошта', pickup: 'Самовивіз' };
 export const paymentLabels = { cod: 'Оплата при отриманні', card: 'Оплата карткою' };
 
-// Перевірка полів у браузері (сервер перевіряє те саме ще раз)
 export function validateCheckout(v) {
   const errors = {};
   if (v.customerName.trim().length < 2) errors.customerName = 'Вкажіть ім’я.';

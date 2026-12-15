@@ -27,7 +27,6 @@ export function sizeCM(record) {
   return Number.isFinite(record.sizeInches) ? Math.round(record.sizeInches * 25.4) / 10 : null;
 }
 
-// Усі розміри запису в см: для товару з варіантами — розміри варіантів
 export function sizesCM(record) {
   const list = record.variants?.length ? record.variants : [record];
   return list.map(sizeCM).filter(size => size !== null);
@@ -51,7 +50,6 @@ export function formatMoney(amount, currency = 'UAH') {
   return formatPrice({ amount, currency });
 }
 
-// Оцінка збігу запиту із записом: -1 — не підходить, більше — краще
 export function relevance(record, query, taxonomy) {
   const tokens = normalizeSearch(query).split(' ').filter(Boolean);
   if (!tokens.length) return 0;

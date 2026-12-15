@@ -2,7 +2,6 @@ import { createContext, useContext, useEffect, useState } from 'react';
 
 const SiteDataContext = createContext(null);
 
-// Один запит до API при старті: товари, категорії, зображення, контент сайту
 export function SiteDataProvider({ children, loader }) {
   const [state, setState] = useState({ status: 'loading', data: null });
 

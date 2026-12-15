@@ -8,7 +8,6 @@ const { createNovaPoshta } = require('../lib/novaposhta');
 
 const REF = '8d5a980d-391c-11dd-90d9-001a92567626';
 
-// Фейкова відповідь API Нової пошти
 function fakeFetch(calls) {
   return async (url, options) => {
     const body = JSON.parse(options.body);
@@ -55,7 +54,6 @@ test('помилка API перетворюється на виняток', asyn
   await assert.rejects(() => np.searchCities('Київ'), /API key is invalid/);
 });
 
-// ---- HTTP
 let server, base, dist;
 before(() => {
   dist = fs.mkdtempSync(path.join(os.tmpdir(), 'mh-dist-'));
@@ -69,7 +67,7 @@ test('GET /api/delivery/cities і /warehouses', async () => {
   assert.deepEqual(await (await fetch(base + '/api/delivery/status')).json(), { enabled: true });
   const cities = await (await fetch(base + '/api/delivery/cities?q=' + encodeURIComponent('Київ'))).json();
   assert.equal(cities[0].ref, REF);
-  assert.deepEqual(await (await fetch(base + '/api/delivery/cities?q=К')).json(), []); // закороткий запит
+  assert.deepEqual(await (await fetch(base + '/api/delivery/cities?q=К')).json(), []); 
   const warehouses = await (await fetch(base + `/api/delivery/warehouses?cityRef=${REF}`)).json();
   assert.equal(warehouses[0].ref, 'w1');
   assert.equal((await fetch(base + '/api/delivery/warehouses?cityRef=abc')).status, 400);

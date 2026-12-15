@@ -1,6 +1,5 @@
 const express = require('express');
 
-// Публічний вигляд замовлення: без зайвого (немає id й службових полів)
 const toPublic = order => ({
   number: order.number, status: order.status, paymentStatus: order.paymentStatus,
   customerName: order.customerName, deliveryMethod: order.deliveryMethod, city: order.city, warehouse: order.warehouse,
@@ -27,7 +26,6 @@ module.exports = function ordersRoutes(orders, payments, { seller = sellerFromEn
     res.json(toPublic(order));
   }));
 
-  // Рахунок у PDF (без телефону й пошти покупця)
   router.get('/:number/invoice', wrap(async (req, res) => {
     const order = await orders.getOrder(req.params.number);
     if (!order) return res.status(404).json({ error: 'Замовлення не знайдено' });
@@ -39,7 +37,6 @@ module.exports = function ordersRoutes(orders, payments, { seller = sellerFromEn
     }).send(pdf);
   }));
 
-  // Форма для переходу на сторінку оплати LiqPay
   router.post('/:number/pay', wrap(async (req, res) => {
     if (!payments) return res.status(503).json({ error: 'Оплата карткою недоступна.' });
     const result = await payments.startPayment(req.params.number);

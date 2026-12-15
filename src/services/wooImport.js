@@ -1,7 +1,5 @@
-// Розбір експорту WooCommerce (CSV) у товари для нашої БД. Без доступу до БД чи мережі — легко тестувати.
 const { slugify } = require('./adminLogic');
 
-// Категорії WooCommerce -> категорії магазину
 const CATEGORY_MAP = {
   'Хрести': 'tserkovni-vyroby',
   'Голгофи': 'tserkovni-vyroby',
@@ -13,7 +11,6 @@ const CATEGORY_MAP = {
 };
 const MATERIAL_MAP = { 'Дерево': 'wood', 'Пластик': 'plastic', 'Метал': 'metal', 'Залізо': 'metal' };
 
-// CSV за RFC 4180: лапки, коми й переноси рядків усередині полів, BOM
 function parseCsv(text, delimiter = ',') {
   const rows = [];
   let row = [], field = '', quoted = false;
@@ -42,7 +39,6 @@ function toRecords(rows) {
 
 const ENTITIES = { nbsp: ' ', amp: '&', quot: '"', lt: '<', gt: '>', apos: "'", laquo: '«', raquo: '»', ndash: '–', mdash: '—' };
 
-// HTML-опис -> простий текст: абзаци розділені порожнім рядком, пункти списку з «•»
 function cleanHtml(html) {
   return String(html ?? '')
     .replace(/\r/g, '')
@@ -62,10 +58,8 @@ function cleanHtml(html) {
     .trim();
 }
 
-// Українська не має літер ы, э, ъ, ё: кілька таких у тексті означають російський опис
 const hasRussian = text => (text.match(/[ыэъё]/gi) ?? []).length >= 3;
 
-// мм -> см (одна цифра після коми). Значення < 100 мм у експорті — це дюйми (помилка даних).
 function mmToCm(value, label, warnings) {
   if (!value) return null;
   let mm = Number(String(value).replace(',', '.'));
@@ -93,11 +87,8 @@ function attributes(record) {
   return out;
 }
 
-// «500 мм» -> «500мм» (єдиний вигляд назв розмірів)
 const normalizeLabel = value => value.replace(/(\d)\s+мм/g, '$1мм').trim();
 
-// Простий товар = один рядок; змінний (variable) = модель, а його variation-рядки стають варіантами розміру.
-// Повертає { products, warnings }; products[i].variants — масив (порожній для простих товарів).
 function buildProducts(records, { overrides = {}, categoryMap = CATEGORY_MAP } = {}) {
   const warnings = [];
   const children = new Map();
@@ -166,7 +157,6 @@ function buildProducts(records, { overrides = {}, categoryMap = CATEGORY_MAP } =
       }];
     });
     if (!variants.length) { warnings.push(`${label}: змінний товар без варіантів, пропущено`); continue; }
-    // Спочатку розміри без підставки за зростанням, потім «на підставці»
     variants.sort((a, b) => /підставці/.test(a.label) - /підставці/.test(b.label) || (a.heightCm ?? 0) - (b.heightCm ?? 0));
     variants.forEach((variant, position) => { variant.position = position; });
     products.push({

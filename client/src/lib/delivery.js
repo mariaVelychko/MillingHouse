@@ -1,5 +1,3 @@
-// Довідник Нової пошти через наш сервер. Будь-яка помилка -> порожній результат,
-// а форма оформлення тоді просто лишається з ручним введенням.
 const get = async path => {
   const response = await fetch('/api/delivery' + path);
   if (!response.ok) throw new Error('API ' + response.status);

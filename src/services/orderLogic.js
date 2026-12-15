@@ -1,11 +1,9 @@
-// Чиста логіка замовлень (без БД): перевірка форми та підрахунок суми на сервері.
 const DELIVERY = ['nova_poshta', 'pickup'];
 const PAYMENT = ['cod', 'card'];
 const MAX_QTY = 99;
 
 const text = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
 
-// Номер телефону: лишаємо цифри й «+», приймаємо 10–13 цифр (0671234567, +380671234567)
 function normalizePhone(value) {
   const digits = text(value, 40).replace(/[^\d]/g, '');
   if (digits.length < 10 || digits.length > 13) return '';
@@ -14,7 +12,6 @@ function normalizePhone(value) {
   return '+' + digits;
 }
 
-// Повертає { errors, value }. errors — об'єкт поле → повідомлення.
 function validateOrderInput(body = {}) {
   const errors = {};
   const customerName = text(body.customerName, 100);
@@ -36,7 +33,7 @@ function validateOrderInput(body = {}) {
   }
 
   const rawItems = Array.isArray(body.items) ? body.items : [];
-  const merged = new Map(); // "slug|variant" -> кількість
+  const merged = new Map(); 
   for (const item of rawItems) {
     const slug = text(item?.slug, 200);
     const variant = text(item?.variant, 60);
@@ -59,9 +56,6 @@ function validateOrderInput(body = {}) {
   };
 }
 
-// Складає позиції й суму із цін у БД (ціни з браузера ігноруємо).
-// Якщо у товару є варіанти, обов'язково вказується артикул варіанта (розмір).
-// Повертає { error } або { lines, total }.
 function priceOrder(items, products) {
   const bySlug = new Map(products.map(product => [product.slug, product]));
   const lines = [];
@@ -86,7 +80,6 @@ function priceOrder(items, products) {
   return { lines, total: lines.reduce((sum, line) => sum + line.unitPriceUah * line.quantity, 0) };
 }
 
-// Номер для клієнта: MH-ГГММДД-0001 (за ідентифікатором)
 function orderNumber(id, date = new Date()) {
   const pad = n => String(n).padStart(2, '0');
   const stamp = String(date.getFullYear()).slice(2) + pad(date.getMonth() + 1) + pad(date.getDate());

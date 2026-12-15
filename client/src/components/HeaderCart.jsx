@@ -10,7 +10,6 @@ import { productPath } from './Cards.jsx';
 
 const SHOWN = 3;
 
-// Кнопка кошика в шапці: при наведенні або фокусі показує швидкий перегляд, а лічильник «підстрибує» при зміні
 export default function HeaderCart({ section }) {
   const { count, items, remove } = useCart();
   const { status, data } = useSiteData();

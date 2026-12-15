@@ -1,7 +1,5 @@
 const express = require('express');
 
-// Довідник Нової пошти для форми оформлення. Без ключа status повертає enabled: false,
-// і клієнт показує звичайні поля для ручного введення.
 module.exports = function deliveryRoutes(np) {
   const router = express.Router();
   const guard = handler => async (req, res, next) => {

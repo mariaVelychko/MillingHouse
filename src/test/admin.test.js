@@ -31,7 +31,6 @@ test('перевірка товару: slug з назви, помилки пол
   assert.deepEqual(Object.keys(bad.errors).sort(), ['categorySlug', 'heightCm', 'imageUrls', 'priceUah', 'slug', 'title']);
 });
 
-// ---- HTTP з фейковим сервісом
 let server, base, dist, products, orders;
 const service = {
   listOrders: async () => orders,
@@ -139,7 +138,7 @@ test('після 5 невдалих спроб вхід блокується', a
   const url = 'http://localhost:' + app.address().port + '/api/admin/login';
   const attempt = p => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: 'a', password: p }) });
   for (let i = 0; i < 5; i++) assert.equal((await attempt('x')).status, 401);
-  assert.equal((await attempt('b')).status, 429); // навіть правильний пароль заблоковано
+  assert.equal((await attempt('b')).status, 429); 
   app.close();
 });
 

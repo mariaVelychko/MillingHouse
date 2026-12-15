@@ -53,7 +53,7 @@ export default function Checkout() {
       clear();
       if (values.paymentMethod === 'card') {
         try { goToPayment(await startPayment(result.order.number)); return; }
-        catch (paymentError) { console.error(paymentError); /* замовлення збережене: оплатити можна зі сторінки замовлення */ }
+        catch (paymentError) { console.error(paymentError);  }
       }
       navigate('/order/' + encodeURIComponent(result.order.number));
     } catch (error) {

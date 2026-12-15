@@ -1,4 +1,3 @@
-// Чиста логіка адмінки: статуси замовлень, slug і перевірка полів товару.
 const ORDER_STATUSES = ['new', 'confirmed', 'shipped', 'done', 'cancelled'];
 
 const CYR = {
@@ -43,7 +42,6 @@ function validateProductInput(body = {}) {
   const imageUrls = rawUrls.map(url => text(url, 1000)).filter(Boolean);
   if (imageUrls.length > 10 || imageUrls.some(url => !/^https?:\/\/\S+$/i.test(url))) errors.imageUrls = 'До 10 посилань, що починаються з http:// або https://.';
 
-  // Варіанти (розміри): кожен зі своїм артикулом, назвою й ціною
   const variants = [];
   const rawVariants = Array.isArray(body.variants) ? body.variants : [];
   if (rawVariants.length > 20) errors.variants = 'Не більше 20 розмірів.';
@@ -69,7 +67,6 @@ function validateProductInput(body = {}) {
     value: {
       title, slug, sku: text(body.sku, 60) || null, categorySlug,
       description: text(body.description, 5000) || null, material: text(body.material, 40) || null,
-      // У товару з варіантами ціна моделі — найнижча з варіантів
       priceUah: variants.length ? Math.min(...variants.map(v => v.priceUah)) : priceUah,
       oldPriceUah: variants.length ? null : oldPriceUah, ...dims, inStock: body.inStock !== false, colors, imageUrls, variants,
     },

@@ -12,7 +12,6 @@ const nav = [
   ['/contacts', 'Контакти', 'contacts'],
 ];
 
-// Розділ, який підсвічується в меню (сторінки товару/роботи належать каталогу/портфоліо)
 function currentSection(pathname) {
   const first = pathname.split('/')[1] ?? '';
   return ({ '': 'home', catalog: 'catalog', product: 'catalog', portfolio: 'portfolio', about: 'about', contacts: 'contacts', search: 'search', cart: 'cart', checkout: 'cart', order: 'cart' })[first];
@@ -102,7 +101,6 @@ function Footer() {
 
 export default function Layout() {
   const { pathname } = useLocation();
-  // Нова сторінка відкривається з початку (якщо немає якоря)
   useEffect(() => { if (!window.location.hash) window.scrollTo?.(0, 0); }, [pathname]);
   return (
     <>

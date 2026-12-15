@@ -79,7 +79,6 @@ test('номер замовлення', () => {
   assert.equal(orderNumber(7, new Date(2026, 10, 23)), 'MH-261123-0007');
 });
 
-// --- HTTP ---
 let server, base, dist, saved;
 before(async () => {
   dist = fs.mkdtempSync(path.join(os.tmpdir(), 'mh-dist-'));
@@ -112,7 +111,7 @@ test('POST /api/orders створює замовлення, ігноруючи �
   const order = await res.json();
   assert.equal(order.totalUah, 1600);
   assert.match(order.number, /^MH-\d{6}-0001$/);
-  assert.equal('phone' in order, false); // телефон у публічну відповідь не потрапляє
+  assert.equal('phone' in order, false); 
 });
 
 test('POST /api/orders: помилки валідації -> 400', async () => {

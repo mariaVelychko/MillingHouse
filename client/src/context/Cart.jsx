@@ -13,11 +13,10 @@ function load() {
       return items.filter(item => typeof item?.slug === 'string' && Number.isInteger(item.qty) && item.qty > 0)
         .map(item => make(item.slug, typeof item.variant === 'string' ? item.variant : null, item.qty));
     }
-  } catch { /* порожній або пошкоджений кошик */ }
+  } catch {  }
   return [];
 }
 
-// Позиція кошика = товар + розмір (variant — артикул варіанта). Один товар у різних розмірах — різні позиції.
 export function cartReducer(items, action) {
   switch (action.type) {
     case 'add': {
@@ -40,7 +39,7 @@ export function CartProvider({ children }) {
   const [items, dispatch] = useReducer(cartReducer, undefined, load);
 
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch { /* сховище недоступне */ }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch { }
   }, [items]);
 
   const value = useMemo(() => ({

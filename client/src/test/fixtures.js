@@ -17,7 +17,6 @@ export const data = {
   ],
 };
 
-// Окремий набір для тестів варіантів (щоб не змінювати лічильники в інших тестах)
 export const khrest =
 {
       id: '4', slug: 'khrest', title: 'Хрест "Восьмигранний"', category: 'lampy', material: 'wood', description: 'Хрест', images: ['img-1'],

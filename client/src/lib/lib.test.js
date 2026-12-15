@@ -19,7 +19,7 @@ describe('format', () => {
   });
   it('релевантність: збіг у назві важливіший, невідоме слово відкидає запис', () => {
     expect(relevance(products[0], 'зірка', taxonomy)).toBeGreaterThan(0);
-    expect(relevance(products[0], 'світильник', taxonomy)).toBeGreaterThan(0); // searchTerms категорії
+    expect(relevance(products[0], 'світильник', taxonomy)).toBeGreaterThan(0); 
     expect(relevance(products[0], 'абракадабра', taxonomy)).toBe(-1);
   });
 });

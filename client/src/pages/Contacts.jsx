@@ -26,7 +26,6 @@ export default function Contacts() {
   const record = kind && status === 'ready'
     ? (kind === 'product' ? data.products : data.works).find(item => item.slug === params.get(kind))
     : null;
-  // Тема за замовчуванням, коли відомо, про що запит
   useEffect(() => { if (record && !params.has('type')) setType(kind === 'product' ? 'product' : 'custom'); }, [record, kind, params]);
 
   const change = event => {

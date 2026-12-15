@@ -132,7 +132,6 @@ function Pagination({ state, total, go }) {
 function MobileFilters({ options, state, records, taxonomy, kind, dialogRef, onApply, clearState }) {
   const [draft, setDraft] = useState(state);
   const [price, setPrice] = useState(priceDraft(state));
-  // Щоразу при відкритті діалогу чернетка береться з поточного стану
   useEffect(() => { setDraft(state); setPrice(priceDraft(state)); }, [state]);
   const valid = !options.hasPrice || priceValid(price);
   const preview = valid ? { ...draft, ...(options.hasPrice ? priceValues(price) : {}), page: 1 } : null;
@@ -163,9 +162,6 @@ function MobileFilters({ options, state, records, taxonomy, kind, dialogRef, onA
     </dialog>
   );
 }
-
-// Спільна сторінка списку: каталог (kind=product) і портфоліо (kind=work).
-// Весь стан фільтрів зберігається в адресі, тому посилання можна ділитися.
 export default function Archive({ kind, records, taxonomy, images, pageSize, hasFeature = false, feature = null }) {
   const [params, setParams] = useSearchParams();
   const options = useMemo(() => archiveOptions(records, taxonomy, kind), [records, taxonomy, kind]);

@@ -1,4 +1,3 @@
-// Слайди головної. Фото лежать у public/assets/img/hero (розміри 640 і повний).
 export const heroSlides = [
   {
     id: 'sacral',

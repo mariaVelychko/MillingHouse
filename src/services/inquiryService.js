@@ -1,7 +1,6 @@
 const prisma = require('../lib/prisma');
 const { validateInquiryInput, validateInquiryStatus } = require('./inquiryLogic');
 
-// Збереження запиту: { errors } (400) або { inquiry }
 async function createInquiry(body) {
   const { errors, value } = validateInquiryInput(body);
   if (Object.keys(errors).length) return { errors };

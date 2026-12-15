@@ -1,4 +1,3 @@
-// Вхід в адмінку без сторонніх бібліотек: підписаний HttpOnly-cookie з терміном дії.
 const crypto = require('crypto');
 
 const COOKIE = 'mh_admin';
@@ -7,7 +6,6 @@ const MAX_FAILS = 5;
 const LOCK_MS = 15 * 60 * 1000;
 
 const hmac = (value, secret) => crypto.createHmac('sha256', secret).update(value).digest('base64url');
-// Порівняння без витоку часу: хешуємо обидва значення до однакової довжини
 const safeEqual = (a, b) => {
   const hash = value => crypto.createHash('sha256').update(String(value)).digest();
   return crypto.timingSafeEqual(hash(a), hash(b));
@@ -34,7 +32,7 @@ function parseCookies(header = '') {
 
 function createAdminAuth({ login, password, secret = crypto.randomBytes(32).toString('hex'), secure = false, now = () => Date.now() } = {}) {
   const enabled = Boolean(login && password);
-  const fails = new Map(); // ip -> { count, until }
+  const fails = new Map(); 
 
   const cookie = (value, maxAge) =>
     `${COOKIE}=${value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAge}${secure ? '; Secure' : ''}`;
@@ -46,7 +44,6 @@ function createAdminAuth({ login, password, secret = crypto.randomBytes(32).toSt
 
     requireAdmin(req, res, next) {
       if (!isAdmin(req)) return res.status(401).json({ error: 'Потрібен вхід' });
-      // Захист від CSRF для змін: якщо браузер надіслав Origin, він має збігатися з хостом
       const origin = req.headers.origin;
       if (req.method !== 'GET' && origin && new URL(origin).host !== req.headers.host) {
         return res.status(403).json({ error: 'Заборонено' });
@@ -62,7 +59,6 @@ function createAdminAuth({ login, password, secret = crypto.randomBytes(32).toSt
         return res.status(429).json({ error: 'Забагато спроб. Спробуйте за 15 хвилин.' });
       }
       const { login: l, password: p } = req.body ?? {};
-      // Обидві перевірки виконуються завжди, щоб не показувати, що саме невірне
       const okLogin = safeEqual(l ?? '', login);
       const okPassword = safeEqual(p ?? '', password);
       if (!(okLogin && okPassword)) {

@@ -39,7 +39,6 @@ function Lightbox({ images, title, dialogRef, index, setIndex }) {
   );
 }
 
-// Головна галерея сторінки товару: велике фото, мініатюри, збільшення
 export function Gallery({ images, title }) {
   const [index, setIndex] = useState(0);
   const dialogRef = useRef(null);
@@ -77,7 +76,6 @@ export function Gallery({ images, title }) {
   );
 }
 
-// Сітка фото (сторінка «Про нас») із загальним збільшенням
 export function PhotoGrid({ images, title }) {
   const [index, setIndex] = useState(0);
   const dialogRef = useRef(null);

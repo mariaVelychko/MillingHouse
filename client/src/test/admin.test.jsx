@@ -6,7 +6,6 @@ import { formToProduct, productToForm } from '../lib/adminApi.js';
 
 const res = (status, body) => Promise.resolve({ ok: status < 400, status, json: () => Promise.resolve(body ?? null) });
 
-// Невеликий роутер для підміни fetch: [метод, початок шляху] -> відповідь
 function mockApi(routes) {
   const fn = vi.fn((url, options = {}) => {
     const method = options.method ?? 'GET';

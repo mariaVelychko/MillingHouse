@@ -44,7 +44,6 @@ test('обмежувач: після ліміту відмовляє, а піс�
   assert.equal(allow('ip'), true);
 });
 
-// ---- HTTP з фейковим сервісом
 let server, base, dist, saved;
 const inquiries = {
   async createInquiry(body) {

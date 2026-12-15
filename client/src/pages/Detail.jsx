@@ -29,7 +29,6 @@ function Specs({ record, taxonomy, variant }) {
   );
 }
 
-// Схожі записи: спершу з тієї ж категорії, з різними фото
 export function relatedRecords(record, records, images, mainImage) {
   const candidates = records.filter(item => item.slug !== record.slug);
   const ordered = [...candidates.filter(item => item.category === record.category), ...candidates.filter(item => item.category !== record.category)];
@@ -46,7 +45,7 @@ export function relatedRecords(record, records, images, mainImage) {
 export default function Detail({ kind }) {
   const { slug } = useParams();
   const { status, data } = useSiteData();
-  const [chosen, setChosen] = useState(null); // артикул вибраного розміру
+  const [chosen, setChosen] = useState(null); 
   const isWork = kind === 'work';
   const archiveTitle = isWork ? 'Портфоліо' : 'Каталог';
   const archivePath = isWork ? '/portfolio' : '/catalog';

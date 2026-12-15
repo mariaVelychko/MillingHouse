@@ -1,6 +1,3 @@
-// Імпорт панно: таблиця (CSV з Excel, необов’язкова) + фото PAN-01.webp, PAN-02.webp …
-// Ціна, розмір і назва можуть бути порожніми: тоді виріб іде на сайт як «Панно №N» з позначкою «Ціну уточнюйте».
-// Без доступу до БД чи диска — легко тестувати.
 const { toNumber } = require('./toysImport');
 
 const COLUMNS = { number: 'номер', title: 'назва', price: 'ціна', height: 'висота', width: 'ширина', material: 'матеріал',
@@ -15,7 +12,6 @@ function pick(record, key) {
 
 const skuFor = number => 'PAN-' + String(number).padStart(2, '0');
 
-// Розмір у таблиці в сантиметрах; повертає число або null (і попередження, якщо значення дивне)
 function size(record, key, sku, warnings) {
   const raw = pick(record, key);
   if (!raw) return null;
@@ -27,8 +23,6 @@ function size(record, key, sku, warnings) {
   return value;
 }
 
-// records: рядки таблиці (або порожній масив). photos: Map «PAN-01» -> шлях до фото.
-// Якщо таблиці немає, панно беруться з фото. Повертає { products, warnings }
 function buildPanels(records, { photos = new Map() } = {}) {
   const warnings = [];
   const rows = new Map();

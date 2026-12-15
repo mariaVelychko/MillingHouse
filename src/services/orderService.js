@@ -1,8 +1,6 @@
 const prisma = require('../lib/prisma');
 const { validateOrderInput, priceOrder, orderNumber } = require('./orderLogic');
 
-// Створення замовлення: перевірка -> ціни з БД -> запис у транзакції.
-// Повертає { errors } (400) або { order }.
 async function createOrder(body) {
   const { errors, value } = validateOrderInput(body);
   if (Object.keys(errors).length) return { errors };

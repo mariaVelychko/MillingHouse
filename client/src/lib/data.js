@@ -16,7 +16,6 @@ export function resolveImage(images, id) {
 export const recordImages = (record, images) =>
   (record.images ?? []).map(id => resolveImage(images, id)).filter(Boolean);
 
-// Позиція кошика -> { record, variant, title, label, unitPrice, key } або null, якщо товару/розміру вже немає.
 export function resolveCartLine(item, products) {
   const record = products.find(p => p.slug === item.slug);
   if (!record) return null;

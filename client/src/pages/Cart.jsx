@@ -18,7 +18,6 @@ export default function Cart() {
   if (status === 'error') body = <LoadError />;
   else if (status === 'loading') body = <p className="meta" role="status">Завантаження…</p>;
   else {
-    // Товари, яких уже немає в каталозі, ігноруємо
     const lines = items.map(item => resolveCartLine(item, data.products)).filter(Boolean);
     const total = lines.reduce((sum, line) => sum + line.unitPrice * line.qty, 0);
     const units = lines.reduce((sum, line) => sum + line.qty, 0);

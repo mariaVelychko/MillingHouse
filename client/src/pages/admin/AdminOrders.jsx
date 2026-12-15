@@ -3,7 +3,6 @@ import { adminFetch, statusLabels } from '../../lib/adminApi.js';
 import { formatMoney } from '../../lib/format.js';
 import { deliveryLabels, paymentLabels, paymentStatusLabels } from '../../lib/orders.js';
 
-// Значок оплати: для картки — стан оплати, для оплати при отриманні — нейтральний
 function PaymentBadge({ order }) {
   if (order.paymentMethod !== 'card') return <span className="pay-badge pay-badge--cod">При отриманні</span>;
   const state = ['paid', 'failed'].includes(order.paymentStatus) ? order.paymentStatus : 'pending';

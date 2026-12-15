@@ -1,4 +1,3 @@
-// Клієнт адмін-API. Повертає { status, data }; cookie сесії браузер додає сам.
 export async function adminFetch(path, { method = 'GET', body } = {}) {
   const response = await fetch('/api/admin' + path, {
     method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined,
@@ -11,7 +10,6 @@ export const inquiryStatusLabels = { new: 'Новий', done: 'Оброблен�
 
 export const statusLabels = { new: 'Нове', confirmed: 'Підтверджене', shipped: 'Відправлене', done: 'Виконане', cancelled: 'Скасоване' };
 
-// Форма товару <-> тіло запиту
 export const emptyProduct = {
   title: '', slug: '', sku: '', categorySlug: '', priceUah: '', oldPriceUah: '', heightCm: '', widthCm: '',
   material: '', inStock: true, colors: '', imageUrls: '', description: '', variants: [],

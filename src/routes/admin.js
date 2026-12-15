@@ -17,7 +17,7 @@ module.exports = function adminRoutes(auth, service) {
   router.post('/logout', auth.logout);
   router.get('/me', auth.me);
 
-  router.use(auth.requireAdmin); // усе нижче — лише для адміна
+  router.use(auth.requireAdmin); 
 
   router.get('/orders', wrap(async (req, res) => res.json(await service.listOrders())));
   router.patch('/orders/:number', wrap(async (req, res) => {

@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Поле з підказками (ARIA combobox). fetcher(query) повертає [{ ref, name }].
-// Користувач обирає пункт зі списку; будь-яке редагування тексту скидає вибір.
 export default function Autocomplete({ id, label, value, onType, onSelect, fetcher, disabled, error, placeholder, minChars = 2, openOnFocus = false }) {
   const [items, setItems] = useState([]);
   const [open, setOpen] = useState(false);
@@ -20,7 +18,7 @@ export default function Autocomplete({ id, label, value, onType, onSelect, fetch
       setBusy(true);
       try {
         const result = await fetcher(query.trim());
-        if (mine !== seq.current) return; // прийшла відповідь на застарілий запит
+        if (mine !== seq.current) return;
         setItems(result); setActive(-1); setOpen(true);
       } catch { if (mine === seq.current) { setItems([]); setOpen(false); } }
       if (mine === seq.current) setBusy(false);

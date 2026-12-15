@@ -1,9 +1,6 @@
-// Імпорт іграшок із таблиці (CSV з Excel) і папки з фото, названих за артикулом (1001.jpg).
-// Без доступу до БД чи диска — легко тестувати.
 const { parseCsv, toRecords } = require('./wooImport');
 const { slugify } = require('./adminLogic');
 
-// Excel в українській локалі зберігає CSV із «;», в англійській — із «,»
 function detectDelimiter(text) {
   const first = text.replace(/^﻿/, '').split(/\r?\n/, 1)[0] ?? '';
   return (first.match(/;/g) ?? []).length > (first.match(/,/g) ?? []).length ? ';' : ',';
@@ -13,7 +10,6 @@ function readTable(text) {
   return toRecords(parseCsv(text, detectDelimiter(text)));
 }
 
-// Назви колонок у таблиці: беремо за початком, щоб «Ціна, грн» і «Ціна» працювали однаково
 const COLUMNS = { sku: 'артикул', title: 'назва', price: 'ціна', height: 'висота', description: 'опис', stock: 'в наявності' };
 function pick(record, key) {
   const name = Object.keys(record).find(k => k.trim().toLowerCase().startsWith(COLUMNS[key]));
@@ -25,7 +21,6 @@ const toNumber = value => {
   return cleaned === '' ? null : Number(cleaned);
 };
 
-// photos: Map артикул -> шлях до файлу фото (або імʼя файлу). Повертає { products, warnings, skipped }
 function buildToys(records, { photos = new Map() } = {}) {
   const warnings = [];
   const products = [];
@@ -38,7 +33,7 @@ function buildToys(records, { photos = new Map() } = {}) {
     const title = pick(record, 'title');
     const priceRaw = pick(record, 'price');
     if (!sku) { if (title || priceRaw) warnings.push(`Рядок «${title}» без артикула, пропущено`); skipped++; continue; }
-    if (!title || !priceRaw) { skipped++; continue; } // ще не заповнено — на сайт не йде
+    if (!title || !priceRaw) { skipped++; continue; }
     if (seen.has(sku)) { warnings.push(`${sku}: артикул повторюється, другий рядок пропущено`); continue; }
     seen.add(sku);
 

@@ -1,6 +1,3 @@
-// Імпорт панно: фото PAN-01.webp … у папці та (необов’язково) таблиця CSV з Excel.
-// Запуск:  npm run import:panno -- ..\materials\panno\photos [..\materials\panno\panno.csv] [--dry]
-// Без таблиці всі панно додаються як «Панно №N» без ціни. Скрипт можна запускати повторно (оновлює за артикулом).
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');

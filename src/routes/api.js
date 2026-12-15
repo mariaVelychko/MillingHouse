@@ -1,6 +1,5 @@
 const express = require('express');
 
-// Фабрика маршрутів: сервіс каталогу підставляється ззовні
 module.exports = function apiRoutes(catalog) {
   const router = express.Router();
   const wrap = handler => (req, res, next) => Promise.resolve(handler(req, res)).catch(next);

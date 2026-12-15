@@ -1,6 +1,3 @@
-// Імпорт іграшок: таблиця (CSV з Excel) + папка з фото, названими за артикулом.
-// Запуск:  npm run import:toys -- ..\materials\toys\toys.csv [..\materials\toys\photos] [--dry]
-// Папка з фото за замовчуванням — «photos» поруч із CSV. Скрипт можна запускати повторно (оновлює за артикулом).
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');

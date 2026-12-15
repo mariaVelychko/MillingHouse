@@ -11,19 +11,16 @@ const PAYMENT_STATUS = { pending: 'очікує оплати', paid: 'сплач
 const money = amount => `${Number(amount).toLocaleString('uk-UA')} грн`;
 const date = value => new Date(value).toLocaleDateString('uk-UA');
 
-// Реквізити продавця беремо із змінних середовища; порожні рядки не виводимо
 function sellerFromEnv(env = process.env) {
   return {
     name: env.SELLER_NAME || 'MillingHouse',
-    details: env.SELLER_DETAILS || '',   // наприклад, ФОП, ІПН або ЄДРПОУ
+    details: env.SELLER_DETAILS || '',   
     address: env.SELLER_ADDRESS || '',
     iban: env.SELLER_IBAN || '',
     email: env.SELLER_EMAIL || 'mlhouse.shop@gmail.com',
   };
 }
 
-// Рахунок у PDF. Персональні дані покупця (телефон, пошта) в нього не потрапляють,
-// бо номер замовлення публічний. Повертає Promise<Buffer>.
 function buildInvoice(order, seller = sellerFromEnv()) {
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({ size: 'A4', margin: 50, info: { Title: `Рахунок ${order.number}`, Author: seller.name } });
@@ -43,7 +40,6 @@ function buildInvoice(order, seller = sellerFromEnv()) {
     doc.font('bold').fontSize(16).fillColor('#000').text(`Рахунок на замовлення № ${order.number}`, left, 110);
     doc.font('regular').fontSize(10).fillColor('#444').text(`від ${date(order.createdAt)}`, left, 132);
 
-    // Продавець і покупець двома колонками
     const top = 165;
     const col = width / 2 - 10;
     const seller_lines = [seller.name, seller.details, seller.address, seller.iban && `IBAN: ${seller.iban}`, seller.email].filter(Boolean);
@@ -53,7 +49,6 @@ function buildInvoice(order, seller = sellerFromEnv()) {
     doc.font('regular').fontSize(10).fillColor('#000').text(seller_lines.join('\n'), left, top + 16, { width: col });
     doc.text([order.customerName, delivery].filter(Boolean).join('\n'), left + col + 20, top + 16, { width: col });
 
-    // Таблиця позицій
     let y = Math.max(doc.y, top + 80) + 24;
     const cols = [
       { x: left, w: 24, label: '№', align: 'left' },
@@ -80,7 +75,6 @@ function buildInvoice(order, seller = sellerFromEnv()) {
       doc.moveTo(left, y - 3).lineTo(left + width, y - 3).lineWidth(0.5).strokeColor('#ddd').stroke();
     });
 
-    // Підсумок
     y += 8;
     doc.font('bold').fontSize(13).fillColor('#000').text(`Разом до сплати: ${money(order.totalUah)}`, left, y, { width, align: 'right' });
     y = doc.y + 16;
