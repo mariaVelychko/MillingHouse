@@ -21,7 +21,7 @@ export default function Search() {
   else if (term && status === 'ready') {
     const groups = [
       { records: data.products, kind: 'product', label: 'Каталог', archive: '/catalog' },
-      { records: data.works, kind: 'work', label: 'Портфоліо', archive: '/portfolio' },
+      { records: data.works, kind: 'work', label: 'Вибрані роботи', archive: '/gallery' },
     ].map(group => ({
       ...group,
       matches: group.records.map(record => ({ record, score: relevance(record, term, data.taxonomy) }))
@@ -49,13 +49,13 @@ export default function Search() {
       <Breadcrumbs trail={[['Пошук']]} />
       <div className="page-intro">
         <h1>Пошук по сайту</h1>
-        <p className="lead">Знайдіть виріб у каталозі або роботу в портфоліо.</p>
+        <p className="lead">Знайдіть виріб у каталозі або роботу в галереї.</p>
       </div>
       <form className="search-bar" role="search" aria-label="Пошук по сайту"
         onSubmit={event => { event.preventDefault(); setParams(input.trim() ? { q: input.trim() } : {}); }}>
         <label className="sr-only" htmlFor="global-query">Назва виробу або роботи</label>
         <Icon name="search" />
-        <input type="search" id="global-query" name="q" maxLength={120} placeholder="Наприклад, «зірка»" value={input}
+        <input type="search" id="global-query" name="q" maxLength={120} autoComplete="off" placeholder="Наприклад, «зірка»" value={input}
           onChange={event => setInput(event.target.value)} />
         <button className="button button--primary" type="submit">Знайти</button>
       </form>

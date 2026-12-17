@@ -308,6 +308,11 @@
 .search-bar--compact .icon-button {
   border: 0;
   align-self: stretch;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.search-bar--compact .icon-button:focus-visible {
+  outline-offset: -4px;
 }
 
 .catalog-page .search-bar--compact {
@@ -329,7 +334,7 @@
   min-width: 0;
   width: auto;
   max-width: 100%;
-  font-size: .8125rem;
+  font-size: .875rem;
 }
 
 .view-switch {
@@ -410,8 +415,13 @@
   overflow-wrap: anywhere;
 }
 
+.filter-chips button {
+  transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+}
+
 .filter-chips button:hover {
   border-color: var(--mh-wood);
+  background: var(--mh-sand);
 }
 
 .filter-chips li {
@@ -429,9 +439,24 @@
   top: 5px;
 }
 
-.filter-chips .filter-reset {
+.filter-chips .filter-reset, .filter-chips .filter-reset:hover {
   border-color: transparent;
   background: transparent;
+}
+
+.filter-chips .filter-reset {
+  padding-inline: 8px;
+  color: var(--mh-walnut);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration-color: color-mix(in srgb, var(--mh-walnut), transparent 60%);
+  text-decoration-thickness: 1px;
+}
+
+.filter-chips .filter-reset:hover {
+  color: var(--mh-burgundy);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 .mobile-filter-form {

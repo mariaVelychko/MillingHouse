@@ -4,6 +4,7 @@ import { formatPrice, pluralCount, itemForms, relevance, sizeText } from './form
 import { buildMailto, validateInquiry } from './inquiry.js';
 import { cartReducer } from '../context/Cart.jsx';
 import { data } from '../test/fixtures.js';
+import { categoryInfo, paragraphs } from './data.js';
 
 const { products, taxonomy } = data;
 
@@ -15,6 +16,8 @@ describe('format', () => {
   });
   it('показує розмір у сантиметрах і ціну в гривнях', () => {
     expect(sizeText(products[0])).toBe('25 см');
+    // панно: обидва габарити
+    expect(sizeText({ sizeInches: 78 / 2.54, heightCm: 78, widthCm: 56 })).toBe('78 × 56 см');
     expect(formatPrice({ amount: 800, currency: 'UAH' })).toMatch(/800/);
   });
   it('релевантність: збіг у назві важливіший, невідоме слово відкидає запис', () => {
@@ -74,9 +77,24 @@ describe('inquiry', () => {
     });
     expect(Object.values(validateInquiry({ name: 'Марія', email: 'm@a.ua', message: 'Хочу лампу на замовлення' })).every(v => !v)).toBe(true);
   });
-  it('формує mailto', () => {
-    const url = buildMailto({ type: 'product', name: 'Марія', email: 'm@a.ua', phone: '', message: 'Привіт, потрібна лампа', title: 'Лампа Зірка' });
-    expect(url).toMatch(/^mailto:mlhouse\.shop@gmail\.com\?subject=/);
-    expect(decodeURIComponent(url)).toContain('Виріб або робота: Лампа Зірка');
+  it('формує чернетку листа в Gmail', () => {
+    const url = new URL(buildMailto({ type: 'product', name: 'Марія', email: 'm@a.ua', phone: '', message: 'Привіт, потрібна лампа', title: 'Лампа Зірка' }));
+    expect(url.origin + url.pathname).toBe('https://mail.google.com/mail/');
+    expect(url.searchParams.get('to')).toBe('mlhouse.shop@gmail.com');
+    expect(url.searchParams.get('su')).toBe('Питання про виріб');
+    expect(url.searchParams.get('body')).toContain('Виріб або робота: Лампа Зірка');
+  });
+});
+
+describe('описи й категорії робіт', () => {
+  it('ділить опис на абзаци', () => {
+    expect(paragraphs('Перший.\n\n Другий. \n')).toEqual(['Перший.', 'Другий.']);
+    expect(paragraphs(undefined)).toEqual([]);
+  });
+
+  it('знаходить категорію роботи, якої немає серед товарів', () => {
+    const taxonomy = { categories: [{ id: 'panno', title: 'Різьблені панно' }], workCategories: [{ id: 'ikonostasy', title: 'Іконостаси' }] };
+    expect(categoryInfo(taxonomy, 'ikonostasy').title).toBe('Іконостаси');
+    expect(categoryInfo(taxonomy, 'panno').title).toBe('Різьблені панно');
   });
 });

@@ -89,7 +89,7 @@ describe('сторінки', () => {
     await user.type(screen.getByLabelText('Повідомлення *'), 'Хочу таку лампу в подарунок');
     await user.click(screen.getByRole('button', { name: /Надіслати запит/ }));
     const link = await screen.findByRole('link', { name: /Відкрити чернетку/ });
-    expect(decodeURIComponent(link.getAttribute('href'))).toContain('Лампа Зірка');
+    expect(new URL(link.getAttribute('href')).searchParams.get('body')).toContain('Лампа Зірка');
     vi.unstubAllGlobals();
   });
 

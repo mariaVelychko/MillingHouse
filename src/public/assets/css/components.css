@@ -131,10 +131,10 @@ html {
   content: "";
   position: absolute;
   inset: 4px clamp(2px, 1.2vw, 20px) 57px auto;
-  width: min(26vw, 350px);
+  width: min(22vw, 300px);
   background-color: var(--ornament-bronze);
   mask: var(--acanthus-engraving) right bottom / contain no-repeat;
-  opacity: .57;
+  opacity: .3;
   pointer-events: none;
 }
 
@@ -145,7 +145,7 @@ html {
 
 .site-footer__main {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.32fr;
+  grid-template-columns: 1.3fr .9fr 1.1fr 1.2fr;
   gap: 20px clamp(25px, 3.8vw, 58px);
   padding-block-end: 23px;
 }
@@ -155,9 +155,7 @@ html {
   padding-inline-start: clamp(20px, 3.5vw, 52px);
 }
 
-.site-footer .brand img {
-  filter: brightness(0) invert(94%) sepia(7%) saturate(565%) hue-rotate(336deg) brightness(105%);
-}
+/* У підвалі окремий світлий логотип (millinghouse-light.png), фільтр не потрібен */
 
 .site-footer__brand p {
   max-width: 36ch;
@@ -177,25 +175,53 @@ html {
 .footer-links {
   display: grid;
   justify-items: start;
-  grid-template-columns: repeat(2, minmax(max-content, 1fr));
-  column-gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .footer-links a, .site-footer__contact a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 34px;
+  color: var(--mh-ivory);
   text-decoration: none;
   font-size: .9375rem;
+  transition: color var(--ease), transform var(--ease);
 }
 
+/* При наведенні посилання стає золотим і трохи зсувається вправо */
 .footer-links a:hover, .site-footer__contact a:hover {
-  text-decoration: underline;
+  color: var(--mh-gold);
+  transform: translateX(3px);
+}
+
+.site-footer__contact {
+  display: grid;
+  justify-items: start;
+  align-content: start;
 }
 
 .site-footer__contact a {
   gap: 10px;
-  overflow-wrap: anywhere;
+}
+
+.site-footer__contact a.site-footer__cta {
+  gap: 8px;
+  min-height: 40px;
+  margin-block-start: 12px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--mh-gold), transparent 40%);
+  border-radius: var(--radius);
+  color: var(--mh-gold);
+  font-weight: 600;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.site-footer__contact a.site-footer__cta:hover {
+  background: var(--mh-gold);
+  color: var(--mh-chocolate);
+  transform: none;
 }
 
 .site-footer__contact .line-icon {
@@ -436,8 +462,100 @@ html {
   opacity: 1;
 }
 
-select {
-  padding-inline-end: 26px;
+/* ===== Випадні списки: однаковий вигляд по всьому сайту ===== */
+select:not(.status-select) {
+  min-height: var(--touch);
+  padding: 0 40px 0 14px;
+  appearance: none;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%236B4A36' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px;
+  color: var(--mh-chocolate);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease), box-shadow var(--ease);
+}
+
+select:not(.status-select):hover {
+  border-color: var(--mh-walnut);
+  background-color: var(--wash);
+}
+
+/* Фокус для всіх полів: м’яке світіння замість окремої рамки */
+:where(input:not([type=checkbox], [type=radio]), select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--mh-walnut);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mh-wood), transparent 72%);
+}
+
+/* Сучасні Chrome й Edge дозволяють оформити і сам список.
+   В інших браузерах лишається звичайний список, але кнопка однаково гарна. */
+@supports (appearance: base-select) {
+  select:not(.status-select), select:not(.status-select)::picker(select) {
+    appearance: base-select;
+  }
+
+  select:not(.status-select) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-inline-end: 14px;
+    background-image: none;
+  }
+
+  select:not(.status-select)::picker-icon {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-block-start: -4px;
+    margin-inline-start: auto;
+    border-right: 1.6px solid var(--mh-walnut);
+    border-bottom: 1.6px solid var(--mh-walnut);
+    transform: rotate(45deg);
+    transition: transform 160ms ease, margin 160ms ease;
+  }
+
+  select:not(.status-select):open::picker-icon {
+    margin-block-start: 4px;
+    transform: rotate(225deg);
+  }
+
+  select:not(.status-select)::picker(select) {
+    margin-block-start: 6px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    box-shadow: 0 16px 36px color-mix(in srgb, var(--mh-chocolate), transparent 80%);
+  }
+
+  select:not(.status-select) option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 190px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    color: var(--mh-chocolate);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  select:not(.status-select) option:hover, select:not(.status-select) option:focus-visible {
+    outline: none;
+    background: var(--wash);
+  }
+
+  select:not(.status-select) option:checked {
+    background: var(--mh-sand);
+    font-weight: 600;
+  }
+
+  select:not(.status-select) option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--mh-walnut);
+  }
 }
 
 textarea {
@@ -466,6 +584,29 @@ input[type=checkbox] {
 
 .search-bar > .icon {
   color: var(--mh-walnut);
+}
+
+/* Фокус показуємо на всій рамці, а не окремою рамкою навколо поля вводу */
+.search-bar {
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.search-bar:hover {
+  border-color: var(--mh-walnut);
+}
+
+.search-bar:focus-within {
+  border-color: var(--mh-walnut);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mh-wood), transparent 72%);
+}
+
+.search-bar input:focus, .search-bar input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.search-bar input::-webkit-search-cancel-button {
+  cursor: pointer;
 }
 
 .search-bar input {
@@ -869,6 +1010,20 @@ body:has(dialog[open]) {
   margin: 5px 22px 26px;
 }
 
+/* У меню 6 пунктів: на ноутбуках поменшують відступи, а «Пошук» і «Кошик» лишаються лише іконками */
+@media (max-width: 1200px) {
+  .site-nav { gap: clamp(14px, 1.7vw, 24px); }
+  .header-actions .header-search__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .header-actions .button:is(.header-search, .header-cart) { padding-inline: 11px; }
+}
+
 @media (max-width: 900px) {
   .site-header__inner {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -878,6 +1033,19 @@ body:has(dialog[open]) {
 
   .site-nav { display: none; }
   .menu-toggle { display: inline-flex !important; }
+}
+
+@media (max-width: 1100px) {
+  .site-footer__main {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+
+  .site-footer__brand { grid-column: 1 / -1; }
+  .site-footer__main > :nth-child(2) {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
 }
 
 @media (max-width: 700px) {
@@ -906,7 +1074,6 @@ body:has(dialog[open]) {
   }
 
   .site-footer__brand { grid-column: auto; }
-  .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .header-search {
     width: 44px;

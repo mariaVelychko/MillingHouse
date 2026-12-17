@@ -6,6 +6,7 @@ import { buildMailto, inquirySubjects, validateInquiry } from '../lib/inquiry.js
 import { Icon, LineIcon } from '../components/Icon.jsx';
 import { Breadcrumbs } from '../components/Ui.jsx';
 import { productPath, workPath } from '../components/Cards.jsx';
+import { gmailCompose, newTab } from '../lib/mail.js';
 
 const blank = { name: '', email: '', phone: '', message: '' };
 
@@ -82,7 +83,7 @@ export default function Contacts() {
       <div className="contacts-layout">
         <section className="contact-channels" aria-labelledby="contact-channels-title">
           <h2 id="contact-channels-title">Зв’язок із виробником</h2>
-          <a className="contact-card" href="mailto:mlhouse.shop@gmail.com">
+          <a className="contact-card" href={gmailCompose()} {...newTab}>
             <span className="contact-card__icon"><LineIcon name="mail" /></span>
             <span className="contact-card__text">
               <small>Електронна пошта</small>
@@ -104,14 +105,14 @@ export default function Contacts() {
             <h3>Що додати до запиту</h3>
             <p>Вкажіть модель або опишіть задум, бажані розміри та форму. Так буде легше зрозуміти, який виріб ви шукаєте.</p>
           </div>
-          <Link className="text-link" to="/about#service-title">Доставка й оплата <Icon name="arrow" /></Link>
+          <Link className="text-link" to="/about#service">Умови доставки й оплати <Icon name="arrow" /></Link>
         </section>
 
         <section id="inquiry" className="inquiry-panel" aria-labelledby="inquiry-title">
           <h2 id="inquiry-title">Надішліть запит</h2>
           {record && (
             <div className="inquiry-context">
-              <p className="meta">{kind === 'product' ? 'Виріб із каталогу' : 'Робота з портфоліо'}</p>
+              <p className="meta">{kind === 'product' ? 'Виріб із каталогу' : 'Робота з галереї'}</p>
               <Link to={kind === 'product' ? productPath(record.slug) : workPath(record.slug)}>{record.title}</Link>
             </div>
           )}
@@ -148,7 +149,7 @@ export default function Contacts() {
               {failed && (
                 <div className="inquiry-draft">
                   <p className="field-error" role="alert">Не вдалося надіслати запит. Спробуйте ще раз або напишіть нам листом.</p>
-                  <a className="text-link" href={buildMailto({ ...values, type, title: record?.title })}>Відкрити чернетку листа <Icon name="external" /></a>
+                  <a className="text-link" href={buildMailto({ ...values, type, title: record?.title })} {...newTab}>Відкрити чернетку листа <Icon name="external" /></a>
                 </div>
               )}
             </div>

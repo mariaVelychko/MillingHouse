@@ -54,8 +54,10 @@ export default function HeaderCart({ section }) {
         <div className="mini-cart" role="region" aria-label="Швидкий перегляд кошика">
           {lines.length === 0 ? (
             <div className="mini-cart__empty">
-              <p>Тут поки порожньо.</p>
-              <Link className="text-link" to="/catalog">Перейти до каталогу</Link>
+              <span className="mini-cart__empty-icon"><LineIcon name="cart" /></span>
+              <p className="mini-cart__empty-title">Кошик порожній</p>
+              <p className="mini-cart__empty-text">Додайте вироби з каталогу, і вони з’являться тут.</p>
+              <Link className="button button--primary" to="/catalog">Перейти до каталогу</Link>
             </div>
           ) : (
             <>

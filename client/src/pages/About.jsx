@@ -52,7 +52,7 @@ export default function About() {
         <div className="container">
           <div className="section-heading">
             <div><h2 id="process-title">Як ми виготовляємо</h2><p>Так робиться типовий різьблений виріб.</p></div>
-            <Link className="text-link" to="/portfolio">Переглянути роботи <Icon name="arrow" /></Link>
+            <Link className="text-link" to="/gallery">Переглянути роботи <Icon name="arrow" /></Link>
           </div>
           <div className="about-process__layout">
             <ol className="process-grid">

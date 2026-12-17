@@ -1,4 +1,5 @@
-const RECIPIENT = 'mlhouse.shop@gmail.com';
+import { gmailCompose } from './mail.js';
+
 export const inquirySubjects = { product: 'Питання про виріб', custom: 'Індивідуальне замовлення', other: 'Інше питання' };
 
 export function validateInquiry({ name, email, message }) {
@@ -10,6 +11,7 @@ export function validateInquiry({ name, email, message }) {
   };
 }
 
+// Чернетка листа з даними форми — відкривається в Gmail
 export function buildMailto({ type, name, email, phone, message, title }) {
   const details = [
     title ? 'Виріб або робота: ' + title : '',
@@ -18,5 +20,5 @@ export function buildMailto({ type, name, email, phone, message, title }) {
     phone.trim() ? 'Телефон: ' + phone.trim() : '',
   ].filter(Boolean);
   const body = details.join('\r\n') + '\r\n\r\n' + message.trim().replace(/\r?\n/g, '\r\n');
-  return `mailto:${RECIPIENT}?subject=${encodeURIComponent(inquirySubjects[type])}&body=${encodeURIComponent(body)}`;
+  return gmailCompose({ subject: inquirySubjects[type], body });
 }

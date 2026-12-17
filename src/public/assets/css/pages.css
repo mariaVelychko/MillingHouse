@@ -147,40 +147,125 @@
   font-size: .875rem;
 }
 
+/* ===== Перегляд фото товару на весь екран (як у Галереї) ===== */
 .lightbox {
-  width: min(94vw, calc(71dvh * var(--gallery-ratio, 1)), 1040px);
+  width: 100vw;
   max-width: none;
-  max-height: 95dvh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
   padding: 0;
-  overflow: auto;
+  overflow: hidden;
+  border: 0;
+  background: #17100c;
+  color: var(--mh-ivory);
 }
+
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  animation: lightbox-in 200ms ease-out;
+}
+
+.lightbox::backdrop { background: #17100c; }
+
+@keyframes lightbox-in { from { opacity: 0; } }
 
 .lightbox__header, .lightbox__controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 9px 13px;
+  padding: 12px clamp(14px, 2.4vw, 28px);
 }
 
 .lightbox__header h2 {
+  color: var(--mh-ivory);
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   text-wrap: pretty;
 }
 
+/* Фото завжди повністю вміщається в екран */
 .lightbox__image {
-  aspect-ratio: var(--gallery-ratio, 1);
-  background: var(--mh-sand);
+  min-height: 0;
+  margin-inline: clamp(14px, 7vw, 96px);
+  overflow: hidden;
+  cursor: zoom-in;
 }
 
-.lightbox__image .media {
-  background: var(--wash);
+.lightbox__image .media { background: transparent; }
+
+/* Збільшене фото: удвічі більше, роздивляємося прокруткою */
+.lightbox__image.is-zoomed {
+  overflow: auto;
+  cursor: zoom-out;
+  overscroll-behavior: contain;
 }
+
+.lightbox__image.is-zoomed .media {
+  width: 200%;
+  height: 200%;
+  max-width: none;
+}
+
+.lightbox__image:focus-visible { outline: 2px solid var(--mh-gold); outline-offset: 2px; }
+
+.lightbox__hint {
+  margin: 0;
+  padding: 10px 13px 0;
+  color: var(--mh-sand);
+  font-size: .8125rem;
+  text-align: center;
+}
+
+/* Кнопки на темному фоні: напівпрозорі кола зі світлою рамкою */
+.lightbox__close, .lightbox__controls .icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--mh-ivory), transparent 72%);
+  border-radius: 50%;
+  background: color-mix(in srgb, #000, transparent 60%);
+  color: var(--mh-ivory);
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+.lightbox__close:hover, .lightbox__controls .icon-button:hover {
+  border-color: var(--mh-gold);
+  background: color-mix(in srgb, var(--mh-gold), transparent 70%);
+}
+
+.lightbox :focus-visible { outline-color: var(--mh-gold); }
+
+.lightbox__controls { justify-content: center; padding-block: 10px 18px; }
+
+/* стрілки гортання — по боках екрана */
+.lightbox__controls .icon-button {
+  position: fixed;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.lightbox__controls .icon-button:first-child { left: clamp(10px, 2vw, 28px); }
+.lightbox__controls .icon-button:last-child { right: clamp(10px, 2vw, 28px); }
 
 .lightbox__controls output {
-  color: var(--mh-walnut);
-  font-size: .875rem;
+  color: var(--mh-sand);
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+@media (max-width: 700px) {
+  .lightbox__image { margin-inline: 8px; }
+  .lightbox__controls .icon-button { top: auto; bottom: 14px; translate: none; width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open] { animation: none; }
 }
 
 .about-hero {
@@ -717,12 +802,11 @@
 .inquiry-panel select,
 .inquiry-panel textarea {
   border-radius: 6px;
-  background: var(--mh-ivory);
+  background-color: var(--mh-ivory);
 }
 
-.inquiry-panel :is(input, select, textarea):focus {
-  outline: 2px solid var(--mh-wood);
-  outline-offset: 1px;
+.inquiry-panel select {
+  width: 100%;
 }
 
 .inquiry-trap {
@@ -759,4 +843,12 @@
 .inquiry-success p {
   margin: 0;
   color: var(--mh-walnut);
+}
+
+/* Опис роботи з кількох абзаців: перший — вступ, решта — звичайний текст */
+.detail-body .detail-text {
+  max-width: 68ch;
+  margin: calc(clamp(13px, 1.6vw, 22px) * -0.5) 0 0;
+  color: var(--mh-chocolate);
+  line-height: 1.6;
 }

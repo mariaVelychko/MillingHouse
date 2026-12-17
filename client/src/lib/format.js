@@ -32,7 +32,11 @@ export function sizesCM(record) {
   return list.map(sizeCM).filter(size => size !== null);
 }
 
+// Один виріб із двома габаритами: «78 × 56 см» (напр. панно); інакше — висота або діапазон висот
 export function sizeText(record) {
+  if (!record.variants?.length && Number.isFinite(record.heightCm) && Number.isFinite(record.widthCm) && record.widthCm > 0) {
+    return centimetres.format(record.heightCm) + ' × ' + centimetres.format(record.widthCm) + ' см';
+  }
   const sizes = sizesCM(record);
   if (!sizes.length) return '';
   const min = Math.min(...sizes), max = Math.max(...sizes);

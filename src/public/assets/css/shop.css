@@ -151,8 +151,16 @@ button.text-link:hover { color: var(--mh-burgundy); }
 .mini-cart__total { display: flex; justify-content: space-between; margin: 12px 0; padding-top: 10px; border-top: 1px solid var(--line); }
 .mini-cart__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .mini-cart__actions .button { min-height: 40px; padding-inline: 10px; }
-.mini-cart__empty { display: grid; gap: 6px; justify-items: start; }
+.mini-cart__empty { display: grid; gap: 6px; justify-items: center; padding: 12px 8px 4px; text-align: center; }
 .mini-cart__empty p { margin: 0; }
+.mini-cart__empty-icon {
+  display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 6px;
+  border-radius: 50%; background: var(--wash); color: var(--mh-walnut);
+}
+.mini-cart__empty-icon .line-icon { width: 28px; height: 28px; }
+.mini-cart__empty-title { font-family: var(--font-title); font-size: 1.15rem; font-weight: 700; color: var(--mh-chocolate); }
+.mini-cart__empty-text { max-width: 26ch; font-size: .875rem; color: var(--mh-walnut); }
+.mini-cart__empty .button { width: 100%; min-height: 42px; margin-top: 10px; }
 @media (max-width: 900px) { .mini-cart { display: none; } }
 
 .card__link, .work-card__link, .mosaic-card, .showcase-tile { transition: border-color var(--ease), transform 220ms ease, box-shadow 220ms ease; }
