@@ -14,16 +14,14 @@ const date = value => new Date(value).toLocaleDateString('uk-UA');
 function sellerFromEnv(env = process.env) {
   return {
     name: env.SELLER_NAME || 'MillingHouse',
-    details: env.SELLER_DETAILS || '',   
-    address: env.SELLER_ADDRESS || '',
-    iban: env.SELLER_IBAN || '',
     email: env.SELLER_EMAIL || 'mlhouse.shop@gmail.com',
+    phone: env.SELLER_PHONE || '',
   };
 }
 
 function buildInvoice(order, seller = sellerFromEnv()) {
   return new Promise((resolve, reject) => {
-    const doc = new PDFDocument({ size: 'A4', margin: 50, info: { Title: `Рахунок ${order.number}`, Author: seller.name } });
+    const doc = new PDFDocument({ size: 'A4', margin: 50, info: { Title: `Замовлення ${order.number}`, Author: seller.name } });
     const chunks = [];
     doc.on('data', chunk => chunks.push(chunk));
     doc.on('end', () => resolve(Buffer.concat(chunks)));
@@ -35,17 +33,17 @@ function buildInvoice(order, seller = sellerFromEnv()) {
     const brown = '#4a2f23';
 
     doc.font('bold').fontSize(20).fillColor(brown).text(seller.name.toUpperCase(), left, 50);
-    doc.font('regular').fontSize(9).fillColor('#666').text('Вироби з натурального дерева', left, 74);
+    doc.font('regular').fontSize(9).fillColor('#666').text('Вироби з дерева та 3D-друку', left, 74);
 
-    doc.font('bold').fontSize(16).fillColor('#000').text(`Рахунок на замовлення № ${order.number}`, left, 110);
+    doc.font('bold').fontSize(16).fillColor('#000').text(`Підтвердження замовлення № ${order.number}`, left, 110);
     doc.font('regular').fontSize(10).fillColor('#444').text(`від ${date(order.createdAt)}`, left, 132);
 
     const top = 165;
     const col = width / 2 - 10;
-    const seller_lines = [seller.name, seller.details, seller.address, seller.iban && `IBAN: ${seller.iban}`, seller.email].filter(Boolean);
+    const seller_lines = [seller.name, seller.phone && `тел. ${seller.phone}`, seller.email].filter(Boolean);
     const delivery = order.deliveryMethod === 'nova_poshta' && order.city
       ? `${DELIVERY.nova_poshta}: ${order.city}, ${order.warehouse}` : DELIVERY[order.deliveryMethod] ?? '';
-    doc.font('bold').fontSize(9).fillColor('#888').text('ПРОДАВЕЦЬ', left, top).text('ПОКУПЕЦЬ', left + col + 20, top);
+    doc.font('bold').fontSize(9).fillColor('#888').text('МАГАЗИН', left, top).text('ПОКУПЕЦЬ', left + col + 20, top);
     doc.font('regular').fontSize(10).fillColor('#000').text(seller_lines.join('\n'), left, top + 16, { width: col });
     doc.text([order.customerName, delivery].filter(Boolean).join('\n'), left + col + 20, top + 16, { width: col });
 
@@ -77,13 +75,16 @@ function buildInvoice(order, seller = sellerFromEnv()) {
 
     y += 8;
     doc.font('bold').fontSize(13).fillColor('#000').text(`Разом до сплати: ${money(order.totalUah)}`, left, y, { width, align: 'right' });
+    if (order.deliveryMethod === 'nova_poshta') {
+      doc.font('regular').fontSize(9).fillColor('#666').text('Доставка оплачується окремо за тарифами Нової пошти', left, doc.y + 2, { width, align: 'right' });
+    }
     y = doc.y + 16;
     const status = PAYMENT_STATUS[order.paymentStatus] ?? order.paymentStatus;
     doc.font('regular').fontSize(10).fillColor('#444')
       .text(`Спосіб оплати: ${PAYMENT[order.paymentMethod] ?? order.paymentMethod}${order.paymentMethod === 'card' ? ` (${status})` : ''}`, left, y, { width });
 
     doc.font('regular').fontSize(9).fillColor('#888')
-      .text('Дякуємо за замовлення! Документ сформовано автоматично й має інформаційний характер.', left, doc.page.height - 70, { width, align: 'center' });
+      .text('Дякуємо за замовлення! Документ підтверджує замовлення й не є рахунком на оплату.', left, doc.page.height - 70, { width, align: 'center' });
     doc.end();
   });
 }

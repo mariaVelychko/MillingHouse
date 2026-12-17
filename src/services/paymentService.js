@@ -1,6 +1,9 @@
 const { paymentStatusOf } = require('../lib/liqpay');
 
-function createPaymentService({ liqpay, orders }) {
+const SYNC_INTERVAL_MS = 30 * 1000;
+
+function createPaymentService({ liqpay, orders, now = () => Date.now() }) {
+  const lastSync = new Map(); // номер замовлення -> час останнього запиту
   async function apply(order, liqpayResult) {
     if (Number(liqpayResult.amount) !== order.totalUah) return order;
     const next = paymentStatusOf(liqpayResult.status);
@@ -31,6 +34,9 @@ function createPaymentService({ liqpay, orders }) {
 
     async sync(order) {
       if (!liqpay.enabled || !order || order.paymentMethod !== 'card' || order.paymentStatus !== 'pending') return order;
+      const last = lastSync.get(order.number);
+      if (last !== undefined && now() - last < SYNC_INTERVAL_MS) return order;
+      lastSync.set(order.number, now());
       try {
         const result = await liqpay.requestStatus(order.number);
         if (result?.result === 'ok' || result?.status) return await apply(order, result);

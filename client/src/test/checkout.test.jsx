@@ -161,11 +161,11 @@ describe('оформлення', () => {
     vi.unstubAllGlobals();
   });
 
-  it('сторінка замовлення має посилання на PDF-рахунок', async () => {
+  it('сторінка замовлення має посилання на PDF замовлення', async () => {
     const order = { number: 'MH-9', totalUah: 800, deliveryMethod: 'pickup', paymentMethod: 'cod', city: null, warehouse: null, items: [] };
     vi.stubGlobal('fetch', vi.fn(() => json(200, order)));
     renderApp('/order/MH-9');
-    const link = await screen.findByRole('link', { name: /Завантажити рахунок/ });
+    const link = await screen.findByRole('link', { name: /Завантажити замовлення/ });
     expect(link).toHaveAttribute('href', '/api/orders/MH-9/invoice');
     vi.unstubAllGlobals();
   });

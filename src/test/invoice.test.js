@@ -9,15 +9,16 @@ const order = {
   items: [{ title: 'Лампа Зірка', sku: 'L-1', unitPriceUah: 800, quantity: 2 }],
 };
 
-test('реквізити продавця беруться з env, порожні лишаються порожніми', () => {
-  const seller = sellerFromEnv({ SELLER_NAME: 'ФОП Іваненко', SELLER_IBAN: 'UA00' });
+test('контакти магазину беруться з env, реквізитів ФОП у PDF немає', () => {
+  const seller = sellerFromEnv({ SELLER_NAME: 'ФОП Іваненко', SELLER_PHONE: '+380501112233', SELLER_IBAN: 'UA00' });
   assert.equal(seller.name, 'ФОП Іваненко');
-  assert.equal(seller.iban, 'UA00');
-  assert.equal(seller.address, '');
+  assert.equal(seller.phone, '+380501112233');
+  assert.equal(seller.iban, undefined);
   assert.equal(sellerFromEnv({}).name, 'MillingHouse');
+  assert.equal(sellerFromEnv({}).phone, '');
 });
 
-test('рахунок: коректний PDF, довге замовлення переходить на другу сторінку', async () => {
+test('PDF замовлення: коректний PDF, довге замовлення переходить на другу сторінку', async () => {
   const one = await buildInvoice(order, sellerFromEnv({}));
   assert.equal(one.subarray(0, 5).toString(), '%PDF-');
   assert.equal((one.toString('latin1').match(/\/Type \/Page\b/g) ?? []).length, 1);
@@ -28,7 +29,7 @@ test('рахунок: коректний PDF, довге замовлення п
 
 test('телефон і пошта покупця не читаються взагалі', async () => {
   const guarded = { ...order };
-  for (const key of ['phone', 'email']) Object.defineProperty(guarded, key, { get() { throw new Error(key + ' не має потрапляти в рахунок'); }, enumerable: true });
+  for (const key of ['phone', 'email']) Object.defineProperty(guarded, key, { get() { throw new Error(key + ' не має потрапляти в PDF'); }, enumerable: true });
   const pdf = await buildInvoice(guarded, sellerFromEnv({}));
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
 });

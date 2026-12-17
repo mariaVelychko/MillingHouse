@@ -16,6 +16,7 @@ test('форма оплати: сума, order_id, адреси повернен
   assert.equal(form.action, 'https://www.liqpay.ua/api/3/checkout');
   const payload = decode(form.data);
   assert.deepEqual([payload.amount, payload.currency, payload.order_id, payload.public_key, payload.action], [2280, 'UAH', 'MH-261124-0007', 'sandbox_i1', 'pay']);
+  assert.equal(payload.paytypes, 'card', 'на комп’ютері одразу форма картки');
   assert.equal(payload.result_url, 'https://shop.example/order/MH-261124-0007');
   assert.equal(payload.server_url, 'https://shop.example/api/payments/liqpay/callback');
   assert.equal(form.signature, sign('secret', form.data));
@@ -87,6 +88,19 @@ test('сервіс: sync питає LiqPay для очікуваних плат�
 
   const broken = createPaymentService({ liqpay: { ...asking, requestStatus: async () => { throw new Error('offline'); } }, orders: fakeOrders([card]) });
   assert.equal((await broken.sync(card)).paymentStatus, 'pending');
+});
+
+test('сервіс: sync питає LiqPay про те саме замовлення не частіше ніж раз на 30 с', async () => {
+  let time = 0;
+  const calls = [];
+  const asking = { ...liqpay, enabled: true, requestStatus: async n => { calls.push(n); return { result: 'ok', status: 'wait_accept', amount: 500 }; } };
+  const service = createPaymentService({ liqpay: asking, orders: fakeOrders([card]), now: () => time });
+  await service.sync(card);
+  await service.sync(card);
+  assert.equal(calls.length, 1, 'повторне відкриття сторінки не смикає LiqPay');
+  time = 31 * 1000;
+  await service.sync(card);
+  assert.equal(calls.length, 2, 'через 30 с перевіряємо знову');
 });
 
 let server, base;

@@ -22,6 +22,7 @@ function createLiqPay({ publicKey, privateKey, baseUrl = 'http://localhost:3000'
     const data = encode({
       version: 3, public_key: publicKey, action: 'pay', amount: order.totalUah, currency: 'UAH',
       description: 'Замовлення ' + order.number + ' — MillingHouse', order_id: order.number, language: 'uk',
+      paytypes: 'card',
       result_url: `${origin}/order/${encodeURIComponent(order.number)}`,
       server_url: `${origin}/api/payments/liqpay/callback`,
     });
