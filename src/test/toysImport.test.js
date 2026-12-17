@@ -58,3 +58,12 @@ test('рядок без артикула, але з назвою, поперед
   assert.equal(products.length, 0);
   assert.ok(warnings.some(w => /без артикула/.test(w)));
 });
+
+test('вага з колонки «Вага, г» стає характеристикою товару', () => {
+  const csv = 'Артикул;Назва;Ціна;"Вага, г"\n1001;Брелок «Лінивець»;90;60\n1002;Динозаврик;80;\n1003;Білка;80;абв\n';
+  const { products, warnings } = buildToys(readTable(csv), { photos });
+  assert.deepEqual(products[0].specs, [['Вага', '60 г']]);
+  assert.deepEqual(products[1].specs, [], 'без ваги характеристики немає');
+  assert.deepEqual(products[2].specs, []);
+  assert.ok(warnings.some(w => w.includes('1003') && w.includes('вага')));
+});

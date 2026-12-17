@@ -10,7 +10,7 @@ function readTable(text) {
   return toRecords(parseCsv(text, detectDelimiter(text)));
 }
 
-const COLUMNS = { sku: 'артикул', title: 'назва', price: 'ціна', height: 'висота', description: 'опис', stock: 'в наявності' };
+const COLUMNS = { sku: 'артикул', title: 'назва', price: 'ціна', height: 'висота', weight: 'вага', description: 'опис', stock: 'в наявності' };
 function pick(record, key) {
   const name = Object.keys(record).find(k => k.trim().toLowerCase().startsWith(COLUMNS[key]));
   return name === undefined ? '' : String(record[name]).trim();
@@ -52,13 +52,19 @@ function buildToys(records, { photos = new Map() } = {}) {
     if (usedSlugs.has(slug)) slug += '-2';
     usedSlugs.add(slug);
 
+    const specs = [];
+    const weightRaw = pick(record, 'weight');
+    const weight = toNumber(weightRaw);
+    if (weight !== null && Number.isFinite(weight) && weight > 0 && weight <= 100000) specs.push(['Вага', `${Math.round(weight)} г`]);
+    else if (weightRaw) warnings.push(`${sku}: некоректна вага «${weightRaw}», не додано`);
+
     const imageFile = photos.get(sku) ?? null;
     if (!imageFile) warnings.push(`${sku}: немає фото (очікується ${sku}.jpg у папці з фото)`);
 
     products.push({
       sku, slug, title: title.slice(0, 200), description: pick(record, 'description').slice(0, 5000) || null,
       material: 'plastic', heightCm: height, widthCm: null, priceUah: price, oldPriceUah: null,
-      inStock: !/^(ні|no|0|false|немає)$/i.test(pick(record, 'stock')), colors: [], specs: [],
+      inStock: !/^(ні|no|0|false|немає)$/i.test(pick(record, 'stock')), colors: [], specs,
       categorySlug: 'igrashky', imageFile,
     });
   }
