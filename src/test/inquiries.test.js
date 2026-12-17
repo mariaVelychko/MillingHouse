@@ -109,7 +109,7 @@ test('після 5 запитів з однієї адреси -> 429', async ()
   app.close();
 });
 
-test('адмінка: без входу 401, зі входом список і зміна статусу', async () => {
+test('панель адміністратора: без входу 401, зі входом список і зміна статусу', async () => {
   assert.equal((await call('/api/admin/inquiries')).status, 401);
   assert.equal((await call('/api/admin/inquiries/1', { method: 'PATCH', body: { status: 'done' } })).status, 401);
   const cookie = await login();

@@ -28,10 +28,15 @@ test('перевірка товару: slug з назви, помилки пол
   assert.equal(ok.value.slug, 'lampa-zirka');
   assert.equal(ok.value.priceUah, 800);
   const bad = validateProductInput({ title: '', categorySlug: '', priceUah: '-5', heightCm: 'abc', imageUrls: ['javascript:alert(1)'] });
-  assert.deepEqual(Object.keys(bad.errors).sort(), ['categorySlug', 'heightCm', 'imageUrls', 'priceUah', 'slug', 'title']);
+  assert.deepEqual(Object.keys(bad.errors).sort(), ['categorySlug', 'heightCm', 'imageUrls', 'priceUah', 'title']);
+  // адреса з назви й артикула, завантажені фото дозволені
+  const withSku = validateProductInput({ title: 'Брелок «Їжак»', sku: '1009', categorySlug: 'igrashky', imageUrls: ['/uploads/products/toy-1009.jpg'] });
+  assert.deepEqual(withSku.errors, {});
+  assert.equal(withSku.value.slug, 'brelok-izhak-1009');
+  assert.ok(validateProductInput({ title: 'A1', categorySlug: 'x', imageUrls: ['/uploads/../server.js'] }).errors.imageUrls);
 });
 
-let server, base, dist, products, orders;
+let server, base, dist, uploads, products, orders;
 const service = {
   listOrders: async () => orders,
   setOrderStatus: async (number, status) => {
@@ -51,17 +56,23 @@ const service = {
     products.push(product); return { product };
   },
   updateProduct: async () => ({ notFound: true }),
+  setProductStock: async (id, inStock) => {
+    const product = products.find(p => p.id === id);
+    if (!product) return { notFound: true };
+    product.inStock = inStock; return { product };
+  },
   deleteProduct: async id => { const i = products.findIndex(p => p.id === id); if (i < 0) return { notFound: true }; products.splice(i, 1); return { ok: true }; },
 };
 
 before(() => {
   dist = fs.mkdtempSync(path.join(os.tmpdir(), 'mh-dist-'));
+  uploads = fs.mkdtempSync(path.join(os.tmpdir(), 'mh-up-'));
   products = []; orders = [{ number: 'MH-1', status: 'new', items: [] }];
   const auth = createAdminAuth({ login: 'admin', password: 'pass123', secret: 'test-secret' });
-  server = createApp({ buildSiteFixtures: async () => ({}) }, { admin: { auth, service }, clientDist: dist }).listen(0);
+  server = createApp({ buildSiteFixtures: async () => ({}) }, { admin: { auth, service, uploadDir: uploads }, clientDist: dist }).listen(0);
   base = 'http://localhost:' + server.address().port;
 });
-after(() => { server.close(); fs.rmSync(dist, { recursive: true, force: true }); });
+after(() => { server.close(); for (const dir of [dist, uploads]) fs.rmSync(dir, { recursive: true, force: true }); });
 
 const call = (url, { method = 'GET', body, cookie } = {}) => fetch(base + url, {
   method, headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : {}) }, body: body ? JSON.stringify(body) : undefined,
@@ -134,7 +145,7 @@ test('запит з чужого Origin на зміну відхиляється
 
 test('після 5 невдалих спроб вхід блокується', async () => {
   const auth = createAdminAuth({ login: 'a', password: 'b', secret: 's' });
-  const app = createApp({ buildSiteFixtures: async () => ({}) }, { admin: { auth, service }, clientDist: dist }).listen(0);
+  const app = createApp({ buildSiteFixtures: async () => ({}) }, { admin: { auth, service, uploadDir: uploads }, clientDist: dist }).listen(0);
   const url = 'http://localhost:' + app.address().port + '/api/admin/login';
   const attempt = p => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: 'a', password: p }) });
   for (let i = 0; i < 5; i++) assert.equal((await attempt('x')).status, 401);
@@ -144,7 +155,7 @@ test('після 5 невдалих спроб вхід блокується', a
 
 test('без налаштованих логіна й пароля вхід вимкнено', async () => {
   const auth = createAdminAuth({});
-  const app = createApp({ buildSiteFixtures: async () => ({}) }, { admin: { auth, service }, clientDist: dist }).listen(0);
+  const app = createApp({ buildSiteFixtures: async () => ({}) }, { admin: { auth, service, uploadDir: uploads }, clientDist: dist }).listen(0);
   const res = await fetch('http://localhost:' + app.address().port + '/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
   assert.equal(res.status, 503);
   app.close();
@@ -172,4 +183,30 @@ test('варіанти товару: валідні розміри дають ц
   ];
   for (const [variant, pattern] of bad) assert.match(validateProductInput({ ...base, variants: [variant] }).errors.variants, pattern);
   assert.match(validateProductInput({ ...base, variants: [{ sku: 'A', label: 'x', priceUah: 5 }, { sku: 'A', label: 'y', priceUah: 6 }] }).errors.variants, /повторюється/);
+});
+
+test('наявність товару перемикається окремим запитом', async () => {
+  const { cookie } = await login();
+  const created = await (await call('/api/admin/products', { method: 'POST', cookie, body: { title: 'Лампа Сонце', categorySlug: 'lampy', priceUah: 300 } })).json();
+  const off = await call(`/api/admin/products/${created.id}/stock`, { method: 'PATCH', cookie, body: { inStock: false } });
+  assert.equal(off.status, 200);
+  assert.equal((await off.json()).inStock, false);
+  assert.equal((await call(`/api/admin/products/${created.id}/stock`, { method: 'PATCH', cookie, body: { inStock: 'так' } })).status, 400);
+  assert.equal((await call('/api/admin/products/999/stock', { method: 'PATCH', cookie, body: { inStock: true } })).status, 404);
+});
+
+test('завантаження фото: лише справжні JPG/PNG/WebP і лише після входу', async () => {
+  const { cookie } = await login();
+  const jpg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]);
+  const send = (body, type, withCookie = true) => fetch(base + '/api/admin/uploads', {
+    method: 'POST', headers: { 'content-type': type, ...(withCookie ? { cookie } : {}) }, body,
+  });
+  assert.equal((await send(jpg, 'image/jpeg', false)).status, 401);
+  const ok = await send(jpg, 'image/jpeg');
+  assert.equal(ok.status, 201);
+  const { url } = await ok.json();
+  assert.match(url, /^\/uploads\/products\/p-[\w-]+\.jpg$/);
+  assert.ok(fs.existsSync(path.join(uploads, path.basename(url))));
+  assert.equal((await send(Buffer.from('<script>'), 'image/png')).status, 400);
+  assert.equal((await send(Buffer.from('text'), 'text/plain')).status, 400);
 });

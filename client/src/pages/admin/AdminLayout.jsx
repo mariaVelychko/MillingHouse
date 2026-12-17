@@ -17,8 +17,8 @@ function Login({ configured, onDone }) {
   return (
     <main className="admin-login">
       <form className="admin-card" onSubmit={submit}>
-        <h1>Вхід в адмінку</h1>
-        {!configured && <p className="field-error">Адмінку не налаштовано: додайте ADMIN_LOGIN і ADMIN_PASSWORD у .env</p>}
+        <h1>Вхід у панель адміністратора</h1>
+        {!configured && <p className="field-error">Панель адміністратора не налаштовано: додайте ADMIN_LOGIN і ADMIN_PASSWORD у .env</p>}
         <div className="form-field"><label htmlFor="a-login">Логін</label>
           <input id="a-login" autoComplete="username" value={values.login} onChange={e => setValues({ ...values, login: e.target.value })} /></div>
         <div className="form-field"><label htmlFor="a-pass">Пароль</label>
@@ -31,7 +31,7 @@ function Login({ configured, onDone }) {
 }
 
 export default function AdminLayout() {
-  usePageTitle('Адмінка');
+  usePageTitle('Панель адміністратора');
   const [state, setState] = useState({ status: 'loading', configured: true });
   const check = () => adminFetch('/me').then(
     ({ data }) => setState({ status: data?.admin ? 'in' : 'out', configured: data?.configured ?? false }),
@@ -46,14 +46,26 @@ export default function AdminLayout() {
   return (
     <div className="admin-shell">
       <header className="admin-bar">
-        <strong className="admin-brand">MILLINGHOUSE <span>Адмінка</span></strong>
-        <nav aria-label="Розділи адмінки">
-          <NavLink to="/admin/orders">Замовлення</NavLink>
-          <NavLink to="/admin/inquiries">Запити</NavLink>
-          <NavLink to="/admin/products">Товари</NavLink>
-          <a href="/">На сайт</a>
-        </nav>
-        <button type="button" className="text-link" onClick={async () => { await adminFetch('/logout', { method: 'POST' }); check(); }}>Вийти</button>
+        <div className="admin-bar__inner">
+          <a className="admin-brand" href="/admin/orders">
+            <img src="/assets/img/brand/millinghouse.png" width="2077" height="356" alt="MILLINGHOUSE" />
+            <span>Панель адміністратора</span>
+          </a>
+          <nav aria-label="Розділи панелі адміністратора">
+            <NavLink to="/admin/orders">Замовлення</NavLink>
+            <NavLink to="/admin/inquiries">Запити</NavLink>
+            <NavLink to="/admin/products">Товари</NavLink>
+          </nav>
+          <div className="admin-bar__actions">
+            <a className="admin-bar__site" href="/" target="_blank" rel="noreferrer">
+              На сайт <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" className="admin-logout" onClick={async () => { await adminFetch('/logout', { method: 'POST' }); check(); }}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 16l4-4-4-4M20 12H10" /></svg>
+              Вийти
+            </button>
+          </div>
+        </div>
       </header>
       <main className="admin-main"><Outlet /></main>
     </div>

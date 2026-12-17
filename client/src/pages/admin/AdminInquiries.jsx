@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { adminFetch, inquiryStatusLabels } from '../../lib/adminApi.js';
 import { inquirySubjects } from '../../lib/inquiry.js';
+import { gmailCompose, newTab } from '../../lib/mail.js';
 
 export default function AdminInquiries() {
   const [items, setItems] = useState(null);
@@ -19,18 +20,28 @@ export default function AdminInquiries() {
 
   if (error) return <p className="field-error" role="alert">{error}</p>;
   if (!items) return <p className="meta" role="status">Завантаження…</p>;
-  const fresh = items.filter(i => i.status === 'new').length;
+  const counts = { all: items.length, new: items.filter(i => i.status === 'new').length, done: items.filter(i => i.status === 'done').length };
   const shown = items.filter(i => filter === 'all' || i.status === filter);
+  const empty = { all: 'Запитів ще немає.', new: 'Нових запитів немає — усе оброблено ✓', done: 'Оброблених запитів ще немає.' };
   return (
     <>
-      <h1>Запити <small className="meta">({items.length}, нових: {fresh})</small></h1>
-      <div className="home-tabs" role="group" aria-label="Фільтр запитів">
-        {[['all', 'Усі'], ['new', 'Нові'], ['done', 'Оброблені']].map(([value, label]) => (
-          <button key={value} type="button" className={'home-tab' + (filter === value ? ' is-active' : '')} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>
-        ))}
+      <h1>Запити</h1>
+      <p className="meta admin-lead">Питання з форми «Контакти»: про товар, індивідуальні замовлення та інше.</p>
+      <div className="admin-toolbar">
+        <div className="home-tabs" role="group" aria-label="Фільтр запитів">
+          {[['all', 'Усі'], ['new', 'Нові'], ['done', 'Оброблені']].map(([value, label]) => (
+            <button key={value} type="button" className={'home-tab' + (filter === value ? ' is-active' : '')} aria-pressed={filter === value}
+              onClick={() => setFilter(value)}>{label} <span className="admin-count">{counts[value]}</span></button>
+          ))}
+        </div>
       </div>
-      {!shown.length && <p className="meta">Запитів немає.</p>}
-      <div className="admin-table-wrap">
+      {!shown.length && (
+        <div className="admin-empty">
+          <p>{empty[filter]}</p>
+          {filter !== 'all' && items.length > 0 && <button type="button" className="text-link" onClick={() => setFilter('all')}>Показати всі запити</button>}
+        </div>
+      )}
+      {shown.length > 0 && <div className="admin-table-wrap">
         <table className="admin-table">
           <thead><tr><th>Дата</th><th>Від кого</th><th>Тема й повідомлення</th><th>Статус</th></tr></thead>
           <tbody>
@@ -39,7 +50,7 @@ export default function AdminInquiries() {
                 <td>{new Date(item.createdAt).toLocaleString('uk-UA')}</td>
                 <td>
                   {item.name}<br />
-                  <a href={'mailto:' + item.email}>{item.email}</a>
+                  <a href={gmailCompose({ to: item.email, subject: 'Re: ' + (inquirySubjects[item.type] ?? 'ваш запит') + ' — MillingHouse' })} {...newTab}>{item.email}</a>
                   {item.phone && <><br /><small className="meta">{item.phone}</small></>}
                 </td>
                 <td className="inquiry-cell">
@@ -56,7 +67,7 @@ export default function AdminInquiries() {
             ))}
           </tbody>
         </table>
-      </div>
+      </div>}
     </>
   );
 }

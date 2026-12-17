@@ -20,8 +20,10 @@ function validateProductInput(body = {}) {
   const title = text(body.title, 200);
   if (title.length < 2) errors.title = 'Вкажіть назву.';
 
-  const slug = text(body.slug, 100).toLowerCase() || slugify(title);
-  if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.slug = 'Адреса: латиниця, цифри та дефіси.';
+  // Адреса сторінки (slug) створюється автоматично з назви й артикула; при редагуванні лишається стара
+  const sku = text(body.sku, 60);
+  const slug = text(body.slug, 100).toLowerCase() || [slugify(title), slugify(sku)].filter(Boolean).join('-').slice(0, 90);
+  if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.title ??= 'Назва має містити літери або цифри.';
 
   const categorySlug = text(body.categorySlug, 60);
   if (!categorySlug) errors.categorySlug = 'Оберіть категорію.';
@@ -40,7 +42,9 @@ function validateProductInput(body = {}) {
 
   const rawUrls = Array.isArray(body.imageUrls) ? body.imageUrls : [];
   const imageUrls = rawUrls.map(url => text(url, 1000)).filter(Boolean);
-  if (imageUrls.length > 10 || imageUrls.some(url => !/^https?:\/\/\S+$/i.test(url))) errors.imageUrls = 'До 10 посилань, що починаються з http:// або https://.';
+  // фото: завантажені на сайт (/uploads/...) або посилання http(s)
+  if (imageUrls.length > 10) errors.imageUrls = 'Не більше 10 фото.';
+  else if (imageUrls.some(url => !/^(https?:\/\/\S+|\/uploads\/[\w./-]+)$/i.test(url) || url.includes('..'))) errors.imageUrls = 'Невірне посилання на фото.';
 
   const variants = [];
   const rawVariants = Array.isArray(body.variants) ? body.variants : [];
@@ -65,7 +69,7 @@ function validateProductInput(body = {}) {
   return {
     errors,
     value: {
-      title, slug, sku: text(body.sku, 60) || null, categorySlug,
+      title, slug, sku: sku || null, categorySlug,
       description: text(body.description, 5000) || null, material: text(body.material, 40) || null,
       priceUah: variants.length ? Math.min(...variants.map(v => v.priceUah)) : priceUah,
       oldPriceUah: variants.length ? null : oldPriceUah, ...dims, inStock: body.inStock !== false, colors, imageUrls, variants,

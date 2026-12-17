@@ -1,4 +1,16 @@
 const express = require('express');
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
+const DEFAULT_UPLOAD_DIR = path.join(__dirname, '..', 'public', 'uploads', 'products');
+const IMAGE_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+// перші байти файлу, щоб під виглядом фото не завантажили щось інше
+const looksLikeImage = (buf, type) => ({
+  'image/jpeg': () => buf[0] === 0xff && buf[1] === 0xd8,
+  'image/png': () => buf.subarray(0, 4).toString('hex') === '89504e47',
+  'image/webp': () => buf.subarray(0, 4).toString() === 'RIFF' && buf.subarray(8, 12).toString() === 'WEBP',
+}[type]?.() ?? false);
 
 const imageList = row => [...(row.images ?? [])].sort((a, b) => a.position - b.position).map(image => image.url);
 const productView = row => ({
@@ -8,7 +20,7 @@ const productView = row => ({
   variants: (row.variants ?? []).map(({ sku, label, priceUah, oldPriceUah, heightCm, widthCm, inStock }) => ({ sku, label, priceUah, oldPriceUah, heightCm, widthCm, inStock })),
 });
 
-module.exports = function adminRoutes(auth, service) {
+module.exports = function adminRoutes(auth, service, { uploadDir = DEFAULT_UPLOAD_DIR } = {}) {
   const router = express.Router();
   const wrap = handler => (req, res, next) => Promise.resolve(handler(req, res)).catch(next);
   const idOf = req => (/^\d+$/.test(req.params.id) ? Number(req.params.id) : null);
@@ -57,6 +69,26 @@ module.exports = function adminRoutes(auth, service) {
     if (result.errors) return res.status(400).json({ errors: result.errors });
     res.json(productView(result.product));
   }));
+  router.patch('/products/:id/stock', wrap(async (req, res) => {
+    const id = idOf(req);
+    if (typeof req.body?.inStock !== 'boolean') return res.status(400).json({ error: 'Вкажіть inStock: true або false' });
+    const result = id === null ? { notFound: true } : await service.setProductStock(id, req.body.inStock);
+    if (result.notFound) return res.status(404).json({ error: 'Товар не знайдено' });
+    res.json(productView(result.product));
+  }));
+
+  // Завантаження фото товару з комп’ютера: тіло запиту — сам файл (до 8 МБ)
+  router.post('/uploads', express.raw({ type: Object.keys(IMAGE_TYPES), limit: '8mb' }), wrap(async (req, res) => {
+    const type = String(req.headers['content-type'] ?? '').split(';')[0].trim();
+    const ext = IMAGE_TYPES[type];
+    if (!ext || !Buffer.isBuffer(req.body) || !req.body.length) return res.status(400).json({ error: 'Підтримуються фото JPG, PNG або WebP.' });
+    if (!looksLikeImage(req.body, type)) return res.status(400).json({ error: 'Файл не схожий на фото.' });
+    await fs.promises.mkdir(uploadDir, { recursive: true });
+    const name = `p-${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}.${ext}`;
+    await fs.promises.writeFile(path.join(uploadDir, name), req.body);
+    res.status(201).json({ url: '/uploads/products/' + name });
+  }));
+
   router.delete('/products/:id', wrap(async (req, res) => {
     const id = idOf(req);
     const result = id === null ? { notFound: true } : await service.deleteProduct(id);

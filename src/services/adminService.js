@@ -7,7 +7,8 @@ function mapPrismaError(error) {
   if (error.code === 'P2002') {
     const target = String(error.meta?.target ?? '');
     if (error.meta?.modelName === 'ProductVariant') return { errors: { variants: 'Такий артикул розміру вже є в іншому товарі.' } };
-    return { errors: { [target.includes('sku') ? 'sku' : 'slug']: 'Таке значення вже існує.' } };
+    if (target.includes('sku')) return { errors: { sku: 'Товар з таким артикулом уже є.' } };
+    return { errors: { title: 'Товар з такою назвою вже є. Змініть назву або вкажіть артикул.' } };
   }
   if (error.code === 'P2003') return { errors: { categorySlug: 'Такої категорії немає.' } };
   throw error;
@@ -34,8 +35,20 @@ module.exports = {
   async createProduct(body) {
     const { errors, value } = validateProductInput(body);
     if (Object.keys(errors).length) return { errors };
-    try { return { product: await prisma.product.create({ data: toData(value), include: productInclude }) }; }
-    catch (error) { return mapPrismaError(error); }
+    // якщо автоматична адреса вже зайнята, додаємо до неї -2, -3...
+    for (let attempt = 1; ; attempt++) {
+      const slug = attempt === 1 ? value.slug : `${value.slug}-${attempt}`;
+      try { return { product: await prisma.product.create({ data: toData({ ...value, slug }), include: productInclude }) }; }
+      catch (error) {
+        const slugTaken = error.code === 'P2002' && String(error.meta?.target ?? '').includes('slug');
+        if (!slugTaken || body.slug || attempt >= 20) return mapPrismaError(error);
+      }
+    }
+  },
+
+  async setProductStock(id, inStock) {
+    try { return { product: await prisma.product.update({ where: { id }, data: { inStock: inStock === true }, include: productInclude }) }; }
+    catch (error) { if (error.code === 'P2025') return { notFound: true }; throw error; }
   },
 
   async updateProduct(id, body) {

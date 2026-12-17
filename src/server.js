@@ -24,7 +24,7 @@ function createApp(catalog, { orders, payments, inquiries, delivery, admin, clie
       } catch (e) { next(e); }
     });
   }
-  if (admin) app.use('/api/admin', require('./routes/admin')(admin.auth, admin.service));
+  if (admin) app.use('/api/admin', require('./routes/admin')(admin.auth, admin.service, { uploadDir: admin.uploadDir }));
   app.use('/api', (req, res) => res.status(404).json({ error: 'Не знайдено' }));
 
   app.use(express.static(path.join(__dirname, 'public')));
@@ -39,6 +39,7 @@ function createApp(catalog, { orders, payments, inquiries, delivery, admin, clie
 
   app.use((req, res) => res.status(404).type('text').send('Не знайдено'));
   app.use((err, req, res, next) => {
+    if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Файл завеликий: до 8 МБ.' });
     console.error(err);
     res.status(500).json({ error: 'Помилка сервера' });
   });

@@ -52,7 +52,7 @@ function createAdminAuth({ login, password, secret = crypto.randomBytes(32).toSt
     },
 
     login(req, res) {
-      if (!enabled) return res.status(503).json({ error: 'Адмінку не налаштовано (ADMIN_LOGIN і ADMIN_PASSWORD у .env)' });
+      if (!enabled) return res.status(503).json({ error: 'Панель адміністратора не налаштовано (ADMIN_LOGIN і ADMIN_PASSWORD у .env)' });
       const ip = req.ip;
       const state = fails.get(ip);
       if (state && state.count >= MAX_FAILS && state.until > now()) {
