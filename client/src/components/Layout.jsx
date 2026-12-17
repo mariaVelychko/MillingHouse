@@ -3,18 +3,20 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Icon, LineIcon } from './Icon.jsx';
 import Sprite from './Sprite.jsx';
 import HeaderCart from './HeaderCart.jsx';
+import { useSiteData } from '../context/SiteData.jsx';
+import { gmailCompose, newTab, SHOP_EMAIL } from '../lib/mail.js';
 
 const nav = [
   ['/', 'Головна', 'home'],
   ['/catalog', 'Каталог', 'catalog'],
-  ['/portfolio', 'Портфоліо', 'portfolio'],
+  ['/gallery', 'Галерея', 'gallery'],
   ['/about', 'Про нас', 'about'],
   ['/contacts', 'Контакти', 'contacts'],
 ];
 
 function currentSection(pathname) {
   const first = pathname.split('/')[1] ?? '';
-  return ({ '': 'home', catalog: 'catalog', product: 'catalog', portfolio: 'portfolio', about: 'about', contacts: 'contacts', search: 'search', cart: 'cart', checkout: 'cart', order: 'cart' })[first];
+  return ({ '': 'home', catalog: 'catalog', product: 'catalog', portfolio: 'gallery', gallery: 'gallery', about: 'about', contacts: 'contacts', search: 'search', cart: 'cart', checkout: 'cart', order: 'cart' })[first];
 }
 
 function NavLinks({ section, pathname }) {
@@ -42,7 +44,7 @@ function Header() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link className="brand" to="/"><img src="/assets/img/brand/millinghouse.png" width="2170" height="725" alt="MILLINGHOUSE — вироби з дерева" /></Link>
+        <Link className="brand" to="/"><img src="/assets/img/brand/millinghouse.png" width="2077" height="356" alt="MILLINGHOUSE" /></Link>
         <nav className="site-nav" aria-label="Головна навігація"><NavLinks section={section} pathname={pathname} /></nav>
         <div className="header-actions">
           <Link className="button header-search" to="/search" aria-current={section === 'search' ? 'page' : undefined}>
@@ -71,23 +73,39 @@ function Header() {
 }
 
 function Footer() {
-  const { pathname } = useLocation();
-  const section = currentSection(pathname);
+  const { status, data } = useSiteData();
+  const categories = status === 'ready' ? data.taxonomy.categories : [];
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="site-footer__main">
           <div className="site-footer__brand">
-            <Link className="brand" to="/"><img src="/assets/img/brand/millinghouse.png" width="2170" height="725" alt="MILLINGHOUSE — вироби з дерева" /></Link>
-            <p>Вироби з натурального дерева: лампи, панно, іграшки та церковні вироби.</p>
+            <Link className="brand" to="/"><img src="/assets/img/brand/millinghouse-light.png" width="2077" height="356" alt="MILLINGHOUSE" /></Link>
+            <p>Різьблення по дереву на ЧПК і 3D-друк: панно, церковні вироби, лампи та іграшки.</p>
           </div>
-          <nav aria-label="Навігація в підвалі">
-            <p className="site-footer__title">Розділи</p>
-            <div className="footer-links"><NavLinks section={section} pathname={pathname} /></div>
+          <nav className="site-footer__col" aria-label="Категорії каталогу">
+            <p className="site-footer__title">Каталог</p>
+            <ul className="footer-links">
+              {categories.map(category => (
+                <li key={category.id}><Link to={'/catalog?category=' + encodeURIComponent(category.id)}>{category.title}</Link></li>
+              ))}
+              <li><Link to="/catalog">Усі вироби</Link></li>
+            </ul>
           </nav>
-          <div className="site-footer__contact">
+          <nav className="site-footer__col" aria-label="Інформація для покупців">
+            <p className="site-footer__title">Покупцям</p>
+            <ul className="footer-links">
+              <li><Link to="/gallery">Галерея</Link></li>
+              <li><Link to="/about">Про нас</Link></li>
+              <li><Link to="/about#service">Доставка й оплата</Link></li>
+              <li><Link to="/contacts?type=custom#inquiry">Замовлення за задумом</Link></li>
+            </ul>
+          </nav>
+          <div className="site-footer__col site-footer__contact">
             <p className="site-footer__title">Зв’язок</p>
-            <a href="mailto:mlhouse.shop@gmail.com"><LineIcon name="mail" />mlhouse.shop@gmail.com</a>
+            <a href="tel:+380509108262"><LineIcon name="phone" />+380 50 910 82 62</a>
+            <a href={gmailCompose()} {...newTab}><LineIcon name="mail" />{SHOP_EMAIL}</a>
+            <Link className="site-footer__cta" to="/contacts">Написати нам <Icon name="arrow" /></Link>
           </div>
         </div>
         <div className="site-footer__bottom">
@@ -101,7 +119,21 @@ function Footer() {
 
 export default function Layout() {
   const { pathname } = useLocation();
-  useEffect(() => { if (!window.location.hash) window.scrollTo?.(0, 0); }, [pathname]);
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) { window.scrollTo?.(0, 0); return undefined; }
+    // Сторінка може ще вантажити дані, тому чекаємо, поки з’явиться потрібний блок (до 3 с).
+    const id = decodeURIComponent(hash.slice(1));
+    let tries = 0;
+    let frame = 0;
+    const find = () => {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView?.({ block: 'start' });
+      else if (tries++ < 180) frame = requestAnimationFrame(find);
+    };
+    frame = requestAnimationFrame(find);
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
   return (
     <>
       <Sprite />
