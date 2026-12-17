@@ -3,7 +3,12 @@ export function findInOrder(records, slugs = []) {
   return slugs.map(slug => bySlug.get(slug)).filter(Boolean);
 }
 
-export const categoryInfo = (taxonomy, id) => taxonomy.categories.find(category => category.id === id);
+// Категорії товарів і окремі категорії робіт галереї (іконостаси, церковні меблі)
+export const categoryInfo = (taxonomy, id) =>
+  [...taxonomy.categories, ...(taxonomy.workCategories ?? [])].find(category => category.id === id);
+
+// Опис може складатися з кількох абзаців, розділених переносом рядка
+export const paragraphs = text => String(text ?? '').split('\n').map(line => line.trim()).filter(Boolean);
 
 export function resolveImage(images, id) {
   const image = images[id];

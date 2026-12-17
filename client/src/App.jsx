@@ -1,12 +1,12 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Catalog from './pages/Catalog.jsx';
 import Search from './pages/Search.jsx';
 import Product from './pages/Product.jsx';
-import Portfolio from './pages/Portfolio.jsx';
 import Work from './pages/Work.jsx';
 import About from './pages/About.jsx';
+import Gallery from './pages/Gallery.jsx';
 import Contacts from './pages/Contacts.jsx';
 import Cart from './pages/Cart.jsx';
 import Checkout from './pages/Checkout.jsx';
@@ -17,6 +17,11 @@ import AdminOrders from './pages/admin/AdminOrders.jsx';
 import AdminInquiries from './pages/admin/AdminInquiries.jsx';
 import AdminProducts from './pages/admin/AdminProducts.jsx';
 import AdminProductForm from './pages/admin/AdminProductForm.jsx';
+
+function OldWorkLink() {
+  const { slug } = useParams();
+  return <Navigate to={'/gallery/' + encodeURIComponent(slug)} replace />;
+}
 
 export default function App() {
   return (
@@ -34,8 +39,11 @@ export default function App() {
         <Route path="catalog" element={<Catalog />} />
         <Route path="search" element={<Search />} />
         <Route path="product/:slug" element={<Product />} />
-        <Route path="portfolio" element={<Portfolio />} />
-        <Route path="portfolio/:slug" element={<Work />} />
+        <Route path="gallery" element={<Gallery />} />
+        <Route path="gallery/:slug" element={<Work />} />
+        {/* старі адреси портфоліо тепер ведуть у галерею */}
+        <Route path="portfolio" element={<Navigate to="/gallery" replace />} />
+        <Route path="portfolio/:slug" element={<OldWorkLink />} />
         <Route path="about" element={<About />} />
         <Route path="contacts" element={<Contacts />} />
         <Route path="cart" element={<Cart />} />

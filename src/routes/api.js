@@ -4,6 +4,12 @@ module.exports = function apiRoutes(catalog) {
   const router = express.Router();
   const wrap = handler => (req, res, next) => Promise.resolve(handler(req, res)).catch(next);
 
+  // Галерея: фото готових виробів (дані в src/data/gallery.json)
+  router.get('/gallery', (req, res) => {
+    res.set('Cache-Control', 'public, max-age=300');
+    res.json(require('../data/gallery.json'));
+  });
+
   router.get('/categories', wrap(async (req, res) => res.json(await catalog.listCategories())));
 
   router.get('/products', wrap(async (req, res) => {

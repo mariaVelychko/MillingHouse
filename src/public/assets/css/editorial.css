@@ -275,8 +275,10 @@
   text-decoration: none;
 }
 
-.mosaic-card--lead {
-  grid-row: span 2;
+.work-mosaic__side {
+  display: grid;
+  align-content: start;
+  gap: clamp(16px, 2.2vw, 28px);
 }
 
 .mosaic-card__media {
@@ -284,6 +286,10 @@
   border-radius: var(--radius);
   aspect-ratio: 1;
 }
+
+/* Фото заповнює рамку без смуг фону; головна картка — горизонтальна */
+.mosaic-card__media .media img { object-fit: cover; }
+.mosaic-card--lead .mosaic-card__media { aspect-ratio: 4 / 3; }
 
 .mosaic-card:not(.mosaic-card--lead) {
   grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
@@ -725,9 +731,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .mosaic-card--lead {
+  .mosaic-card--lead,
+  .work-mosaic__side {
     grid-column: 1 / -1;
-    grid-row: auto;
+  }
+
+  .work-mosaic__side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .mosaic-card:not(.mosaic-card--lead) {
@@ -1269,5 +1279,42 @@
   .home-categories .category-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+}
+
+/* Комп’ютер: дві праві картки займають рівно висоту великого фото.
+   Велика картка ділиться на два рядки (фото і текст) через subgrid,
+   права колонка стоїть у першому рядку й розтягується на його висоту. */
+@media (min-width: 701px) {
+  @supports (grid-template-rows: subgrid) {
+    .work-mosaic {
+      grid-template-rows: auto auto;
+      align-items: stretch;
+      row-gap: 0;
+    }
+
+    .work-mosaic .mosaic-card--lead {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      grid-template-rows: subgrid;
+    }
+
+    .work-mosaic__side {
+      grid-column: 2;
+      grid-row: 1;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      align-content: stretch;
+    }
+
+    .work-mosaic__side .mosaic-card {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      min-height: 0;
+    }
+
+    .work-mosaic__side .mosaic-card__media {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 0;
+    }
   }
 }

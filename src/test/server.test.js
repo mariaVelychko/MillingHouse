@@ -72,3 +72,18 @@ test('помилка каталогу -> 500 JSON', async () => {
   console.error = origError; bad.close();
   assert.equal(res.status, 500);
 });
+
+test('/api/gallery: категорії й фото з файлами на диску', async () => {
+  const res = await fetch(base + '/api/gallery');
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  const ids = new Set(data.categories.map(c => c.id));
+  assert.ok(data.photos.length > 0);
+  for (const photo of data.photos) {
+    assert.ok(ids.has(photo.category), 'невідома категорія: ' + photo.category);
+    assert.ok(photo.width > 0 && photo.height > 0);
+    for (const url of [photo.src, photo.small]) {
+      assert.ok(fs.existsSync(path.join(__dirname, '..', 'public', url)), 'немає файлу ' + url);
+    }
+  }
+});

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { categoryInfo, recordImages, resolveImage } from '../lib/data.js';
+import { categoryInfo, paragraphs, recordImages, resolveImage } from '../lib/data.js';
 import { sizeText } from '../lib/format.js';
 import { Icon } from './Icon.jsx';
 import Media from './Media.jsx';
@@ -7,7 +7,7 @@ import { Price } from './Ui.jsx';
 import AddToCart from './AddToCart.jsx';
 
 export const productPath = slug => '/product/' + encodeURIComponent(slug);
-export const workPath = slug => '/portfolio/' + encodeURIComponent(slug);
+export const workPath = slug => '/gallery/' + encodeURIComponent(slug);
 
 export function ProductCard({ record, taxonomy, images }) {
   const category = categoryInfo(taxonomy, record.category);
@@ -97,7 +97,8 @@ export function CategoryCard({ category, images }) {
 export function MosaicCard({ record, taxonomy, images, lead = false }) {
   const category = categoryInfo(taxonomy, record.category);
   const [full, detail] = recordImages(record, images);
-  const image = detail ?? full;
+  // Друге фото беремо лише тоді, коли це збільшений фрагмент першого, а не інший ракурс
+  const image = detail?.detail ? detail : full;
   return (
     <Link className={'mosaic-card' + (lead ? ' mosaic-card--lead' : '') + (image ? '' : ' mosaic-card--text')} to={workPath(record.slug)}>
       {image && <div className="mosaic-card__media">
@@ -105,7 +106,7 @@ export function MosaicCard({ record, taxonomy, images, lead = false }) {
       <div className="mosaic-card__body">
         <p className="meta">{category?.title}</p>
         <h3>{record.title}</h3>
-        {lead && <p className="mosaic-card__description">{record.description}</p>}
+        {lead && <p className="mosaic-card__description">{paragraphs(record.description)[0]}</p>}
         <Icon name="arrow" />
       </div>
     </Link>

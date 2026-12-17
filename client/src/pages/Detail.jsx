@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { categoryInfo, findInOrder, recordImages } from '../lib/data.js';
+import { categoryInfo, findInOrder, paragraphs, recordImages } from '../lib/data.js';
 import { sizeCM, sizeText } from '../lib/format.js';
 import { useSiteData } from '../context/SiteData.jsx';
 import { usePageTitle } from '../lib/usePageTitle.js';
@@ -47,8 +47,8 @@ export default function Detail({ kind }) {
   const { status, data } = useSiteData();
   const [chosen, setChosen] = useState(null); 
   const isWork = kind === 'work';
-  const archiveTitle = isWork ? 'Портфоліо' : 'Каталог';
-  const archivePath = isWork ? '/portfolio' : '/catalog';
+  const archiveTitle = isWork ? 'Галерея' : 'Каталог';
+  const archivePath = isWork ? '/gallery' : '/catalog';
   const record = status === 'ready' ? (isWork ? data.works : data.products).find(item => item.slug === slug) : null;
   usePageTitle(status === 'ready' ? (record ? record.title : isWork ? 'Роботу не знайдено' : 'Виріб не знайдено') : '');
 
@@ -61,7 +61,7 @@ export default function Detail({ kind }) {
       <main id="main" className="container detail-page" tabIndex={-1}>
         <Breadcrumbs trail={[[archiveTitle, archivePath], [heading]]} />
         <EmptyState heading="h1" title={heading} message="Перевірте адресу або відкрийте добірку, щоб знайти потрібну сторінку.">
-          <Link className="button button--primary" to={archivePath}>{isWork ? 'До портфоліо' : 'До каталогу'} <Icon name="arrow" /></Link>
+          <Link className="button button--primary" to={archivePath}>{isWork ? 'До галереї' : 'До каталогу'} <Icon name="arrow" /></Link>
         </EmptyState>
       </main>
     );
@@ -87,7 +87,9 @@ export default function Detail({ kind }) {
       <div className={'detail-layout' + (photos.length ? '' : ' detail-layout--text')}>
         <Gallery images={photos} title={record.title} />
         <article className="detail-body">
-          {category && <Link className="text-link eyebrow detail-category" to={`${archivePath}?category=${encodeURIComponent(category.id)}`}>{category.title}</Link>}
+          {category && (isWork
+            ? <p className="eyebrow detail-category">{category.title}</p>
+            : <Link className="text-link eyebrow detail-category" to={`${archivePath}?category=${encodeURIComponent(category.id)}`}>{category.title}</Link>)}
           <h1>{record.title}</h1>
           {!isWork && variants.length > 0 && (
             <fieldset className="size-picker">
@@ -105,7 +107,7 @@ export default function Detail({ kind }) {
           )}
           {!isWork && <Price price={price} oldPrice={oldPrice} className="detail-price" />}
           {!isWork && price && !inStock && <p className="meta">Немає в наявності</p>}
-          <p className="lead">{record.description}</p>
+          {paragraphs(record.description).map((text, index) => <p key={index} className={index ? 'detail-text' : 'lead'}>{text}</p>)}
           <Specs record={record} taxonomy={taxonomy} variant={variant} />
           <div className="detail-actions">
             {canBuy && <AddToCart slug={record.slug} title={record.title + (variant ? ', ' + variant.label : '')} variant={variant?.sku ?? null} />}
@@ -113,7 +115,7 @@ export default function Detail({ kind }) {
               {isWork ? 'Обговорити подібний виріб' : 'Запитати про виріб'} <Icon name="arrow" />
             </Link>
             {isWork && linked.length > 0 && <Link className="text-link" to={productPath(linked[0].slug)}>Переглянути в каталозі <Icon name="arrow" /></Link>}
-            {!isWork && linked.map(work => <Link key={work.slug} className="text-link" to={workPath(work.slug)}>Робота в портфоліо <Icon name="arrow" /></Link>)}
+            {!isWork && linked.map(work => <Link key={work.slug} className="text-link" to={workPath(work.slug)}>Схожа виготовлена робота <Icon name="arrow" /></Link>)}
           </div>
         </article>
       </div>

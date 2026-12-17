@@ -1,0 +1,276 @@
+/* ===== Галерея ===== */
+
+.gallery-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 40px;
+  padding-block: 25px clamp(22px, 3vw, 36px);
+}
+
+.gallery-intro .lead {
+  max-width: 56ch;
+  margin-block-start: 12px;
+}
+
+/* Вибрані роботи: стрічка карток, гортається вбік */
+.featured-works { margin-block-end: clamp(30px, 4vw, 48px); }
+.featured-works__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-block-end: 14px; }
+.featured-works__head h2, .gallery-all-title { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.gallery-all-title { margin-block-end: 14px; }
+.featured-works__list {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 260px); gap: 14px;
+  margin: 0; padding: 2px 2px 12px; overflow-x: auto; list-style: none;
+  scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
+.featured-works__list li { scroll-snap-align: start; }
+.featured-work {
+  position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--paper);
+  color: var(--mh-chocolate); text-decoration: none;
+  transition: border-color var(--ease), box-shadow var(--ease), transform var(--ease);
+}
+.featured-work:hover { border-color: var(--mh-wood); box-shadow: 0 10px 24px color-mix(in srgb, var(--mh-chocolate), transparent 88%); transform: translateY(-2px); }
+.featured-work__media { display: block; aspect-ratio: 4 / 3; background: var(--mh-sand); }
+.featured-work__media .media { height: 100%; }
+.featured-work__media .media img { object-fit: cover; }
+.featured-work__body { display: grid; align-content: start; gap: 4px; padding: 12px 44px 14px 14px; }
+.featured-work__body .meta { font-size: .8125rem; }
+.featured-work__body strong { font-family: var(--font-title); font-size: 1.05rem; line-height: 1.25; }
+.featured-work > .icon { position: absolute; right: 14px; bottom: 16px; color: var(--mh-walnut); transition: transform var(--ease); }
+.featured-work:hover > .icon { transform: translateX(3px); }
+
+/* Категорії: «таблетки» з кількістю фото */
+.gallery-filter {
+  display: flex;
+  gap: 8px;
+  margin-block-end: clamp(20px, 2.4vw, 30px);
+  padding-block: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gallery-filter::-webkit-scrollbar { display: none; }
+
+.gallery-filter button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--mh-chocolate);
+  font-size: .9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.gallery-filter button span {
+  min-width: 26px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--mh-walnut);
+  font-size: .75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.gallery-filter button:hover {
+  border-color: var(--mh-wood);
+  background: var(--wash);
+}
+
+.gallery-filter button[aria-pressed="true"] {
+  border-color: var(--mh-chocolate);
+  background: var(--mh-chocolate);
+  color: var(--mh-ivory);
+}
+
+.gallery-filter button[aria-pressed="true"] span {
+  background: color-mix(in srgb, var(--mh-ivory), transparent 82%);
+  color: var(--mh-ivory);
+}
+
+/* Сітка фото */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 46%), 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mh-sand);
+  cursor: zoom-in;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.gallery-item__caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 36px 14px 12px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--mh-chocolate), transparent 18%));
+  color: var(--mh-ivory);
+  font-size: .875rem;
+  font-weight: 500;
+  text-align: start;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.gallery-item:hover img, .gallery-item:focus-visible img { transform: scale(1.05); }
+.gallery-item:hover .gallery-item__caption, .gallery-item:focus-visible .gallery-item__caption {
+  opacity: 1;
+  transform: none;
+}
+
+.gallery-item:focus-visible { outline-offset: 3px; }
+
+.gallery-more {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-block: clamp(26px, 3vw, 40px) 0;
+}
+
+.gallery-status { padding-block: 40px; }
+
+.gallery-cta { margin-block-start: var(--section-space); }
+
+/* Перегляд фото на весь екран */
+.photo-viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #17100c;
+  color: var(--mh-ivory);
+}
+
+.photo-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: viewer-in 200ms ease-out;
+}
+
+.photo-viewer::backdrop { background: #17100c; }
+
+@keyframes viewer-in { from { opacity: 0; } }
+
+.photo-viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px clamp(14px, 2.4vw, 28px);
+}
+
+.photo-viewer__counter {
+  color: var(--mh-sand);
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-viewer__close, .photo-viewer__nav {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--mh-ivory), transparent 75%);
+  border-radius: 50%;
+  background: color-mix(in srgb, #000, transparent 60%);
+  color: var(--mh-ivory);
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+.photo-viewer__close:hover, .photo-viewer__nav:hover {
+  border-color: var(--mh-gold);
+  background: color-mix(in srgb, var(--mh-gold), transparent 70%);
+}
+
+.photo-viewer :focus-visible { outline-color: var(--mh-gold); }
+
+.photo-viewer__figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 clamp(14px, 7vw, 96px) clamp(14px, 2.4vw, 26px);
+}
+
+.photo-viewer__figure img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 4px;
+  user-select: none;
+  animation: viewer-in 220ms ease-out;
+}
+
+.photo-viewer__figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 22px;
+  color: var(--mh-sand);
+  text-align: center;
+}
+
+.photo-viewer__figure figcaption .button { min-height: 42px; }
+
+.photo-viewer__nav {
+  position: fixed;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.photo-viewer__nav--prev { left: clamp(10px, 2vw, 28px); }
+.photo-viewer__nav--prev .icon { transform: rotate(180deg); }
+.photo-viewer__nav--next { right: clamp(10px, 2vw, 28px); }
+
+@media (max-width: 700px) {
+  .gallery-item__caption { display: none; }
+  .photo-viewer__nav { top: auto; bottom: 86px; translate: none; width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img, .gallery-item__caption, .photo-viewer[open], .photo-viewer__figure img { transition: none; animation: none; }
+}

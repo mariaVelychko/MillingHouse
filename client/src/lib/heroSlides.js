@@ -9,7 +9,7 @@ export const heroSlides = [
     position: '50% 40%',
     alt: 'Різьблена дерев’яна ікона Богородиці з немовлям і свічка поруч',
     primary: { to: '/catalog', label: 'Перейти в каталог' },
-    secondary: { to: '/portfolio', label: 'Портфоліо' },
+    secondary: { to: '/gallery', label: 'Галерея' },
   },
   {
     id: 'lamps',
@@ -32,7 +32,7 @@ export const heroSlides = [
     image: 'crosses',
     position: '45% 40%',
     alt: 'Різьблений дерев’яний хрест із розп’яттям і рушником',
-    primary: { to: '/portfolio', label: 'Переглянути портфоліо' },
+    primary: { to: '/gallery', label: 'Переглянути галерею' },
     secondary: { to: '/catalog', label: 'Каталог' },
   },
   {
@@ -45,7 +45,7 @@ export const heroSlides = [
     position: '40% 50%',
     alt: 'Різьблений дерев’яний кіот з іконою в інтер’єрі храму',
     primary: { to: '/contacts?type=custom#inquiry', label: 'Замовити виріб' },
-    secondary: { to: '/portfolio', label: 'Портфоліо' },
+    secondary: { to: '/gallery', label: 'Галерея' },
   },
   {
     id: 'production',

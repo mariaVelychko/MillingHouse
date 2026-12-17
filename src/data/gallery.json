@@ -1,0 +1,1241 @@
+{
+ "categories": [
+  {
+   "id": "tserkovni-vyroby",
+   "title": "Церковні вироби"
+  },
+  {
+   "id": "3d-paneli",
+   "title": "3D панелі"
+  },
+  {
+   "id": "ramy",
+   "title": "Рами"
+  },
+  {
+   "id": "karnyzy",
+   "title": "Карнизи"
+  },
+  {
+   "id": "monety",
+   "title": "Монети"
+  },
+  {
+   "id": "panno",
+   "title": "Різьблені панно"
+  }
+ ],
+ "photos": [
+  {
+   "id": "g001",
+   "category": "tserkovni-vyroby",
+   "title": "Голгофа",
+   "src": "/assets/img/gallery/g001.webp",
+   "small": "/assets/img/gallery/g001-640.webp",
+   "width": 701,
+   "height": 1600
+  },
+  {
+   "id": "g002",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g002.webp",
+   "small": "/assets/img/gallery/g002-640.webp",
+   "width": 704,
+   "height": 1530
+  },
+  {
+   "id": "g003",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g003.webp",
+   "small": "/assets/img/gallery/g003-640.webp",
+   "width": 844,
+   "height": 1600
+  },
+  {
+   "id": "g004",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g004.webp",
+   "small": "/assets/img/gallery/g004-640.webp",
+   "width": 1063,
+   "height": 1600
+  },
+  {
+   "id": "g005",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g005.webp",
+   "small": "/assets/img/gallery/g005-640.webp",
+   "width": 777,
+   "height": 1600
+  },
+  {
+   "id": "g006",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g006.webp",
+   "small": "/assets/img/gallery/g006-640.webp",
+   "width": 853,
+   "height": 1280
+  },
+  {
+   "id": "g007",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g007.webp",
+   "small": "/assets/img/gallery/g007-640.webp",
+   "width": 1216,
+   "height": 873
+  },
+  {
+   "id": "g008",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g008.webp",
+   "small": "/assets/img/gallery/g008-640.webp",
+   "width": 1024,
+   "height": 1047
+  },
+  {
+   "id": "g009",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g009.webp",
+   "small": "/assets/img/gallery/g009-640.webp",
+   "width": 896,
+   "height": 1195
+  },
+  {
+   "id": "g010",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g010.webp",
+   "small": "/assets/img/gallery/g010-640.webp",
+   "width": 896,
+   "height": 1190
+  },
+  {
+   "id": "g011",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g011.webp",
+   "small": "/assets/img/gallery/g011-640.webp",
+   "width": 896,
+   "height": 1195
+  },
+  {
+   "id": "g012",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g012.webp",
+   "small": "/assets/img/gallery/g012-640.webp",
+   "width": 807,
+   "height": 1280
+  },
+  {
+   "id": "g013",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g013.webp",
+   "small": "/assets/img/gallery/g013-640.webp",
+   "width": 848,
+   "height": 1252
+  },
+  {
+   "id": "g014",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g014.webp",
+   "small": "/assets/img/gallery/g014-640.webp",
+   "width": 671,
+   "height": 854
+  },
+  {
+   "id": "g015",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g015.webp",
+   "small": "/assets/img/gallery/g015-640.webp",
+   "width": 1280,
+   "height": 823
+  },
+  {
+   "id": "g016",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g016.webp",
+   "small": "/assets/img/gallery/g016-640.webp",
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "g017",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g017.webp",
+   "small": "/assets/img/gallery/g017-640.webp",
+   "width": 960,
+   "height": 1280
+  },
+  {
+   "id": "g018",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g018.webp",
+   "small": "/assets/img/gallery/g018-640.webp",
+   "width": 696,
+   "height": 915
+  },
+  {
+   "id": "g019",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g019.webp",
+   "small": "/assets/img/gallery/g019-640.webp",
+   "width": 1200,
+   "height": 1600
+  },
+  {
+   "id": "g020",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g020.webp",
+   "small": "/assets/img/gallery/g020-640.webp",
+   "width": 850,
+   "height": 638
+  },
+  {
+   "id": "g021",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g021.webp",
+   "small": "/assets/img/gallery/g021-640.webp",
+   "width": 1280,
+   "height": 639
+  },
+  {
+   "id": "g022",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g022.webp",
+   "small": "/assets/img/gallery/g022-640.webp",
+   "width": 591,
+   "height": 769
+  },
+  {
+   "id": "g023",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g023.webp",
+   "small": "/assets/img/gallery/g023-640.webp",
+   "width": 1329,
+   "height": 1600
+  },
+  {
+   "id": "g024",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g024.webp",
+   "small": "/assets/img/gallery/g024-640.webp",
+   "width": 1600,
+   "height": 1215
+  },
+  {
+   "id": "g025",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g025.webp",
+   "small": "/assets/img/gallery/g025-640.webp",
+   "width": 1600,
+   "height": 1182
+  },
+  {
+   "id": "g026",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g026.webp",
+   "small": "/assets/img/gallery/g026-640.webp",
+   "width": 746,
+   "height": 1600
+  },
+  {
+   "id": "g027",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g027.webp",
+   "small": "/assets/img/gallery/g027-640.webp",
+   "width": 924,
+   "height": 1599
+  },
+  {
+   "id": "g028",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g028.webp",
+   "small": "/assets/img/gallery/g028-640.webp",
+   "width": 964,
+   "height": 1280
+  },
+  {
+   "id": "g029",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g029.webp",
+   "small": "/assets/img/gallery/g029-640.webp",
+   "width": 896,
+   "height": 1190
+  },
+  {
+   "id": "g030",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g030.webp",
+   "small": "/assets/img/gallery/g030-640.webp",
+   "width": 896,
+   "height": 1190
+  },
+  {
+   "id": "g031",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g031.webp",
+   "small": "/assets/img/gallery/g031-640.webp",
+   "width": 896,
+   "height": 1190
+  },
+  {
+   "id": "g032",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g032.webp",
+   "small": "/assets/img/gallery/g032-640.webp",
+   "width": 896,
+   "height": 1190
+  },
+  {
+   "id": "g033",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g033.webp",
+   "small": "/assets/img/gallery/g033-640.webp",
+   "width": 1190,
+   "height": 896
+  },
+  {
+   "id": "g034",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g034.webp",
+   "small": "/assets/img/gallery/g034-640.webp",
+   "width": 720,
+   "height": 1280
+  },
+  {
+   "id": "g035",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g035.webp",
+   "small": "/assets/img/gallery/g035-640.webp",
+   "width": 816,
+   "height": 1287
+  },
+  {
+   "id": "g036",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g036.webp",
+   "small": "/assets/img/gallery/g036-640.webp",
+   "width": 1000,
+   "height": 1332
+  },
+  {
+   "id": "g037",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g037.webp",
+   "small": "/assets/img/gallery/g037-640.webp",
+   "width": 667,
+   "height": 860
+  },
+  {
+   "id": "g038",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g038.webp",
+   "small": "/assets/img/gallery/g038-640.webp",
+   "width": 635,
+   "height": 678
+  },
+  {
+   "id": "g039",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g039.webp",
+   "small": "/assets/img/gallery/g039-640.webp",
+   "width": 896,
+   "height": 1195
+  },
+  {
+   "id": "g040",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g040.webp",
+   "small": "/assets/img/gallery/g040-640.webp",
+   "width": 674,
+   "height": 657
+  },
+  {
+   "id": "g041",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g041.webp",
+   "small": "/assets/img/gallery/g041-640.webp",
+   "width": 768,
+   "height": 1365
+  },
+  {
+   "id": "g042",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g042.webp",
+   "small": "/assets/img/gallery/g042-640.webp",
+   "width": 768,
+   "height": 1365
+  },
+  {
+   "id": "g043",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g043.webp",
+   "small": "/assets/img/gallery/g043-640.webp",
+   "width": 768,
+   "height": 1365
+  },
+  {
+   "id": "g044",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g044.webp",
+   "small": "/assets/img/gallery/g044-640.webp",
+   "width": 1280,
+   "height": 964
+  },
+  {
+   "id": "g045",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g045.webp",
+   "small": "/assets/img/gallery/g045-640.webp",
+   "width": 1280,
+   "height": 964
+  },
+  {
+   "id": "g046",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g046.webp",
+   "small": "/assets/img/gallery/g046-640.webp",
+   "width": 1280,
+   "height": 964
+  },
+  {
+   "id": "g047",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g047.webp",
+   "small": "/assets/img/gallery/g047-640.webp",
+   "width": 1280,
+   "height": 964
+  },
+  {
+   "id": "g048",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g048.webp",
+   "small": "/assets/img/gallery/g048-640.webp",
+   "width": 1280,
+   "height": 960
+  },
+  {
+   "id": "g049",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g049.webp",
+   "small": "/assets/img/gallery/g049-640.webp",
+   "width": 1280,
+   "height": 960
+  },
+  {
+   "id": "g050",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g050.webp",
+   "small": "/assets/img/gallery/g050-640.webp",
+   "width": 1448,
+   "height": 1086
+  },
+  {
+   "id": "g051",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g051.webp",
+   "small": "/assets/img/gallery/g051-640.webp",
+   "width": 1448,
+   "height": 1086
+  },
+  {
+   "id": "g052",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g052.webp",
+   "small": "/assets/img/gallery/g052-640.webp",
+   "width": 1255,
+   "height": 1600
+  },
+  {
+   "id": "g053",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g053.webp",
+   "small": "/assets/img/gallery/g053-640.webp",
+   "width": 842,
+   "height": 1264
+  },
+  {
+   "id": "g054",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g054.webp",
+   "small": "/assets/img/gallery/g054-640.webp",
+   "width": 896,
+   "height": 1194
+  },
+  {
+   "id": "g055",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g055.webp",
+   "small": "/assets/img/gallery/g055-640.webp",
+   "width": 1246,
+   "height": 1280
+  },
+  {
+   "id": "g056",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g056.webp",
+   "small": "/assets/img/gallery/g056-640.webp",
+   "width": 928,
+   "height": 1149
+  },
+  {
+   "id": "g057",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g057.webp",
+   "small": "/assets/img/gallery/g057-640.webp",
+   "width": 854,
+   "height": 854
+  },
+  {
+   "id": "g058",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g058.webp",
+   "small": "/assets/img/gallery/g058-640.webp",
+   "width": 854,
+   "height": 854
+  },
+  {
+   "id": "g059",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g059.webp",
+   "small": "/assets/img/gallery/g059-640.webp",
+   "width": 1280,
+   "height": 968
+  },
+  {
+   "id": "g060",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g060.webp",
+   "small": "/assets/img/gallery/g060-640.webp",
+   "width": 854,
+   "height": 854
+  },
+  {
+   "id": "g061",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g061.webp",
+   "small": "/assets/img/gallery/g061-640.webp",
+   "width": 550,
+   "height": 854
+  },
+  {
+   "id": "g062",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g062.webp",
+   "small": "/assets/img/gallery/g062-640.webp",
+   "width": 816,
+   "height": 1275
+  },
+  {
+   "id": "g063",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g063.webp",
+   "small": "/assets/img/gallery/g063-640.webp",
+   "width": 768,
+   "height": 1400
+  },
+  {
+   "id": "g064",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g064.webp",
+   "small": "/assets/img/gallery/g064-640.webp",
+   "width": 704,
+   "height": 1527
+  },
+  {
+   "id": "g065",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g065.webp",
+   "small": "/assets/img/gallery/g065-640.webp",
+   "width": 723,
+   "height": 1024
+  },
+  {
+   "id": "g066",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g066.webp",
+   "small": "/assets/img/gallery/g066-640.webp",
+   "width": 864,
+   "height": 1224
+  },
+  {
+   "id": "g067",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g067.webp",
+   "small": "/assets/img/gallery/g067-640.webp",
+   "width": 896,
+   "height": 1195
+  },
+  {
+   "id": "g068",
+   "category": "tserkovni-vyroby",
+   "src": "/assets/img/gallery/g068.webp",
+   "small": "/assets/img/gallery/g068-640.webp",
+   "width": 896,
+   "height": 1195
+  },
+  {
+   "id": "g069",
+   "category": "monety",
+   "src": "/assets/img/gallery/g069.webp",
+   "small": "/assets/img/gallery/g069-640.webp",
+   "width": 960,
+   "height": 1280
+  },
+  {
+   "id": "g070",
+   "category": "monety",
+   "src": "/assets/img/gallery/g070.webp",
+   "small": "/assets/img/gallery/g070-640.webp",
+   "width": 960,
+   "height": 1280
+  },
+  {
+   "id": "g071",
+   "category": "monety",
+   "src": "/assets/img/gallery/g071.webp",
+   "small": "/assets/img/gallery/g071-640.webp",
+   "width": 960,
+   "height": 1280
+  },
+  {
+   "id": "g072",
+   "category": "monety",
+   "src": "/assets/img/gallery/g072.webp",
+   "small": "/assets/img/gallery/g072-640.webp",
+   "width": 1195,
+   "height": 896
+  },
+  {
+   "id": "g073",
+   "category": "monety",
+   "src": "/assets/img/gallery/g073.webp",
+   "small": "/assets/img/gallery/g073-640.webp",
+   "width": 896,
+   "height": 1195
+  },
+  {
+   "id": "g074",
+   "category": "monety",
+   "src": "/assets/img/gallery/g074.webp",
+   "small": "/assets/img/gallery/g074-640.webp",
+   "width": 1195,
+   "height": 896
+  },
+  {
+   "id": "g075",
+   "category": "panno",
+   "src": "/assets/img/gallery/g075.webp",
+   "small": "/assets/img/gallery/g075-640.webp",
+   "width": 885,
+   "height": 1280
+  },
+  {
+   "id": "g076",
+   "category": "panno",
+   "src": "/assets/img/gallery/g076.webp",
+   "small": "/assets/img/gallery/g076-640.webp",
+   "width": 1280,
+   "height": 1277
+  },
+  {
+   "id": "g077",
+   "category": "panno",
+   "src": "/assets/img/gallery/g077.webp",
+   "small": "/assets/img/gallery/g077-640.webp",
+   "width": 1280,
+   "height": 842
+  },
+  {
+   "id": "g078",
+   "category": "panno",
+   "src": "/assets/img/gallery/g078.webp",
+   "small": "/assets/img/gallery/g078-640.webp",
+   "width": 1280,
+   "height": 806
+  },
+  {
+   "id": "g079",
+   "category": "karnyzy",
+   "src": "/assets/img/gallery/g079.webp",
+   "small": "/assets/img/gallery/g079-640.webp",
+   "width": 541,
+   "height": 962
+  },
+  {
+   "id": "g080",
+   "category": "karnyzy",
+   "src": "/assets/img/gallery/g080.webp",
+   "small": "/assets/img/gallery/g080-640.webp",
+   "width": 845,
+   "height": 489
+  },
+  {
+   "id": "g081",
+   "category": "karnyzy",
+   "src": "/assets/img/gallery/g081.webp",
+   "small": "/assets/img/gallery/g081-640.webp",
+   "width": 950,
+   "height": 534
+  },
+  {
+   "id": "g082",
+   "category": "karnyzy",
+   "src": "/assets/img/gallery/g082.webp",
+   "small": "/assets/img/gallery/g082-640.webp",
+   "width": 960,
+   "height": 170
+  },
+  {
+   "id": "g083",
+   "category": "karnyzy",
+   "src": "/assets/img/gallery/g083.webp",
+   "small": "/assets/img/gallery/g083-640.webp",
+   "width": 960,
+   "height": 672
+  },
+  {
+   "id": "g084",
+   "category": "karnyzy",
+   "src": "/assets/img/gallery/g084.webp",
+   "small": "/assets/img/gallery/g084-640.webp",
+   "width": 960,
+   "height": 960
+  },
+  {
+   "id": "g085",
+   "category": "karnyzy",
+   "src": "/assets/img/gallery/g085.webp",
+   "small": "/assets/img/gallery/g085-640.webp",
+   "width": 728,
+   "height": 326
+  },
+  {
+   "id": "g086",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g086.webp",
+   "small": "/assets/img/gallery/g086-640.webp",
+   "width": 950,
+   "height": 1267
+  },
+  {
+   "id": "g087",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g087.webp",
+   "small": "/assets/img/gallery/g087-640.webp",
+   "width": 480,
+   "height": 733
+  },
+  {
+   "id": "g088",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g088.webp",
+   "small": "/assets/img/gallery/g088-640.webp",
+   "width": 900,
+   "height": 1210
+  },
+  {
+   "id": "g089",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g089.webp",
+   "small": "/assets/img/gallery/g089-640.webp",
+   "width": 552,
+   "height": 875
+  },
+  {
+   "id": "g090",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g090.webp",
+   "small": "/assets/img/gallery/g090-640.webp",
+   "width": 720,
+   "height": 1280
+  },
+  {
+   "id": "g091",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g091.webp",
+   "small": "/assets/img/gallery/g091-640.webp",
+   "width": 438,
+   "height": 875
+  },
+  {
+   "id": "g092",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g092.webp",
+   "small": "/assets/img/gallery/g092-640.webp",
+   "width": 552,
+   "height": 414
+  },
+  {
+   "id": "g093",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g093.webp",
+   "small": "/assets/img/gallery/g093-640.webp",
+   "width": 720,
+   "height": 1076
+  },
+  {
+   "id": "g094",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g094.webp",
+   "small": "/assets/img/gallery/g094-640.webp",
+   "width": 950,
+   "height": 787
+  },
+  {
+   "id": "g095",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g095.webp",
+   "small": "/assets/img/gallery/g095-640.webp",
+   "width": 574,
+   "height": 960
+  },
+  {
+   "id": "g096",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g096.webp",
+   "small": "/assets/img/gallery/g096-640.webp",
+   "width": 950,
+   "height": 713
+  },
+  {
+   "id": "g097",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g097.webp",
+   "small": "/assets/img/gallery/g097-640.webp",
+   "width": 950,
+   "height": 713
+  },
+  {
+   "id": "g098",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g098.webp",
+   "small": "/assets/img/gallery/g098-640.webp",
+   "width": 960,
+   "height": 1104
+  },
+  {
+   "id": "g099",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g099.webp",
+   "small": "/assets/img/gallery/g099-640.webp",
+   "width": 900,
+   "height": 1600
+  },
+  {
+   "id": "g100",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g100.webp",
+   "small": "/assets/img/gallery/g100-640.webp",
+   "width": 950,
+   "height": 807
+  },
+  {
+   "id": "g101",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g101.webp",
+   "small": "/assets/img/gallery/g101-640.webp",
+   "width": 960,
+   "height": 637
+  },
+  {
+   "id": "g102",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g102.webp",
+   "small": "/assets/img/gallery/g102-640.webp",
+   "width": 950,
+   "height": 442
+  },
+  {
+   "id": "g103",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g103.webp",
+   "small": "/assets/img/gallery/g103-640.webp",
+   "width": 950,
+   "height": 1419
+  },
+  {
+   "id": "g104",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g104.webp",
+   "small": "/assets/img/gallery/g104-640.webp",
+   "width": 950,
+   "height": 1424
+  },
+  {
+   "id": "g105",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g105.webp",
+   "small": "/assets/img/gallery/g105-640.webp",
+   "width": 960,
+   "height": 1280
+  },
+  {
+   "id": "g106",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g106.webp",
+   "small": "/assets/img/gallery/g106-640.webp",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "g107",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g107.webp",
+   "small": "/assets/img/gallery/g107-640.webp",
+   "width": 605,
+   "height": 960
+  },
+  {
+   "id": "g108",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g108.webp",
+   "small": "/assets/img/gallery/g108-640.webp",
+   "width": 1128,
+   "height": 1600
+  },
+  {
+   "id": "g109",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g109.webp",
+   "small": "/assets/img/gallery/g109-640.webp",
+   "width": 1600,
+   "height": 1128
+  },
+  {
+   "id": "g110",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g110.webp",
+   "small": "/assets/img/gallery/g110-640.webp",
+   "width": 1128,
+   "height": 1600
+  },
+  {
+   "id": "g111",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g111.webp",
+   "small": "/assets/img/gallery/g111-640.webp",
+   "width": 864,
+   "height": 1227
+  },
+  {
+   "id": "g112",
+   "category": "ramy",
+   "src": "/assets/img/gallery/g112.webp",
+   "small": "/assets/img/gallery/g112-640.webp",
+   "width": 1128,
+   "height": 1600
+  },
+  {
+   "id": "g113",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g113.webp",
+   "small": "/assets/img/gallery/g113-640.webp",
+   "width": 450,
+   "height": 700
+  },
+  {
+   "id": "g114",
+   "category": "3d-paneli",
+   "title": "Хрест із колом",
+   "src": "/assets/img/gallery/g114.webp",
+   "small": "/assets/img/gallery/g114-640.webp",
+   "width": 1600,
+   "height": 1600
+  },
+  {
+   "id": "g115",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g115.webp",
+   "small": "/assets/img/gallery/g115-640.webp",
+   "width": 476,
+   "height": 650
+  },
+  {
+   "id": "g116",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g116.webp",
+   "small": "/assets/img/gallery/g116-640.webp",
+   "width": 450,
+   "height": 450
+  },
+  {
+   "id": "g117",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g117.webp",
+   "small": "/assets/img/gallery/g117-640.webp",
+   "width": 564,
+   "height": 751
+  },
+  {
+   "id": "g118",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g118.webp",
+   "small": "/assets/img/gallery/g118-640.webp",
+   "width": 564,
+   "height": 564
+  },
+  {
+   "id": "g119",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g119.webp",
+   "small": "/assets/img/gallery/g119-640.webp",
+   "width": 564,
+   "height": 842
+  },
+  {
+   "id": "g120",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g120.webp",
+   "small": "/assets/img/gallery/g120-640.webp",
+   "width": 450,
+   "height": 450
+  },
+  {
+   "id": "g121",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g121.webp",
+   "small": "/assets/img/gallery/g121-640.webp",
+   "width": 564,
+   "height": 564
+  },
+  {
+   "id": "g122",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g122.webp",
+   "small": "/assets/img/gallery/g122-640.webp",
+   "width": 850,
+   "height": 566
+  },
+  {
+   "id": "g123",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g123.webp",
+   "small": "/assets/img/gallery/g123-640.webp",
+   "width": 850,
+   "height": 858
+  },
+  {
+   "id": "g124",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g124.webp",
+   "small": "/assets/img/gallery/g124-640.webp",
+   "width": 850,
+   "height": 630
+  },
+  {
+   "id": "g125",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g125.webp",
+   "small": "/assets/img/gallery/g125-640.webp",
+   "width": 850,
+   "height": 815
+  },
+  {
+   "id": "g126",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g126.webp",
+   "small": "/assets/img/gallery/g126-640.webp",
+   "width": 900,
+   "height": 829
+  },
+  {
+   "id": "g127",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g127.webp",
+   "small": "/assets/img/gallery/g127-640.webp",
+   "width": 850,
+   "height": 565
+  },
+  {
+   "id": "g128",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g128.webp",
+   "small": "/assets/img/gallery/g128-640.webp",
+   "width": 883,
+   "height": 804
+  },
+  {
+   "id": "g129",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g129.webp",
+   "small": "/assets/img/gallery/g129-640.webp",
+   "width": 664,
+   "height": 1132
+  },
+  {
+   "id": "g130",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g130.webp",
+   "small": "/assets/img/gallery/g130-640.webp",
+   "width": 950,
+   "height": 713
+  },
+  {
+   "id": "g131",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g131.webp",
+   "small": "/assets/img/gallery/g131-640.webp",
+   "width": 564,
+   "height": 564
+  },
+  {
+   "id": "g132",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g132.webp",
+   "small": "/assets/img/gallery/g132-640.webp",
+   "width": 564,
+   "height": 564
+  },
+  {
+   "id": "g133",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g133.webp",
+   "small": "/assets/img/gallery/g133-640.webp",
+   "width": 450,
+   "height": 450
+  },
+  {
+   "id": "g134",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g134.webp",
+   "small": "/assets/img/gallery/g134-640.webp",
+   "width": 564,
+   "height": 564
+  },
+  {
+   "id": "g135",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g135.webp",
+   "small": "/assets/img/gallery/g135-640.webp",
+   "width": 373,
+   "height": 1063
+  },
+  {
+   "id": "g136",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g136.webp",
+   "small": "/assets/img/gallery/g136-640.webp",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "g137",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g137.webp",
+   "small": "/assets/img/gallery/g137-640.webp",
+   "width": 540,
+   "height": 960
+  },
+  {
+   "id": "g138",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g138.webp",
+   "small": "/assets/img/gallery/g138-640.webp",
+   "width": 540,
+   "height": 960
+  },
+  {
+   "id": "g139",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g139.webp",
+   "small": "/assets/img/gallery/g139-640.webp",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "id": "g140",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g140.webp",
+   "small": "/assets/img/gallery/g140-640.webp",
+   "width": 564,
+   "height": 625
+  },
+  {
+   "id": "g141",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g141.webp",
+   "small": "/assets/img/gallery/g141-640.webp",
+   "width": 1600,
+   "height": 1065
+  },
+  {
+   "id": "g142",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g142.webp",
+   "small": "/assets/img/gallery/g142-640.webp",
+   "width": 1585,
+   "height": 1600
+  },
+  {
+   "id": "g143",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g143.webp",
+   "small": "/assets/img/gallery/g143-640.webp",
+   "width": 1600,
+   "height": 1185
+  },
+  {
+   "id": "g144",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g144.webp",
+   "small": "/assets/img/gallery/g144-640.webp",
+   "width": 1600,
+   "height": 1534
+  },
+  {
+   "id": "g145",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g145.webp",
+   "small": "/assets/img/gallery/g145-640.webp",
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "g146",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g146.webp",
+   "small": "/assets/img/gallery/g146-640.webp",
+   "width": 450,
+   "height": 450
+  },
+  {
+   "id": "g147",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g147.webp",
+   "small": "/assets/img/gallery/g147-640.webp",
+   "width": 564,
+   "height": 752
+  },
+  {
+   "id": "g148",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g148.webp",
+   "small": "/assets/img/gallery/g148-640.webp",
+   "width": 720,
+   "height": 1280
+  },
+  {
+   "id": "g149",
+   "category": "tserkovni-vyroby",
+   "title": "Хрест із колом",
+   "src": "/assets/img/gallery/g149.webp",
+   "small": "/assets/img/gallery/g149-640.webp",
+   "width": 1600,
+   "height": 1600
+  },
+  {
+   "id": "g150",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g150.webp",
+   "small": "/assets/img/gallery/g150-640.webp",
+   "width": 1031,
+   "height": 1280
+  },
+  {
+   "id": "g151",
+   "category": "3d-paneli",
+   "src": "/assets/img/gallery/g151.webp",
+   "small": "/assets/img/gallery/g151-640.webp",
+   "width": 1280,
+   "height": 960
+  }
+ ]
+}

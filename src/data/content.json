@@ -184,49 +184,144 @@
       "caption": "Огляд поверхні після різьблення",
       "status": "demo",
       "imageSource": "OpenAI ImageGen"
+    },
+    "work-ikonostas-stalnivtsi-1": {
+      "src": "/assets/img/works/ikonostas-stalnivtsi-1.webp",
+      "small": "/assets/img/works/ikonostas-stalnivtsi-1-640.webp",
+      "width": 1024,
+      "height": 1024,
+      "alt": "Різьблений дерев’яний іконостас у храмі"
+    },
+    "work-ikonostas-stalnivtsi-2": {
+      "src": "/assets/img/works/ikonostas-stalnivtsi-2.webp",
+      "small": "/assets/img/works/ikonostas-stalnivtsi-2-640.webp",
+      "width": 1205,
+      "height": 1600,
+      "alt": "Іконостас: царські врата й ікони, вигляд збоку"
+    },
+    "work-ikonostas-stalnivtsi-3": {
+      "src": "/assets/img/works/ikonostas-stalnivtsi-3.webp",
+      "small": "/assets/img/works/ikonostas-stalnivtsi-3-640.webp",
+      "width": 1600,
+      "height": 1205,
+      "alt": "Різьблений іконостас, вигляд під кутом"
+    },
+    "work-ikonostas-stalnivtsi-4": {
+      "src": "/assets/img/works/ikonostas-stalnivtsi-4.webp",
+      "small": "/assets/img/works/ikonostas-stalnivtsi-4-640.webp",
+      "width": 1205,
+      "height": 1600,
+      "alt": "Іконостас: фрагмент різьблення та ікон"
+    },
+    "work-ikonostas-stalnivtsi-5": {
+      "src": "/assets/img/works/ikonostas-stalnivtsi-5.webp",
+      "small": "/assets/img/works/ikonostas-stalnivtsi-5-640.webp",
+      "width": 1205,
+      "height": 1600,
+      "alt": "Різьблений дерев’яний аналой"
+    },
+    "work-ikonostas-stalnivtsi-6": {
+      "src": "/assets/img/works/ikonostas-stalnivtsi-6.webp",
+      "small": "/assets/img/works/ikonostas-stalnivtsi-6-640.webp",
+      "width": 1205,
+      "height": 1600,
+      "alt": "Аналой з іконою перед іконостасом"
+    },
+    "work-ikonostas-stalnivtsi-7": {
+      "src": "/assets/img/works/ikonostas-stalnivtsi-7.webp",
+      "small": "/assets/img/works/ikonostas-stalnivtsi-7-640.webp",
+      "width": 1205,
+      "height": 1600,
+      "alt": "Фрагмент різьбленої колони іконостаса"
+    },
+    "work-ikonostas-stalnivtsi-8": {
+      "src": "/assets/img/works/ikonostas-stalnivtsi-8.webp",
+      "small": "/assets/img/works/ikonostas-stalnivtsi-8-640.webp",
+      "width": 1600,
+      "height": 1205,
+      "alt": "Іконостас уздовж стіни храму"
+    },
+    "work-nastilnyi-ikonostas-1": {
+      "src": "/assets/img/works/nastilnyi-ikonostas-1.webp",
+      "small": "/assets/img/works/nastilnyi-ikonostas-1-640.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Різьблений настільний іконостас із натурального дерева"
+    },
+    "work-vecheria-kompaktnyi-format-1": {
+      "src": "/assets/img/works/vecheria-kompaktnyi-format-1.webp",
+      "small": "/assets/img/works/vecheria-kompaktnyi-format-1-640.webp",
+      "width": 1600,
+      "height": 1062,
+      "alt": "Різьблене панно «Таємна вечеря» в бароковій рамі"
+    },
+    "work-rizdvo-khrystove-1": {
+      "src": "/assets/img/works/rizdvo-khrystove-1.webp",
+      "small": "/assets/img/works/rizdvo-khrystove-1-640.webp",
+      "width": 1600,
+      "height": 1195,
+      "alt": "Різьблене дерев’яне панно «Різдво Христове» у фігурній рамі"
+    },
+    "work-moshchevyk-1": {
+      "src": "/assets/img/works/moshchevyk-1.webp",
+      "small": "/assets/img/works/moshchevyk-1-640.webp",
+      "width": 1147,
+      "height": 864,
+      "alt": "Різьблений дерев’яний мощевик на столі"
+    },
+    "work-moshchevyk-2": {
+      "src": "/assets/img/works/moshchevyk-2.webp",
+      "small": "/assets/img/works/moshchevyk-2-640.webp",
+      "width": 1147,
+      "height": 864,
+      "alt": "Мощевик: передня грань з барельєфом янгола"
+    },
+    "work-moshchevyk-3": {
+      "src": "/assets/img/works/moshchevyk-3.webp",
+      "small": "/assets/img/works/moshchevyk-3-640.webp",
+      "width": 1147,
+      "height": 864,
+      "alt": "Мощевик з відкритою кришкою"
+    },
+    "work-moshchevyk-4": {
+      "src": "/assets/img/works/moshchevyk-4.webp",
+      "small": "/assets/img/works/moshchevyk-4-640.webp",
+      "width": 864,
+      "height": 1147,
+      "alt": "Кришка мощевика з хрестом у медальйоні"
     }
   },
   "site": {
     "heroImage": "home-hero",
     "productionImage": "cnc-carving",
     "productionInset": "relief-modeling",
-    "projectWorkSlug": "vecheria-u-reliefi",
+    "projectWorkSlug": "vecheria-kompaktnyi-format",
     "aboutImage": "workshop",
     "featuredWorkSlugs": [
-      "vecheria-u-reliefi",
-      "khrest-iz-kiltsem",
-      "try-postati-holhofy"
+      "vecheria-kompaktnyi-format",
+      "nastilnyi-ikonostas",
+      "moshchevyk"
     ],
     "portfolioFeature": [
       {
-        "slug": "vecheria-u-reliefi",
-        "frame": 1
+        "slug": "ikonostas-stalnivtsi",
+        "frame": 0
       },
       {
-        "slug": "khrest-iz-kiltsem",
-        "frame": 0,
-        "tone": "light"
-      },
-      {
-        "slug": "try-postati-holhofy",
-        "frame": 0,
-        "tone": "light"
-      },
-      {
-        "slug": "hranovanyi-khrest",
-        "frame": 1
-      },
-      {
-        "slug": "zaokruhlyi-kontur",
-        "frame": 1
+        "slug": "nastilnyi-ikonostas",
+        "frame": 0
       },
       {
         "slug": "vecheria-kompaktnyi-format",
         "frame": 0
       },
       {
-        "slug": "holhofa-fihurnyi-kontur",
-        "frame": 1
+        "slug": "rizdvo-khrystove",
+        "frame": 0
+      },
+      {
+        "slug": "moshchevyk",
+        "frame": 0
       }
     ],
     "selectedProductSlugs": [
@@ -244,189 +339,97 @@
   "works": [
     {
       "id": "work-1",
-      "slug": "vecheria-u-reliefi",
-      "title": "Таємна вечеря в рельєфі",
-      "category": "panno",
+      "slug": "ikonostas-stalnivtsi",
+      "title": "Жіночий монастир преподобного Афанасія Афонського с. Стальнівці",
+      "category": "ikonostasy",
       "material": "wood",
-      "form": "rectangular",
-      "description": "Горизонтальний формат дає змогу розташувати всі постаті в одній сцені. Композиція зосереджена навколо Христа за столом.",
+      "form": "round",
+      "description": "Різьблений дерев’яний іконостас для храму жіночого монастиря преподобного Афанасія Афонського в селі Стальнівці.",
       "images": [
-        "supper-wide",
-        "supper-wide-detail"
-      ],
-      "relatedProductSlugs": [
-        "taiemna-vecheria-76"
-      ],
-      "sourceUrl": "https://www.ebay.com/itm/295272666405",
-      "dataStatus": "demo-example",
-      "verifiedAt": "2026-11-14"
+        "work-ikonostas-stalnivtsi-1",
+        "work-ikonostas-stalnivtsi-2",
+        "work-ikonostas-stalnivtsi-3",
+        "work-ikonostas-stalnivtsi-4",
+        "work-ikonostas-stalnivtsi-5",
+        "work-ikonostas-stalnivtsi-6",
+        "work-ikonostas-stalnivtsi-7",
+        "work-ikonostas-stalnivtsi-8"
+      ]
     },
     {
       "id": "work-2",
-      "slug": "khrest-iz-kiltsem",
-      "title": "Розп’яття з кільцем",
-      "category": "khresty",
+      "slug": "nastilnyi-ikonostas",
+      "title": "Різьблений настільний іконостас із натурального дерева",
+      "category": "panno",
       "material": "wood",
-      "form": "circle",
-      "description": "Кільце з’єднує вертикаль і поперечину хреста. У центрі композиції розташована різьблена постать Христа.",
+      "form": "rectangular",
+      "description": "Цей величний домашній іконостас — не просто предмет декору, а справжній витвір столярного мистецтва, що наповнює оселю теплом, затишком та особливою духовною атмосферою. Виготовлений із натурального дерева з глибоким, філігранним різьбленням, він заворожує тонкістю опрацювання кожної деталі та живою грою світла й тіні на рельєфі.\nІконостас поєднує в собі найбільш шановані у православ’ї святині, гармонійно вписані в традиційну храмову архітектуру з різьбленими колонами та ажурними склепіннями:\n— у центрі — образ Господа Вседержителя, який благословляє дім і його мешканців;\n— ліворуч — Казанська ікона Пресвятої Богородиці, берегиня сімейного вогнища та миру;\n— праворуч — Святитель Миколай Чудотворець, швидкий помічник і покровитель у справах та подорожах;\n— у верхньому ярусі — образ Святої Трійці, увінчаний православним хрестом, а з боків у малих арках вирізьблені постаті янголів.\nШляхетний відтінок деревини та делікатне тонування у заглибленнях підкреслюють об’ємність різьблення і природну текстуру матеріалу. Іконостас встановлений на стійку фігурну підставку, у центрі якої передбачено охайне заглиблення для свічки або невеликої лампади.\nТакий іконостас стане гідним центром домашнього покуття та послужить безцінним, пам’ятним подарунком для близьких на новосілля, вінчання, ювілей чи велике церковне свято — сімейною реліквією, яка дбайливо передаватиметься з покоління в покоління.",
       "images": [
-        "cross-circle",
-        "cross-circle-detail"
-      ],
-      "relatedProductSlugs": [
-        "khrest-iz-kiltsem-50"
-      ],
-      "sourceUrl": "https://www.ebay.com/itm/295231831750",
-      "dataStatus": "demo-example",
-      "verifiedAt": "2026-11-14"
+        "work-nastilnyi-ikonostas-1"
+      ]
     },
     {
       "id": "work-3",
-      "slug": "try-postati-holhofy",
-      "title": "Три постаті Голгофи",
-      "category": "holhofy",
-      "material": "wood",
-      "description": "Богородиця й апостол Іван розташовані обабіч розп’яття. Погляд зосереджується на центральній постаті Христа.",
-      "images": [
-        "calvary",
-        "calvary-detail"
-      ],
-      "relatedProductSlugs": [
-        "holhofa-55"
-      ],
-      "sourceUrl": "https://www.ebay.com/itm/295274709394",
-      "dataStatus": "demo-example",
-      "verifiedAt": "2026-11-14"
-    },
-    {
-      "id": "work-4",
-      "slug": "zaokruhlyi-kontur",
-      "title": "Хрест із заокругленим контуром",
-      "category": "khresty",
-      "material": "wood",
-      "form": "rounded",
-      "description": "Заокруглення на кінцях пом’якшують контур хреста. Різьблена постать Христа повторює його вертикаль.",
-      "images": [
-        "cross-rounded",
-        "cross-rounded-detail"
-      ],
-      "relatedProductSlugs": [
-        "khrest-zaokruhlenyi-50"
-      ],
-      "sourceUrl": "https://www.ebay.com/itm/295231837021",
-      "dataStatus": "demo-example",
-      "verifiedAt": "2026-11-14"
-    },
-    {
-      "id": "work-5",
-      "slug": "hranovanyi-khrest",
-      "title": "Гранований силует хреста",
-      "category": "khresty",
-      "material": "wood",
-      "form": "faceted",
-      "description": "Грані підкреслюють обриси хреста. На перетині двох осей силует обрамлює постать Христа.",
-      "images": [
-        "cross-shaped",
-        "cross-shaped-detail"
-      ],
-      "relatedProductSlugs": [
-        "khrest-vosmyhrannyi-40"
-      ],
-      "sourceUrl": "https://www.ebay.com/itm/295231784007",
-      "dataStatus": "demo-example",
-      "verifiedAt": "2026-11-14"
-    },
-    {
-      "id": "work-6",
       "slug": "vecheria-kompaktnyi-format",
       "title": "Таємна вечеря в компактному форматі",
       "category": "panno",
       "material": "wood",
       "form": "rectangular",
-      "description": "Менше панно зберігає горизонтальну композицію сцени з Христом і апостолами.",
+      "specs": [
+        [
+          "Розміри",
+          "780 × 560 мм"
+        ]
+      ],
+      "description": "Різьблена дерев’яна ікона «Таємна вечеря» — це вишуканий витвір декоративно-прикладного мистецтва, що поєднує глибокий духовний зміст із бездоганною майстерністю виконання. Об’ємне панно, виконане з натурального дерева теплих горіхових відтінків, притягує погляд своєю монументальністю та неймовірною деталізацією кожного елемента.\nУ серці сюжету зображено Ісуса Христа, який сидить за довгим столом, вкритим спадаючими складками скатертини. Перед Спасителем стоять чаша та хліб — головні символи євхаристії. Обабіч нього в живих, емоційних позах розмістилися апостоли: майстерно передано вирази їхніх облич, рухи рук, складки одягу та напружену атмосферу священної бесіди. На столі розставлено посуд із частуваннями, а на задньому плані композицію доповнює велична арка з рослинним орнаментом, крізь яку проглядається тонкий контур пейзажу.\nОсобливої урочистості іконі надає масивна барокова рама, що є невід’ємною частиною художнього задуму. Вона щедро прикрашена об’ємними завитками, різьбленими мушлями та рослинними мотивами по кутах і в центрі, а її внутрішній контур оздоблено дрібним фактурним візерунком, що створює ефект плетіння.\nЗавдяки глибокому рельєфу та делікатному патинуванню темніших заглибин, деревина буквально оживає при денному чи вечірньому освітленні. М’який шовковистий блиск поверхні підкреслює природну текстуру дерева, роблячи переходи між світлом і тінню максимально виразними.\nТака ікона стане не просто шляхетним акцентом у класичному чи сучасному інтер’єрі, а справжньою сімейною реліквією, що наповнює дім атмосферою затишку, гармонії та духовного захисту. Вона чудово виглядатиме у вітальні або їдальні, а також стане статусним і пам’ятним подарунком на новосілля, весілля чи ювілей.",
       "images": [
-        "supper-wide",
-        "supper-wide-detail"
+        "work-vecheria-kompaktnyi-format-1"
       ],
       "relatedProductSlugs": [
-        "taiemna-vecheria-38"
-      ],
-      "sourceUrl": "https://www.ebay.com/itm/295296711639",
-      "dataStatus": "demo-example",
-      "verifiedAt": "2026-11-14"
+        "panno-taiemna-vecheria-z-rizblenoiu-ramoiu-tv0002",
+        "panno-taiemna-vecheria-tv0002"
+      ]
     },
     {
-      "id": "work-7",
-      "slug": "fihurnyi-khrest",
-      "title": "Фігурний контур розп’яття",
-      "category": "khresty",
-      "material": "wood",
-      "form": "shaped",
-      "description": "Профіль дерев’яного хреста обрамлює фігуру Христа й визначає загальний силует виробу.",
-      "images": [
-        "cross-shaped",
-        "cross-shaped-detail"
-      ],
-      "relatedProductSlugs": [
-        "khrest-fihurnyi-50"
-      ],
-      "sourceUrl": "https://www.ebay.com/itm/295231812763",
-      "dataStatus": "demo-example",
-      "verifiedAt": "2026-11-14"
-    },
-    {
-      "id": "work-8",
-      "slug": "holhofa-fihurnyi-kontur",
-      "title": "Голгофа з фігурним хрестом",
-      "category": "holhofy",
-      "material": "wood",
-      "form": "shaped",
-      "description": "Фігурний хрест утворює вертикаль композиції. Постаті Богородиці та апостола Івана доповнюють сцену.",
-      "images": [
-        "calvary",
-        "calvary-detail"
-      ],
-      "relatedProductSlugs": [
-        "holhofa-fihurna-55"
-      ],
-      "sourceUrl": "https://www.ebay.com/itm/295274907920",
-      "dataStatus": "demo-example",
-      "verifiedAt": "2026-11-14"
-    },
-    {
-      "id": "work-9",
-      "slug": "kruhla-kompozytsiia-vecheri",
-      "title": "Таємна вечеря в круглому панно",
+      "id": "work-4",
+      "slug": "rizdvo-khrystove",
+      "title": "Різьблене дерев’яне панно «Різдво Христове»",
       "category": "panno",
       "material": "wood",
-      "form": "round",
-      "description": "Круглий формат обрамлює горизонтальну сцену з Христом та апостолами.",
-      "images": [],
-      "relatedProductSlugs": [
-        "taiemna-vecheria-kruhla-50"
-      ],
-      "sourceUrl": "https://www.ebay.com/itm/295296725510",
-      "dataStatus": "demo-example",
-      "verifiedAt": "2026-11-14"
+      "form": "shaped",
+      "description": "Ця витончена дерев’яна картина, виконана у техніці об’ємного рельєфного різьблення, наповнює простір особливим теплом, затишком та духовною гармонією. У центрі композиції зображено зворушливий момент народження Спасителя: Діва Марія та праведний Йосип із безмежною любов’ю та ніжністю схилилися над яслами, де спочиває маленьке Дитя Ісус. Над ними у нічному небі сяє Віфлеємська зірка, сповіщаючи світові про велике диво.\nОсобливої величі та шляхетності виробу надає масивна фігурна рама з бароковими завитками, рослинним орнаментом та дрібним геометричним візерунком по периметру. Глибокий, насичений відтінок натурального дерева підкреслює кожну складку одягу, вираз обличчя та найменші деталі ручної роботи, створюючи живу гру світла й тіні.",
+      "images": [
+        "work-rizdvo-khrystove-1"
+      ]
     },
     {
-      "id": "work-10",
-      "slug": "rozpiattia-kompaktnyi-format",
-      "title": "Розп’яття з кільцем у малому форматі",
-      "category": "khresty",
+      "id": "work-5",
+      "slug": "moshchevyk",
+      "title": "Мощевик",
+      "category": "tserkovni-mebli",
       "material": "wood",
-      "form": "circle",
-      "description": "Кільце й постать Христа формують композицію меншого дерев’яного розп’яття.",
+      "form": "faceted",
+      "description": "Різьблена скринька з натурального дерева — втілення тепла, традицій та майстерності. Її поверхню прикрашає глибоке об’ємне різьблення з витонченим рослинним орнаментом, а в центрі кришки — гармонійний хрест у круглому медальйоні, що надає виробу особливої символічності та урочистості.\nПередня грань прикрашена виразним барельєфом крилатого янгола в овальному обрамленні, навколо якого розгортаються плавні різьблені завитки. Масивні фігурні ніжки додають скриньці стійкості та шляхетної монументальності, а тепла текстура натуральної деревини з легким патинуванням підкреслює глибину кожного рельєфу.\nТака скринька стане гідною окрасою домашнього інтер’єру, робочого кабінету чи молитовного куточка, а також чудовим пам’ятним подарунком для зберігання найдорожчих речей, реліквій чи сімейних цінностей.",
+      "specs": [
+        [
+          "Оздоблення",
+          "глибоке об’ємне різьблення: рослинний орнамент, хрест у медальйоні, барельєф янгола"
+        ],
+        [
+          "Конструкція",
+          "міцний корпус на фігурних ніжках, профільована кришка"
+        ],
+        [
+          "Призначення",
+          "зберігання пам’ятних речей, прикрас, реліквій або подарунок"
+        ]
+      ],
       "images": [
-        "cross-circle",
-        "cross-circle-detail"
-      ],
-      "relatedProductSlugs": [
-        "khrest-iz-kiltsem-30"
-      ],
-      "sourceUrl": "https://www.ebay.com/itm/295231829099",
-      "dataStatus": "demo-example",
-      "verifiedAt": "2026-11-14"
+        "work-moshchevyk-1",
+        "work-moshchevyk-2",
+        "work-moshchevyk-3",
+        "work-moshchevyk-4"
+      ]
     }
   ],
   "taxonomy": {
@@ -465,6 +468,16 @@
         "id": "40-and-up",
         "label": "Від 40 см",
         "min": 40
+      }
+    ],
+    "workCategories": [
+      {
+        "id": "ikonostasy",
+        "title": "Іконостаси"
+      },
+      {
+        "id": "tserkovni-mebli",
+        "title": "Церковні меблі"
       }
     ]
   }

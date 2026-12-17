@@ -11,7 +11,23 @@ const closeDialog = dialog => (dialog.close ? dialog.close() : dialog.removeAttr
 
 function Lightbox({ images, title, dialogRef, index, setIndex }) {
   const image = images[index];
+  const frame = useRef(null);
+  const [zoomed, setZoomed] = useState(false);
+  useEffect(() => setZoomed(false), [index]);
   const step = delta => setIndex((index + delta + images.length) % images.length);
+  // клік по фото: збільшити вдвічі в місці кліку, ще один клік — повернути як було
+  const toggleZoom = event => {
+    const box = frame.current;
+    if (!box) return;
+    if (zoomed) { setZoomed(false); return; }
+    const rect = box.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width, y = (event.clientY - rect.top) / rect.height;
+    setZoomed(true);
+    requestAnimationFrame(() => {
+      box.scrollLeft = x * box.scrollWidth - rect.width / 2;
+      box.scrollTop = y * box.scrollHeight - rect.height / 2;
+    });
+  };
   const onKeyDown = event => {
     if (images.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
@@ -19,15 +35,20 @@ function Lightbox({ images, title, dialogRef, index, setIndex }) {
   };
   return (
     <dialog className="lightbox" id="gallery-dialog" aria-labelledby="gallery-title" ref={dialogRef}
-      style={{ '--gallery-ratio': image.width / image.height }} onKeyDown={onKeyDown}
+      style={{ '--gallery-ratio': image.width / image.height }} onKeyDown={onKeyDown} onClose={() => setZoomed(false)}
       onClick={event => { if (event.target === dialogRef.current) closeDialog(dialogRef.current); }}>
       <div className="lightbox__header">
         <h2 id="gallery-title">{title}</h2>
-        <button className="icon-button" type="button" autoFocus aria-label="Закрити галерею" onClick={() => closeDialog(dialogRef.current)}>
+        <button className="icon-button lightbox__close" type="button" autoFocus aria-label="Закрити галерею" onClick={() => closeDialog(dialogRef.current)}>
           <Icon name="close" />
         </button>
       </div>
-      <div className="lightbox__image"><Media image={image} eager full /></div>
+      <div ref={frame} className={'lightbox__image' + (zoomed ? ' is-zoomed' : '')} onClick={toggleZoom}
+        role="button" tabIndex={0} aria-pressed={zoomed} aria-label={zoomed ? 'Зменшити фото' : 'Збільшити фото'}
+        onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setZoomed(z => !z); } }}>
+        <Media image={image} eager full />
+      </div>
+      <p className="lightbox__hint">{zoomed ? 'Клацніть ще раз, щоб зменшити. Гортайте, щоб роздивитися.' : 'Клацніть на фото, щоб збільшити.'}</p>
       {images.length > 1 && (
         <div className="lightbox__controls">
           <button className="icon-button" type="button" aria-label="Попереднє зображення" onClick={() => step(-1)}><Icon name="arrow icon-back" /></button>

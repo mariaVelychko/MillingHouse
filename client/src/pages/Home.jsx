@@ -73,11 +73,16 @@ export default function Home() {
         <section className="section home-featured" aria-labelledby="featured-title">
           <div className="container">
             <div className="section-heading">
-              <h2 id="featured-title">Вибрані роботи</h2>
-              <Link className="text-link" to="/portfolio">Переглянути портфоліо <Icon name="arrow" /></Link>
+              <div><h2 id="featured-title">Вибрані роботи</h2><p>Кілька виробів, які ми виготовили на замовлення.</p></div>
+              <Link className="text-link" to="/gallery">Переглянути галерею <Icon name="arrow" /></Link>
             </div>
             <div className="work-mosaic">
-              {works.map((work, index) => <MosaicCard key={work.slug} record={work} taxonomy={taxonomy} images={images} lead={index === 0} />)}
+              <MosaicCard record={works[0]} taxonomy={taxonomy} images={images} lead />
+              {works.length > 1 && (
+                <div className="work-mosaic__side">
+                  {works.slice(1).map(work => <MosaicCard key={work.slug} record={work} taxonomy={taxonomy} images={images} />)}
+                </div>
+              )}
             </div>
           </div>
         </section>
